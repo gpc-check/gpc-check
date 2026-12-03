@@ -1,0 +1,3401 @@
+{
+ "cookie_rules": [
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "vuid",
+   "name": "Vimeo",
+   "vendor": "Vimeo"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "mp_*",
+   "name": "Mixpanel",
+   "vendor": "Mixpanel"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_s*",
+   "name": "Marfeel",
+   "vendor": "Marfeel"
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_rule": "datagrail*",
+   "name": "DataGrail",
+   "vendor": "DataGrail"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_ga_*",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_gid",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "VID",
+   "name": "LinkedIn",
+   "vendor": "LinkedIn"
+  },
+  {
+   "category_gtm_key": null,
+   "display_rule": "edmunds",
+   "name": "",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "ajs_user_id",
+   "name": "Trustpilot",
+   "vendor": "Trustpilot"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "ajs_group_id",
+   "name": "Trustpilot",
+   "vendor": "Trustpilot"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "__insp_slim",
+   "name": "Inspectlet",
+   "vendor": "Inspectlet"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_gcl_aw",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "__hstc",
+   "name": "HubSpot",
+   "vendor": "HubSpot"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "__hssc",
+   "name": "HubSpot",
+   "vendor": "HubSpot"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "SOCS",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "li_fat_id",
+   "name": "LinkedIn",
+   "vendor": "LinkedIn"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "wordpress_test_cookie",
+   "name": "Wordpress",
+   "vendor": "Wordpress"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "__zlcmid",
+   "name": "Zendesk",
+   "vendor": "Zendesk"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "dg-category-marketing",
+   "name": "Marketing Test",
+   "vendor": "DataGrail"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "dg-category-performance",
+   "name": "Performance Test",
+   "vendor": "DataGrail"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "driftt_aid",
+   "name": "Drift",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "drift_campaign_refresh",
+   "name": "Drift",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "_pf_consent",
+   "name": "PathFactory Consent",
+   "vendor": "PathFactory"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "wp_lang",
+   "name": "Wordpress",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_6si_cid",
+   "name": "6sense",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "cookie_utms",
+   "name": "DataGrail Campaigns",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_rule": "ccpa_dnsmpi",
+   "name": "DataGrail",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "cookie_irs",
+   "name": "DataGrail",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_rule": "enable_gpc",
+   "name": "DataGrail",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "form_completed",
+   "name": "DataGrail",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_rule": "cookiesEnabled",
+   "name": "DataGrail",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "promo_viewed",
+   "name": "DataGrail",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_pf_id.9c9c",
+   "name": "PathFactory",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_pf_ses.4cb2",
+   "name": "PathFactory",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "hsUTKVisitor",
+   "name": "Hubspot",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_pf_ses.9c9c",
+   "name": "",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_rule": "dg-category-mystery-category",
+   "name": "Mystery Testing",
+   "vendor": "DataGrail"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_gd_svisitor",
+   "name": "Google",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_gd_session",
+   "name": "Google",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": null,
+   "display_rule": "ext_name",
+   "name": "",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_ym_uid",
+   "name": "Yandex",
+   "vendor": "Yandex"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "LANG",
+   "name": "Piano",
+   "vendor": "Piano"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "MicrosoftApplicationsTelemetryDeviceId",
+   "name": "Microsoft",
+   "vendor": "Microsoft"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_gcl_gb",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "g_enabled_idps",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "__eoi",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_rdt_uuid",
+   "name": "Reddit",
+   "vendor": "Reddit"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "__insp_nv",
+   "name": "Inspectlet",
+   "vendor": "Inspectlet"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_biz_flagsA",
+   "name": "Adobe",
+   "vendor": "Adobe"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "__insp_norec_sess",
+   "name": "Inspectlet",
+   "vendor": "Inspectlet"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "__cf_bm",
+   "name": "Cloudflare",
+   "vendor": "Cloudflare"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "_iub_cs-*",
+   "name": "Iubenda",
+   "vendor": "Iubenda"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_uetvid",
+   "name": "Microsoft",
+   "vendor": "Microsoft"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "__gpi",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_gcl_gs",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "usprivacy*",
+   "name": "ShareThis",
+   "vendor": "ShareThis"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_pk_ses.*",
+   "name": "Piwik",
+   "vendor": "Piwik"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_biz_pendingA",
+   "name": "Adobe",
+   "vendor": "Adobe"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "__hssrc",
+   "name": "HubSpot",
+   "vendor": "HubSpot"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "cf_chl_rc_m",
+   "name": "Cloudflare",
+   "vendor": "Cloudflare"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "_cq_duid",
+   "name": "CHEQ AI Technologies",
+   "vendor": "CHEQ AI Technologies"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "_hjSession_*",
+   "name": "Hotjar",
+   "vendor": "Hotjar"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_pk_ses*",
+   "name": "Matomo",
+   "vendor": "Matomo"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_biz_nA",
+   "name": "Adobe",
+   "vendor": "Adobe"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_biz_uid",
+   "name": "Adobe",
+   "vendor": "Adobe"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "__insp_targlpt",
+   "name": "Inspectlet",
+   "vendor": "Inspectlet"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "__insp_targlpu",
+   "name": "Inspectlet",
+   "vendor": "Inspectlet"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_pk_id*",
+   "name": "Matomo",
+   "vendor": "Matomo"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "AMP_MKTG_*",
+   "name": "Amplitude",
+   "vendor": "Amplitude"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "wp-settings-time-*",
+   "name": "WordPress",
+   "vendor": "WordPress"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_pk_ref*",
+   "name": "Matomo",
+   "vendor": "Matomo"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "wp-postpass_*",
+   "name": "WordPress",
+   "vendor": "WordPress"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "_cq_suid",
+   "name": "CHEQ AI Technologies",
+   "vendor": "CHEQ AI Technologies"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "PHPSESSID",
+   "name": "PHP.net",
+   "vendor": "PHP.net"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_uetsid",
+   "name": "Microsoft",
+   "vendor": "Microsoft"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_gcl_au",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "visitor",
+   "name": "Nativo",
+   "vendor": "Nativo"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_pk_testcookie*",
+   "name": "Matomo",
+   "vendor": "Matomo"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "_hjSessionUser_*",
+   "name": "Hotjar",
+   "vendor": "Hotjar"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_sp_id.*",
+   "name": "Snowplow",
+   "vendor": "Snowplow"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "hubspotutk",
+   "name": "Hubspot Tracking",
+   "vendor": "Hubspot"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "__insp_wid",
+   "name": "Inspectlet",
+   "vendor": "Inspectlet"
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_rule": "dgdomain",
+   "name": "Domain",
+   "vendor": "DataGrail"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "ajs_anonymous_id",
+   "name": "Trustpilot",
+   "vendor": "Trustpilot"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "ab.storage.deviceId.*",
+   "name": "Braze",
+   "vendor": "Braze"
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_rule": "dg-category-essential",
+   "name": "Essential Test",
+   "vendor": "DataGrail"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "dg-category-functional",
+   "name": "Functional Test",
+   "vendor": "DataGrail"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_pk_id.*",
+   "name": "Piwik",
+   "vendor": "Piwik"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "__gads",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_clsk",
+   "name": "Microsoft",
+   "vendor": "Microsoft"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "g_enabled_idps",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_ym_d",
+   "name": "Yandex",
+   "vendor": "Yandex"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_mkto_trk",
+   "name": "OneTrust",
+   "vendor": "OneTrust"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "lang",
+   "name": "LinkedIn",
+   "vendor": "LinkedIn"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_fbc",
+   "name": "Facebook",
+   "vendor": "Facebook"
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_rule": "dg-category-mystery-category",
+   "name": "Mystery Testing",
+   "vendor": "DataGrail"
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "wp-settings-*",
+   "name": "WordPress",
+   "vendor": "WordPress"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_pf_ses.9c9c",
+   "name": "PathFactory",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_rule": "hide_announcement",
+   "name": "DataGrail",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "ab.storage.sessionId.*",
+   "name": "Braze",
+   "vendor": "Braze"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_pk_hsr*",
+   "name": "Matomo",
+   "vendor": "Matomo"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_ga",
+   "name": "Google",
+   "vendor": "Google"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "sessionid",
+   "name": "Meta",
+   "vendor": "Meta"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "_clck",
+   "name": "Microsoft",
+   "vendor": "Microsoft"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_gd_visitor",
+   "name": "Google",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "drift_aid",
+   "name": "Drift",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_rule": "AMP_*",
+   "name": "Amplitude",
+   "vendor": "Amplitude"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "dg-category-mystery",
+   "name": "Mystery Testing",
+   "vendor": "DataGrail"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_rule": "_fbp",
+   "name": "Facebook tracking",
+   "vendor": "Facebook"
+  }
+ ],
+ "consent_services": [
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Hubspot Form Completed",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Storylane - Lead Identified",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Hubspot Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Storylane - Demo Open",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Storylane - Demo Engaged 25",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Storylane - Demo Engaged 75",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Storylane - Demo Engaged 100",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Storylane - CTA Clicked",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - DataGrail Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Storylane - Demo Engaged 10",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Storylane - Demo Engaged 50",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "cHTML Vimeo Listener",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Twitter Ads - Newsletter Subscription",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Matomo Core",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "PZN - Home Page",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Vimeo Auto-Event Listener",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - View Gated Webinar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Crazy Egg",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "LinkedIn - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 event - vimeo video",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Google Ads - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Google Ads - Product Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Google Ads - Any Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Facebook Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "LinkedIn - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Contact Us",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Join Community",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "LinkedIn - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Usercentrics CMP",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Bing - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Twitter Advertising Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Reactful 6sense Integration",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Metadata Display Segment",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Test font - Figtree",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Google Ads - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Click Event - Job Board Button",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - DataGrail Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Job Alert Sign Up",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - PDF Event - Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Clearbit - Identify Call",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Test Font - Manrope",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Metadata SiteScript",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - PDF Event - Bookmark Click",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Bing - UET",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Test font - Proxima Nova",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Twitter Ads - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Reg Live Webinar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Clearbit Reveal",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Click Event - Footer",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "PDF Event - Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "PDF Event - Bookmark",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Matomo A/B - Calculator",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "PDF Event - Open",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Reactful/SiteAdapt",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - PDF Event - Open",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Reactful Clearbit Integration",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Metadata.io",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Matomo A/B - Home Page Headline",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Metadata FB Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Google Optimize Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "EqualWeb",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Hubspot Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Twitter Ads - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Twitter Ads - Content Downloads",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Drift",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Event - Risk Calc Domain",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Google Ads - 30s Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Google Ads - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Drift - Email Capture",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Metadata LI Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Click Event - Tracked Button",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Bing - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "PDF Event - Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Unbounce Popup/Sticky Bar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "PDF Event - Hyperlink",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - PDF Event - Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "url parser",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "LinkedIn - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Fill new hidden fields from cookie",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "LinkedIn Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Bing - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Website Scroll Event",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "First Interaction",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Send 6sense Company Details to GA4",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Google Ads - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Metadata.io + Google Ads - Conversion Event",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Google Ads - Conversion Linker",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "Matomo A/B - Demo - Sales Language",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - PDF Event - Hyperlink",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": null,
+   "display_name": "GA4 - Click Event - Top Nav",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Vimeo Auto-Event Listener",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Return Form Complete",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "6sense Session Storage Integration",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_name": "Test font - Figtree",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Join Community",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Drift - Email Capture",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "PZN Triggered - OT",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - 30s Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Fill new hidden fields from cookie",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Event - Form Return Bypass",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Form Abandons",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Click Event - Job Board Button",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Compliance Assessment Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "PZN Triggered - Retail",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "FormAbandon Listener - All Pages",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Event - Platform Walkthrough Displayed",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Advertising Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - View Gated Webinar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "First Interaction",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Content Downloads",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Drift",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Newsletter Subscription",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Bing - UET",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Event - Risk Calc Domain",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 event - vimeo video",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Matomo A/B - Demo - Sales Language",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "url parser",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Hubspot Form Completed",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Website Scroll Event",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "PZN - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - PDF Event - Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Conversion Linker",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Hubspot Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Facebook Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Matomo A/B - Home Page Headline",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Bing - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Engaged Visits 50%/20s",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Click Event - Top Nav",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Reg Live Webinar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Demo Form Fill",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Job Alert Sign Up",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - PDF Event - Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Contact Us",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "6sense Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Engaged Visits 75%/60s",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Product Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - PDF Event - Hyperlink",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_name": "EqualWeb",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Click Event - Footer",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - PDF Event - Bookmark Click",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - PDF Event - Open",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Click Event - Tracked Button",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Engaged Visits",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - DataGrail Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Send 6sense Company Details to GA4",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Unbounce Popup/Sticky Bar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Any Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_name": "Consent Banner Styles",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Cookie Control Test",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "PathFactory Cookies Permission",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Vimeo Auto-Event Listener",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Website Scroll Event",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Content Downloads",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Demo Form Fill",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Compliance Assessment Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Click Event - Job Board Button",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Form Abandons",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Conversion Linker",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 event - vimeo video",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Facebook Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Return Form Complete",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - DataGrail Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Event - Platform Walkthrough Displayed",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_name": "Consent Banner Styles",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Reg Live Webinar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - 30s Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Any Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Send 6sense Company Details to GA4",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "6sense Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Engaged Visits 75%/60s",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Bing - UET",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Event - Form Return Bypass",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Bing - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Hubspot Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Drift",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Advertising Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Hubspot Form Completed",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Contact Us",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Click Event - Top Nav",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Drift - Email Capture",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Product Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "6sense Session Storage Integration",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Click Event - Related Resources",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Fill new hidden fields from cookie",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Click Event - Footer",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "First Interaction",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Newsletter Subscription",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "url parser",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Click Event - Tracked Button",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Engaged Visits",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Engaged Visits 50%/20s",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "FormAbandon Listener - All Pages",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - View Gated Webinar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Matomo Analytics",
+   "vendor": "Matomo"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Vimeo Auto-Event Listener",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Web Personalization",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Demo Form Fill",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Event - Platform Walkthrough Displayed",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_name": "Hubspot Forms",
+   "vendor": "Hubspot"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Matomo Analytics",
+   "vendor": "Matomo"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Send 6sense Company Details to GA4",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - PDF Event - Hyperlink",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "FormAbandon Listener - All Pages",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Test font - Figtree",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Reactful/SiteAdapt",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Job Alert Sign Up",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "EqualWeb",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Vimeo Auto-Event Listener",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - PDF Event - Bookmark Click",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - View Gated Webinar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Click Event - Job Board Button",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Advertising Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata Display Segment",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Return Form Complete",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "6sense Session Storage Integration",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Unbounce Popup/Sticky Bar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Event - Form Return Bypass",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Test font - Figtree",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - PDF Event - Open",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "First Interaction",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - PDF Event - Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - DataGrail Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Click Event - Footer",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - (Form Name) Abandons",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Click Event - Job Board Button",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Conversion Linker",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 event - vimeo video",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Reg Live Webinar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Click Event - Tracked Button",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Unbounce Popup/Sticky Bar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - 30s Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Fill new hidden fields from cookie",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Website Scroll Event",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Matomo Core",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Hubspot Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Event - Risk Calc Domain",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Test Personalization",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - PDF Event - Bookmark Click",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Matomo A/B - Home Page Headline",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Form Abandons",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Hubspot Form Completed",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "6sense Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Event - Platform Walkthrough Displayed",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Join Community",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Matomo A/B - Home Page Headline",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Fill new hidden fields from cookie",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - PDF Event - Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "url parser",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata FB Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Matomo Core",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata.io + Google Ads - Conversion Event",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "FormAbandon Listener - All Pages",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - PDF Event - Hyperlink",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - DataGrail Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Advertising Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Job Alert Sign Up",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Click Event - Top Nav",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Conversion Linker",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Matomo A/B - Demo - Sales Language",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Product Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - View Gated Webinar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata Display Segment",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Engaged Visits",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "6sense Session Storage Integration",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Matomo A/B - Demo - Sales Language",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata FB Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Engaged Visits",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Product Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Reactful/SiteAdapt",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Drift - Email Capture",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata SiteScript",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "url parser",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Hubspot Form Completed",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - PDF Event - Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Reg Live Webinar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Click Event - Top Nav",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "EqualWeb",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Any Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Facebook Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Event - Risk Calc Domain",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Engaged Visits",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Click Event - Tracked Button",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Contact Us",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Content Downloads",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Contact Us",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Newsletter Subscription",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Drift",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - (Form Name) Abandons",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Any Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Content Downloads",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Event - Form Return Bypass",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Test Personalization",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Website Scroll Event",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Send 6sense Company Details to GA4",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Drift",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Facebook Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata SiteScript",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Engaged Visits",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata LI Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata.io + Google Ads - Conversion Event",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata LI Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata FB Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "6sense Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 event - vimeo video",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Drift - Email Capture",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata LI Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - PDF Event - Open",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Newsletter Subscription",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Click Event - Footer",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Form Abandons",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - UET",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Demo Form Fill",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Return Form Complete",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "First Interaction",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - PDF Event - Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata Display Segment",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - UET",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Hubspot Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata SiteScript",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Matomo Core",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Join Community",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata.io + Google Ads - Conversion Event",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - 30s Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "FormAbandon Listener - All Pages",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Form Abandons",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_name": "Typeform forms",
+   "vendor": "Typeform"
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Storylane JS",
+   "vendor": "Storylane"
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "PZN - Home Page",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Tag AW-800063845",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "First Interaction",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "PZN - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - PDF Event - Open",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Advertising Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "PathFactory Cookie Permission",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Engaged Visits 50%/20s",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Reddit Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Matomo A/B - Demo - Sales Language",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Click Event - Top Nav",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Vimeo Auto-Event Listener",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Event - Form Return Bypass",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Hubspot Form Completed",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "6sense Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Demo Form Fill",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - PDF Event - Bookmark Click",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Unbounce Popup/Sticky Bar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Hubspot Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Compliance Assessment Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Engaged Visits",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Pingdom",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Conversion Linker",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "6sense Session Storage Integration",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - DataGrail Tag",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Product Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Return Form Complete",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Ads - Engaged Visits 75%/60s",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Event - Platform Walkthrough Displayed",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Facebook Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - 30s Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Join Community",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Reg Live Webinar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Contact Us",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Drift - Email Capture",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - PDF Event - Hyperlink",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Send 6sense Company Details to GA4",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "EqualWeb",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Drift",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Test font - Figtree",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Newsletter Subscribe",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Website Scroll Event",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - Job Alert Sign Up",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - PDF Event - Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Click Event - Footer",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GA4 - View Gated Webinar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - PDF Event - Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Fill new hidden fields from cookie",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Content Downloads",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Newsletter Subscription",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Matomo A/B - Home Page Headline",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Click Event - Job Board Button",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "url parser",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Click Event - Tracked Button",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 event - vimeo video",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Event - Risk Calc Domain",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Twitter Ads - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Ads - Any Page View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - UET",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Bing - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "PZN Triggered - OT",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_name": "Consent Banner Styles",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "PZN Triggered - Retail",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Click Event - Related Resources",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "PathFactory Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Event - Consent Checker Domain",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "GAd - Offline Conversion Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Zoominfo Websights",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Event - OT Business Case",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Vector Tracking Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Storylane - Demo Open",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Storylane - Lead Identified",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Storylane Hubspot Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Event - Vendor Assessment View",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "GA4 - Event - OT Scan",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata Display Segment",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata.io + Google Ads - Form Completion",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "UB - cHTML Vimeo Listener",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "LinkedIn - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata LI Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "Reactful Site Personalization",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata SiteScript",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Metadata FB Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_name": "UB - Block personal email",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Google Tag AW-800063845",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - Bing - UET",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - GA - send client ID(Microsoft UET)",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "UB - Matomo Tag Manager",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - LinkedIn - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Vector Tracking Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - Bing - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - GAds - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - GA - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - LinkedIn Ads - Engaged Visits 50%/20",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "UB - Fill new hidden fields from cookie",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "UB - Matomo",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "UB Popup/Sticky Bar",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - Bing - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - LinkedIn Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "UB - GA - DataGrail Tag",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - GA - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "UB - Hubspot Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - LinkedIn - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - url parser",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - GA - Content Download",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - Facebook Pixel",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - Twitter Advertising Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - GAds - Conversion Linker",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - GAds - Demo Request",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "UB Form Listener",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - GAds - Platform Walkthrough",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - Drift",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - GA - Drift - Email Capture",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "UB - Block competitor email",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - 6sense Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - Send 6sense Company Details to GA4",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-functional",
+   "display_name": "UB - FormAbandon Listener - All Pages",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - GAds - Form Abandons",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - LinkedIn Ads - Engaged Visits 75%/60s",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - GAds - Engaged Visits",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - LinkedIn Ads - Demo Form Fill",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB - LinkedIn Ads - Form Abandons",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_name": "Consent Banner Styles",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "UB (legacy) - LinkedIn Ads - Engaged Visits 50%/20s",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "KB GA Tag",
+   "vendor": ""
+  },
+  {
+   "category_gtm_key": "dg-category-essential",
+   "display_name": "Consent Banner Styles",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-performance",
+   "display_name": "Hubspot Tracking",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Send 6sense Company Details to GA4",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "6sense Tag",
+   "vendor": null
+  },
+  {
+   "category_gtm_key": "dg-category-marketing",
+   "display_name": "Vector Tracking Pixel",
+   "vendor": null
+  }
+ ],
+ "published_at": "2026-02-24T00:33:39Z"
+}

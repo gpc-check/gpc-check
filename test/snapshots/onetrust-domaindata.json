@@ -1,0 +1,930 @@
+{
+ "ConsentModel": "opt-out",
+ "Groups": [
+  {
+   "OptanonGroupId": "1",
+   "GroupName": "Strictly Necessary Cookies",
+   "Parent": "",
+   "Type": "COOKIE",
+   "Status": "always active",
+   "FirstPartyCookies": [
+    {
+     "Name": "renderCtx",
+     "Host": "my.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "LSKey-c$CookieConsentPolicy",
+     "Host": "my.onetrust.com",
+     "IsSession": false,
+     "Length": "364",
+     "patternKey": "LsKey",
+     "isThirdParty": false
+    },
+    {
+     "Name": "state_nonce",
+     "Host": "ideas.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "__cf_bm",
+     "Host": "www.onetrust.com",
+     "IsSession": false,
+     "Length": "0",
+     "patternKey": "_cf_bm",
+     "isThirdParty": false
+    },
+    {
+     "Name": "__q_domainTest",
+     "Host": "onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "pctkr",
+     "Host": "my.onetrust.com",
+     "IsSession": false,
+     "Length": "365",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_aha_app_2",
+     "Host": "ideas.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "CookieConsentPolicy",
+     "Host": "my.onetrust.com",
+     "IsSession": false,
+     "Length": "364",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "-tld-IhQJ0wbEdH8Zpylse209g",
+     "Host": "onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "pctrk",
+     "Host": "my.onetrust.com",
+     "IsSession": false,
+     "Length": "364",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "__cflb",
+     "Host": "privacyportaluatde.onetrust.com",
+     "IsSession": false,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "com.adobe.alloy.getTld",
+     "Host": "onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "BIGipServerx",
+     "Host": "explore.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": "BIGipServer",
+     "isThirdParty": false
+    },
+    {
+     "Name": "return_to",
+     "Host": "ideas.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "OptanonAlertBoxClosed",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "364",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "XSRF-TOKEN",
+     "Host": "store.onetrust.com",
+     "IsSession": false,
+     "Length": "0",
+     "patternKey": "XSRF-TOKEN",
+     "isThirdParty": false
+    },
+    {
+     "Name": "__cf_bm",
+     "Host": "explore.onetrust.com",
+     "IsSession": false,
+     "Length": "0",
+     "patternKey": "_cf_bm",
+     "isThirdParty": false
+    },
+    {
+     "Name": "affinity",
+     "Host": "www.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "OptanonConsent",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "364",
+     "patternKey": null,
+     "isThirdParty": false
+    }
+   ],
+   "Hosts": [
+    {
+     "HostName": "force.com",
+     "DisplayName": "force.com",
+     "Cookies": [
+      {
+       "Name": "BrowserId",
+       "Host": "force.com",
+       "IsSession": false,
+       "Length": "362",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": "www.recaptcha.net",
+     "DisplayName": "www.recaptcha.net",
+     "Cookies": [
+      {
+       "Name": "_GRECAPTCHA",
+       "Host": "www.recaptcha.net",
+       "IsSession": false,
+       "Length": "179",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "OptanonGroupId": "2",
+   "GroupName": "Performance Cookies",
+   "Parent": "",
+   "Type": "COOKIE",
+   "Status": "active",
+   "FirstPartyCookies": [
+    {
+     "Name": "s_tp",
+     "Host": "onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_an_uid",
+     "Host": "www.onetrust.com",
+     "IsSession": false,
+     "Length": "6",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_clck",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "364",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "s_sq",
+     "Host": "onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_mkto_trk",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "399",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_biz_kvpA",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "0",
+     "patternKey": "_biz_",
+     "isThirdParty": false
+    },
+    {
+     "Name": "cebsp",
+     "Host": ".onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "s_ppv",
+     "Host": "www.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "s_vi",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "399",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_biz_uid",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "364",
+     "patternKey": "_biz_",
+     "isThirdParty": false
+    },
+    {
+     "Name": "_biz_*",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "364",
+     "patternKey": "_biz_",
+     "isThirdParty": false
+    },
+    {
+     "Name": "s_ac",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_biz_pendingA",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "364",
+     "patternKey": "_biz_",
+     "isThirdParty": false
+    },
+    {
+     "Name": "_uetvid",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "389",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_biz_dfsA",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "0",
+     "patternKey": "_biz_",
+     "isThirdParty": false
+    },
+    {
+     "Name": "s_fid",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "399",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_biz_nA",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "364",
+     "patternKey": "_biz_",
+     "isThirdParty": false
+    },
+    {
+     "Name": "_gcl_au",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "90",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_clsk",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "s_ips",
+     "Host": "onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "s_ppv",
+     "Host": "my.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "s_ppv",
+     "Host": "onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "s_cc",
+     "Host": "onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "__q_state_XXXXXXXXXXXXXXX",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "180",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_an_uid",
+     "Host": "myot-copilot.onetrust.com",
+     "IsSession": false,
+     "Length": "6",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_ce.clock_data",
+     "Host": ".onetrust.com",
+     "IsSession": false,
+     "Length": "365",
+     "patternKey": null,
+     "isThirdParty": false
+    }
+   ],
+   "Hosts": [
+    {
+     "HostName": "bizible.com",
+     "DisplayName": "bizible.com",
+     "Cookies": [
+      {
+       "Name": "_BUID",
+       "Host": "bizible.com",
+       "IsSession": false,
+       "Length": "364",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "OptanonGroupId": "3",
+   "GroupName": "Functional Cookies",
+   "Parent": "",
+   "Type": "COOKIE",
+   "Status": "active",
+   "FirstPartyCookies": [
+    {
+     "Name": "_gd_*",
+     "Host": "www.onetrust.com",
+     "IsSession": false,
+     "Length": "399",
+     "patternKey": "_gd",
+     "isThirdParty": false
+    },
+    {
+     "Name": "DRIFT_ALWAYS_Sens_IDS",
+     "Host": "www.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_gd_svisitor",
+     "Host": "www.onetrust.com",
+     "IsSession": false,
+     "Length": "399",
+     "patternKey": "_gd",
+     "isThirdParty": false
+    },
+    {
+     "Name": "DRIFT_visitCounts",
+     "Host": "www.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "DRIFT_SESSION_STARTED",
+     "Host": "www.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_biz_flagsA",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "364",
+     "patternKey": "_biz_",
+     "isThirdParty": false
+    },
+    {
+     "Name": "_gd_session",
+     "Host": "www.onetrust.com",
+     "IsSession": false,
+     "Length": "0",
+     "patternKey": "_gd",
+     "isThirdParty": false
+    },
+    {
+     "Name": "DRIFT_SESSION_ID",
+     "Host": "www.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_gd_*",
+     "Host": "myot-copilot.onetrust.com",
+     "IsSession": false,
+     "Length": "399",
+     "patternKey": "_gd",
+     "isThirdParty": false
+    },
+    {
+     "Name": "DRIFT_openTabs",
+     "Host": "www.onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_gd_visitor",
+     "Host": "www.onetrust.com",
+     "IsSession": false,
+     "Length": "399",
+     "patternKey": "_gd",
+     "isThirdParty": false
+    }
+   ],
+   "Hosts": [
+    {
+     "HostName": "clarity.ms",
+     "DisplayName": "clarity.ms",
+     "Cookies": [
+      {
+       "Name": "MUID",
+       "Host": "clarity.ms",
+       "IsSession": false,
+       "Length": "389",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": "www.surveymonkey.com",
+     "DisplayName": "www.surveymonkey.com",
+     "Cookies": [
+      {
+       "Name": "_splunk_rum_sid",
+       "Host": "www.surveymonkey.com",
+       "IsSession": false,
+       "Length": "0",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": "c.clarity.ms",
+     "DisplayName": "c.clarity.ms",
+     "Cookies": [
+      {
+       "Name": "ANONCHK",
+       "Host": "c.clarity.ms",
+       "IsSession": false,
+       "Length": "0",
+       "patternKey": null,
+       "isThirdParty": false
+      },
+      {
+       "Name": "MR",
+       "Host": "c.clarity.ms",
+       "IsSession": false,
+       "Length": "6",
+       "patternKey": null,
+       "isThirdParty": false
+      },
+      {
+       "Name": "SM",
+       "Host": "c.clarity.ms",
+       "IsSession": true,
+       "Length": "0",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": "salesforce.com",
+     "DisplayName": "salesforce.com",
+     "Cookies": [
+      {
+       "Name": "BrowserId",
+       "Host": "salesforce.com",
+       "IsSession": false,
+       "Length": "364",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": "surveymonkey.com",
+     "DisplayName": "surveymonkey.com",
+     "Cookies": [
+      {
+       "Name": "ep201",
+       "Host": "surveymonkey.com",
+       "IsSession": false,
+       "Length": "0",
+       "patternKey": null,
+       "isThirdParty": false
+      },
+      {
+       "Name": "ep203",
+       "Host": "surveymonkey.com",
+       "IsSession": false,
+       "Length": "89",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "OptanonGroupId": "4",
+   "GroupName": "Targeting Cookies",
+   "Parent": "",
+   "Type": "COOKIE",
+   "Status": "active",
+   "FirstPartyCookies": [
+    {
+     "Name": "_gcl_aw",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "90",
+     "patternKey": "aw",
+     "isThirdParty": false
+    },
+    {
+     "Name": "_gcl_gs",
+     "Host": "onetrust.com",
+     "IsSession": true,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "AMCV_xxxxxAdobeOrg",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "389",
+     "patternKey": "AMCV_",
+     "isThirdParty": false
+    },
+    {
+     "Name": "_uetsid",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "adcloud",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "399",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "kndctr_31CC356A621EF84D0A495CE7_AdobeOrg_cluster",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "0",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_gcl_ag",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "90",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_rdt_uuid",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "89",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_ce.s",
+     "Host": ".onetrust.com",
+     "IsSession": false,
+     "Length": "365",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "kndctr_31CC356A621EF84D0A495CE7_AdobeOrg_identity",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "394",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "kndctr_31CC356A621EF84D0A495CE7_AdobeOrg_consent",
+     "Host": "onetrust.com",
+     "IsSession": false,
+     "Length": "179",
+     "patternKey": null,
+     "isThirdParty": false
+    },
+    {
+     "Name": "_rdt_uuid",
+     "Host": "www.onetrust.com",
+     "IsSession": false,
+     "Length": "89",
+     "patternKey": null,
+     "isThirdParty": false
+    }
+   ],
+   "Hosts": [
+    {
+     "HostName": "linkedin.com",
+     "DisplayName": "LinkedIn",
+     "Cookies": [
+      {
+       "Name": "bcookie",
+       "Host": "linkedin.com",
+       "IsSession": false,
+       "Length": "364",
+       "patternKey": null,
+       "isThirdParty": false
+      },
+      {
+       "Name": "li_gc",
+       "Host": "linkedin.com",
+       "IsSession": false,
+       "Length": "179",
+       "patternKey": null,
+       "isThirdParty": false
+      },
+      {
+       "Name": "lidc",
+       "Host": "linkedin.com",
+       "IsSession": false,
+       "Length": "0",
+       "patternKey": null,
+       "isThirdParty": false
+      },
+      {
+       "Name": "__cf_bm",
+       "Host": "linkedin.com",
+       "IsSession": false,
+       "Length": "0",
+       "patternKey": "_cf_bm",
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": ".ws.zoominfo.com ",
+     "DisplayName": ".ws.zoominfo.com ",
+     "Cookies": [
+      {
+       "Name": "_cfuvid",
+       "Host": ".ws.zoominfo.com ",
+       "IsSession": true,
+       "Length": "0",
+       "patternKey": null,
+       "isThirdParty": false
+      },
+      {
+       "Name": "visitorid",
+       "Host": ".ws.zoominfo.com ",
+       "IsSession": false,
+       "Length": "730",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": "c.bing.com",
+     "DisplayName": "c.bing.com",
+     "Cookies": [
+      {
+       "Name": "MR",
+       "Host": "c.bing.com",
+       "IsSession": false,
+       "Length": "6",
+       "patternKey": null,
+       "isThirdParty": false
+      },
+      {
+       "Name": "SRM_B",
+       "Host": "c.bing.com",
+       "IsSession": false,
+       "Length": "389",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": "6sc.co",
+     "DisplayName": "6sc.co",
+     "Cookies": [
+      {
+       "Name": "6suuid",
+       "Host": "6sc.co",
+       "IsSession": false,
+       "Length": "399",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": "bing.com",
+     "DisplayName": "bing.com",
+     "Cookies": [
+      {
+       "Name": "MUID",
+       "Host": "bing.com",
+       "IsSession": false,
+       "Length": "389",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": "bttrack.com",
+     "DisplayName": "bttrack.com",
+     "Cookies": [
+      {
+       "Name": "Bidtellect Native Ads",
+       "Host": "bttrack.com",
+       "IsSession": false,
+       "Length": "365",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": "onetrust.com",
+     "DisplayName": "onetrust.com",
+     "Cookies": [
+      {
+       "Name": "_zitok",
+       "Host": "onetrust.com",
+       "IsSession": false,
+       "Length": "365",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": "assets.adobedtm.com",
+     "DisplayName": "assets.adobedtm.com",
+     "Cookies": [
+      {
+       "Name": "kndctr_31CC356A621EF84D0A495CE7_AdobeOrg_consent",
+       "Host": "assets.adobedtm.com",
+       "IsSession": false,
+       "Length": "0",
+       "patternKey": null,
+       "isThirdParty": false
+      },
+      {
+       "Name": "kndctr_31CC356A621EF84D0A495CE7_AdobeOrg_*",
+       "Host": "assets.adobedtm.com",
+       "IsSession": false,
+       "Length": "0",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    },
+    {
+     "HostName": "tag.simpli.fi",
+     "DisplayName": "tag.simpli.fi",
+     "Cookies": [
+      {
+       "Name": "Simpli.fi DSP",
+       "Host": "tag.simpli.fi",
+       "IsSession": false,
+       "Length": "365",
+       "patternKey": null,
+       "isThirdParty": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "OptanonGroupId": "5",
+   "GroupName": "Social Media Cookies",
+   "Parent": "",
+   "Type": "COOKIE",
+   "Status": "active",
+   "FirstPartyCookies": [],
+   "Hosts": []
+  },
+  {
+   "OptanonGroupId": "6",
+   "GroupName": "Sale, sharing and targeting advertisement",
+   "Parent": "",
+   "Type": "COOKIE",
+   "Status": "active",
+   "FirstPartyCookies": [],
+   "Hosts": []
+  },
+  {
+   "OptanonGroupId": "7",
+   "GroupName": "Our business processing",
+   "Parent": "",
+   "Type": "COOKIE",
+   "Status": "active",
+   "FirstPartyCookies": [],
+   "Hosts": []
+  }
+ ]
+}

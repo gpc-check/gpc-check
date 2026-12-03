@@ -1,0 +1,336 @@
+// End-to-end run of the real extension files in jsdom: content.js injects the
+// adapters and page.js, talks to the real background.js through a fake
+// browser.* API, then popup.js and report.js render the stored record.
+// Takes ~16 s (the content script's real 15 s detection window).
+//
+//   npm i jsdom && node test/integration.js
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const { JSDOM, requestInterceptor, VirtualConsole } = require("jsdom");
+const F = require("./fixtures.js");
+
+const EXT = path.join(__dirname, "..", "extension");
+const read = (f) => fs.readFileSync(path.join(EXT, f), "utf8");
+const extUrl = (f) => `https://gpc-check.extension/${f}`;
+
+// ---------------- fake extension runtime + real background ----------------
+const storage = {};
+const badges = {};
+let listener = null;
+const clone = (v) => (v === undefined ? v : JSON.parse(JSON.stringify(v)));
+const storageListeners = [];
+const fakeApi = {
+  runtime: {
+    getURL: extUrl,
+    onMessage: { addListener: (fn) => (listener = fn) },
+    sendMessage: (msg) => { throw new Error("set per tab"); },
+  },
+  storage: {
+    local: {
+      get: async (k) => (k == null ? clone(storage) : k in storage ? { [k]: clone(storage[k]) } : {}),
+      set: async (o) => {
+        for (const [k, v] of Object.entries(o)) {
+          storage[k] = clone(v);
+          storageListeners.forEach((fn) => fn({ [k]: { newValue: clone(v) } }, "local"));
+        }
+      },
+      remove: async (k) => [].concat(k).forEach((x) => delete storage[x]),
+    },
+    onChanged: { addListener: (fn) => storageListeners.push(fn) },
+  },
+  action: {
+    setBadgeText: async ({ tabId, text }) => ((badges[tabId] = badges[tabId] || {}).text = text),
+    setBadgeBackgroundColor: async ({ tabId, color }) => ((badges[tabId] = badges[tabId] || {}).color = color),
+  },
+  // store() checks the tab still shows the snapshot's URL before writing.
+  tabs: {
+    onUpdated: { addListener() {} },
+    onRemoved: { addListener() {} },
+    get: async (id) => {
+      if (!tabs[id]) throw new Error(`No tab with id: ${id}`);
+      return { id, url: tabs[id].url };
+    },
+  },
+};
+const bgFetchLog = [];
+const tabListeners = {};
+const BG_JSON = { [F.DG_METADATA_URL]: F.DG_METADATA, [F.OSANO_DISCLOSURE_URL]: F.OSANO_DISCLOSURE };
+// Only the CMP vendors' script and geolocation hosts, not their own websites.
+const BLOCKED = /cookielaw\.org|geolocation\.onetrust\.com|cmp\.osano\.com/;
+globalThis.browser = fakeApi;
+globalThis.fetch = async (url) => {
+  bgFetchLog.push(url);
+  if (url in BG_JSON) return { ok: true, status: 200, json: async () => clone(BG_JSON[url]) };
+  if (/gpc\.json$/.test(url)) return { ok: false, status: 404, text: async () => "" };
+  if (BLOCKED.test(url)) throw new TypeError("Load failed");
+  if (/cmplist/.test(url)) throw new TypeError("offline");
+  return { ok: true, status: 200, json: async () => ({}), text: async () => "" };
+};
+require(path.join(EXT, "background.js"));
+
+// ---------------- a page with the content script ----------------
+// Extension files are served from disk; site scripts come back empty (the
+// scenario sets the CMP globals itself).
+const js = (body) => new Response(body, { headers: { "Content-Type": "application/javascript" } });
+const resources = () => ({
+  interceptors: [
+    requestInterceptor((request) =>
+      request.url.startsWith("https://gpc-check.extension/") ? js(read(request.url.split("/").pop())) : js("")
+    ),
+  ],
+});
+
+function openTab(tabId, { url, scripts, hosts, blocked, setup }) {
+  const html = `<!doctype html><html><head>${scripts.map((s) => `<script src="${s.src}"${s.attr || ""}></script>`).join("")}</head><body></body></html>`;
+  const dom = new JSDOM(html, { url, runScripts: "dangerously", resources: resources(), pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
+  const w = dom.window;
+  // jsdom delivers window.postMessage with event.source === null; browsers set it to the window.
+  w.postMessage = (data) => setTimeout(() => w.dispatchEvent(new w.MessageEvent("message", { data: clone(data), source: w })), 0);
+  w.browser = {
+    runtime: {
+      getURL: extUrl,
+      sendMessage: (msg) => new Promise((res) => listener(clone(msg), { tab: { id: tabId } }, (v) => res(clone(v)))),
+      onMessage: { addListener: (fn) => (tabListeners[tabId] = fn) },
+    },
+  };
+  w.fetch = async (u) => {
+    if (/gpc\.json$/.test(u)) return { ok: false, status: 404 };
+    if (blocked && BLOCKED.test(u)) throw new w.TypeError("Load failed");
+    return { ok: true, status: 0, type: "opaque" };
+  };
+  const entries = Object.entries(F.hostCounts(hosts)).flatMap(([h, n]) =>
+    Array.from({ length: n }, (_, i) => ({ name: `https://${h}/asset-${i % 3}.js?x=${i}`, initiatorType: i % 2 ? "script" : "img" }))
+  );
+  w.PerformanceObserver = class {
+    constructor(cb) { this.cb = cb; }
+    observe() { this.cb({ getEntries: () => entries }); }
+  };
+  setup(w);
+  w.eval(read("content.js"));
+  return dom;
+}
+
+const osanoScripts = [{ src: F.OSANO_SCRIPT }];
+const onetrustScripts = [{ src: F.OT_STUB, attr: ` data-domain-script="${F.OT_DOMAIN_SCRIPT}"` }];
+const dgScripts = [{ src: F.DG_SCRIPT }];
+const OT = "https://www.onetrust.com/";
+const OS = "https://www.osano.com/";
+const DG = "https://www.datagrail.io/";
+const later = (ms, fn) => setTimeout(fn, ms);
+
+const tabs = {
+  1: { url: DG, scripts: dgScripts, hosts: F.DG_HOSTS,
+       setup: (w) => later(500, () => (w.DG_BANNER_API = F.datagrailWindow().DG_BANNER_API)) },
+  2: { url: OT, scripts: onetrustScripts, hosts: F.OT_HOSTS,
+       setup: (w) => later(6000, () => Object.assign(w, { OneTrust: F.onetrustWindow().OneTrust, OnetrustActiveGroups: ",1,2,3,4," })) }, // loads late
+  3: { url: OS, scripts: osanoScripts, hosts: F.OSANO_HOSTS,
+       setup: (w) => later(2500, () => (w.Osano = F.osanoWindow().Osano)) },
+  4: { url: OT, scripts: onetrustScripts, hosts: F.OT_HOSTS, blocked: true, setup() {} },
+  5: { url: OS, scripts: osanoScripts, hosts: F.OSANO_HOSTS, blocked: true, setup() {} },
+  6: { url: "https://www.example.com/", scripts: [{ src: "https://www.googletagmanager.com/gtm.js" }], hosts: { "www.example.com": 9, "www.googletagmanager.com": 2, "connect.facebook.net": 1 },
+       setup: (w) => Object.defineProperty(w.navigator, "globalPrivacyControl", { value: true }) },
+  // GPC on and Targeting (group 4) off. One targeting cookie is left from an earlier visit, one is set during the load.
+  7: { url: OT, scripts: onetrustScripts, hosts: F.OT_HOSTS,
+       setup: (w) => {
+         Object.defineProperty(w.navigator, "globalPrivacyControl", { value: true });
+         w.document.cookie = "_rdt_uuid=old";
+         later(1000, () => {
+           Object.assign(w, { OneTrust: F.onetrustWindow().OneTrust, OnetrustActiveGroups: ",1,2,3," });
+           w.document.cookie = "_gcl_aw=new";
+         });
+       } },
+};
+
+const counts = (rec) => rec.buckets.filter((b) => b.present).map((b) => b.categories.reduce((a, c) => a + c.declared.count, 0)).join("/");
+let failed = 0;
+const check = (name, fn) => {
+  try {
+    fn();
+    console.log(`ok   ${name}`);
+  } catch (e) {
+    failed++;
+    console.log(`FAIL ${name}\n     ${e.message}`);
+  }
+};
+
+async function renderPage(file, script, tabId, search = "", tabUrl) {
+  const dom = new JSDOM(read(file).replace(/<script src="[^"]+"><\/script>/g, ""), { url: extUrl(file) + search, runScripts: "outside-only", pretendToBeVisual: true });
+  const w = dom.window;
+  w.browser = {
+    ...fakeApi,
+    runtime: { ...fakeApi.runtime, sendMessage: (msg) => new Promise((res) => listener(clone(msg), {}, (v) => res(clone(v)))) },
+    tabs: {
+      query: async () => [{ id: tabId, url: tabUrl !== undefined ? tabUrl : (tabs[tabId] || { url: "https://nothing.example/" }).url }],
+      create: async () => {},
+      reload: async () => {},
+      sendMessage: (id, msg) => new Promise((res, rej) => (tabListeners[id] ? tabListeners[id](msg, {}, res) : rej(new Error("no content script")))),
+    },
+  };
+  if (file === "report.html") {
+    w.eval(read("cmp-schema.js"));
+    w.eval(read("analyze.js"));
+  }
+  w.eval(read(script));
+  await new Promise((r) => setTimeout(r, 200));
+  return w.document;
+}
+
+(async () => {
+  const doms = Object.entries(tabs).map(([id, t]) => openTab(Number(id), t));
+  const midway = new Promise((r) => setTimeout(() => r(clone(storage)), 4000));
+  const mid = await midway;
+  await new Promise((r) => setTimeout(r, 13500));
+  const rec = (id) => storage[`tab:${id}`];
+
+  check("mid-run (4 s): onetrust.com's late OneTrust is 'pending', not blocked or missing", () => {
+    assert.equal(mid["tab:2"].cmp.status, "pending");
+    assert.notEqual(mid["tab:2"].result.status, "cmp_blocked");
+    assert.equal(mid["tab:6"].cmp.status, "pending");
+  });
+  check("datagrail.io end to end: DataGrail via SDK, 10/117/27/312/82, inventory fetched by the background", () => {
+    assert.equal(rec(1).cmp.label, "DataGrail · via SDK");
+    assert.equal(counts(rec(1)), "10/117/27/312/82");
+    assert.ok(rec(1).findings.some((f) => /Bing Ads: 2 declared items filed under Functional/.test(f.text)));
+    assert.equal(bgFetchLog.filter((u) => u === F.DG_METADATA_URL).length, 1);
+  });
+  check("onetrust.com end to end: OneTrust found on a later pass, Targeting 27 cookies · 9 hosts, LinkedIn undeclared", () => {
+    assert.equal(rec(2).cmp.label, "OneTrust · via SDK");
+    const c4 = rec(2).buckets.find((b) => b.bucket === "targeting").categories.find((c) => c.key === "4");
+    assert.equal(c4.parent, null);
+    assert.equal(c4.declared.text, "27 cookies · 9 hosts");
+    assert.equal(rec(2).buckets.find((b) => b.bucket === "social").categories[0].declared.count, 0);
+    assert.ok(rec(2).loaded.hosts.find((h) => h.host === "snap.licdn.com").undeclared);
+  });
+  check("osano.com end to end: Osano via SDK, 14/12/6/16, 90 requests aggregated to one row", () => {
+    assert.equal(rec(3).cmp.label, "Osano · via SDK");
+    assert.equal(counts(rec(3)), "14/12/6/16");
+    const www = rec(3).loaded.hosts.find((h) => h.host === "www.osano.com");
+    assert.equal(www.requests, 90);
+    assert.ok(rec(3).raw.resources["www.osano.com"].paths.length <= 4);
+    assert.equal(rec(3).cmp.jurisdiction, "us-dc");
+  });
+  check("Blocker on: onetrust.com and osano.com both end as 'CMP blocked' with the BLK badge", () => {
+    for (const id of [4, 5]) {
+      assert.equal(rec(id).result.status, "cmp_blocked");
+      assert.equal(rec(id).result.label, "CMP blocked");
+      assert.deepEqual(rec(id).cmp.probe, { page: "fail", ext: "fail" });
+      assert.equal(badges[id].text, "BLK");
+    }
+    assert.equal(rec(4).cmp.label, "OneTrust · blocked");
+    assert.equal(rec(5).cmp.label, "Osano · blocked");
+  });
+  check("No CMP: GPC on, trackers load, no CMP after 15 s", () => {
+    assert.equal(rec(6).gpcSent, true);
+    assert.equal(rec(6).result.status, "no_cmp");
+    assert.equal(rec(6).cmp.label, "No CMP");
+  });
+  check("inventory cached per site, not per tab: one fetch for two osano.com tabs", () => {
+    assert.equal(bgFetchLog.filter((u) => u === F.OSANO_DISCLOSURE_URL).length, 1);
+    assert.equal(counts(rec(5)), "14/12/6/16");
+    assert.ok(storage["inv:www.osano.com"] && storage["inv:www.onetrust.com"] && storage["inv:www.datagrail.io"]);
+    assert.ok(Date.now() - storage["inv:www.osano.com"].ts < 20000);
+  });
+
+  const popup = await renderPage("popup.html", "popup.js", 2);
+  check("popup renders: status, CMP badge, bucket table", () => {
+    assert.equal(popup.getElementById("cmp").textContent, "OneTrust · via SDK");
+    assert.equal(popup.getElementById("label").textContent, "GPC is off");
+    const rows = [...popup.querySelectorAll("main > table tr")].map((tr) => [...tr.children].map((td) => td.textContent).join(" | "));
+    assert.equal(rows[0], "Bucket | Site's label | State | Declared | Loaded");
+    assert.ok(rows.includes("Performance | Performance Cookies | On | 27 | 1"), rows.join("\n"));
+    assert.ok(rows.includes("Targeting/Advertising | Targeting Cookies | On | 27 | 11"), rows.join("\n"));
+    assert.ok(rows.includes(" | Sale, sharing and targeting advertisement | Off | 0 | 0"), rows.join("\n"));
+    assert.ok(rows.includes("Social media | Social Media Cookies | Off | 0 | 0"), rows.join("\n"));
+  });
+  check("popup: focus before any click or key is dropped (Safari focuses Recheck on open), Tab focus works after a key", () => {
+    const doc = popup, w = doc.defaultView, btn = doc.getElementById("recheck");
+    btn.focus();
+    assert.notEqual(doc.activeElement, btn, "auto-focus was kept");
+    assert.equal(doc.body.scrollTop, 0);
+    doc.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+    btn.focus();
+    assert.equal(doc.activeElement, btn, "focus after a key press was dropped");
+  });
+  const popupT = await renderPage("popup.html", "popup.js", 1);
+  check("popup says 'not a category on this CMP' for datagrail.io's missing Social bucket", () => {
+    const rows = [...popupT.querySelectorAll("main > table tr")].map((tr) => [...tr.children].map((td) => td.textContent).join(" | "));
+    assert.ok(rows.includes("Social media | not a category on this CMP"), rows.join("\n"));
+    assert.ok(rows.includes("Functional | Functional | On | 27 | n/a"), rows.join("\n"));
+  });
+  const popupB = await renderPage("popup.html", "popup.js", 4);
+  check("popup blocked state", () => {
+    assert.equal(popupB.getElementById("label").textContent, "CMP blocked");
+    assert.equal(popupB.getElementById("cmp").className, "chip warn");
+    assert.ok(/blocked/.test(popupB.querySelector("main .summary").textContent));
+    const state = [...popupB.querySelectorAll("main > table tr")].slice(1).map((tr) => tr.children[2].textContent);
+    assert.ok(state.includes("Unknown"), "cached categories shown, state unknown while blocked");
+  });
+  // A tab the extension can't access has no URL but can still hold an older page's record.
+  const popupNoAccess = await renderPage("popup.html", "popup.js", 2, "", null);
+  check("popup on a site it can't access says so, not the tab's older record", () => {
+    assert.equal(popupNoAccess.getElementById("label").textContent, "No access to this site");
+    assert.equal(popupNoAccess.getElementById("host").textContent, "");
+    assert.ok(popupNoAccess.getElementById("cmp").hidden, "no CMP chip from the old record");
+    assert.ok(/^Safari hasn't given GPC Check access to this website/.test(popupNoAccess.querySelector("main .empty").textContent));
+  });
+  const popupOther = await renderPage("popup.html", "popup.js", 2, "", "https://www.example.com/");
+  check("popup ignores a stored record for a different site than the tab's", () => {
+    assert.equal(popupOther.getElementById("label").textContent, "No data yet");
+    assert.equal(popupOther.getElementById("host").textContent, "www.example.com");
+    assert.ok(popupOther.getElementById("cmp").hidden);
+  });
+  const popupNone = await renderPage("popup.html", "popup.js", 99);
+  check("popup with no record says which half isn't answering", () => {
+    const t = popupNone.getElementById("diag").textContent;
+    assert.ok(/Background: running v\d+\.\d+\.\d+, \d+ snapshots received\./.test(t), t);
+    assert.ok(/Page script: not answering \(Error: no content script\)/.test(t), t);
+  });
+  const ping = await new Promise((res) => tabListeners[2]({ type: "ping" }, {}, res));
+  check("content ping: 7 passes, all stored, bridge ready, no error", () => {
+    assert.equal(ping.passes, 7);
+    assert.equal(ping.acked, 7);
+    assert.equal(ping.pageReady, true);
+    assert.equal(ping.lastError, null);
+  });
+  const report = await renderPage("report.html", "report.js", 1, "?tab=1");
+  check("report renders: three tabs, Bing UET listed under Functional, export buttons", () => {
+    const text = report.getElementById("tab-categories").textContent;
+    assert.ok(/Functional/.test(text) && /Bing - UET/.test(text));
+    assert.ok(/×2/.test(text) && /×3/.test(text), "repeated tags collapsed");
+    assert.ok(report.getElementById("tab-hosts").querySelectorAll("tr").length === Object.keys(F.DG_HOSTS).length + 1);
+    assert.equal(JSON.parse(report.querySelector("#tab-raw pre").textContent).cmp.name, "DataGrail");
+    assert.deepEqual([...report.querySelectorAll("#meta button")].map((b) => b.textContent), ["Export CSV", "Export JSON"]);
+    assert.ok(/Bing Ads: 2/.test(report.getElementById("findings").textContent));
+  });
+  const reportM = await renderPage("report.html", "report.js", 2, "?tab=2");
+  check("report Loaded hosts: snap.licdn.com flagged undeclared on onetrust.com", () => {
+    const row = [...reportM.querySelectorAll("#tab-hosts tr")].find((tr) => tr.children[0].textContent === "snap.licdn.com");
+    assert.ok(/undeclared/.test(row.children[4].textContent) && /social/.test(row.children[4].textContent));
+    const adobe = [...reportM.querySelectorAll("#tab-hosts tr")].find((tr) => tr.children[0].textContent === "assets.adobedtm.com");
+    assert.equal(adobe.children[2].textContent, "Targeting/Advertising · Targeting Cookies");
+  });
+
+  const reportOff = await renderPage("report.html", "report.js", 7, "?tab=7");
+  check("report 'Loaded while opted out': hosts and cookies listed, Categories count highlighted", () => {
+    const box = reportOff.getElementById("offload");
+    assert.equal(box.hidden, false);
+    assert.ok(/GPC was sent/.test(box.textContent) && /Targeting Cookies/.test(box.textContent));
+    const rows = [...box.querySelectorAll("tr")].map((tr) => [...tr.children].map((td) => td.textContent));
+    assert.ok(rows.some((r) => r[0] === "assets.adobedtm.com" && /Targeting Cookies/.test(r[2])), JSON.stringify(rows.slice(0, 4)));
+    assert.ok(rows.some((r) => r[0] === "_gcl_aw" && r[2] === "Set during this load"));
+    assert.ok(rows.some((r) => r[0] === "_rdt_uuid" && r[2] === "Already there at page start"));
+    assert.ok(reportOff.querySelectorAll("#tab-categories td.hot").length >= 2, "group 4 host and cookie counts highlighted");
+    const adobe = [...reportOff.querySelectorAll("#tab-hosts tr")].find((tr) => tr.children[0].textContent === "assets.adobedtm.com");
+    assert.ok(/category off/.test(adobe.children[4].textContent));
+    assert.ok(/_gcl_aw/.test(reportOff.getElementById("tab-cookies").textContent));
+    assert.ok(/Still loaded with/.test(reportOff.getElementById("findings").textContent));
+  });
+  check("report with nothing off keeps the section hidden (datagrail.io, all on)", () => {
+    assert.equal(report.getElementById("offload").hidden, true);
+  });
+
+  doms.forEach((d) => d.window.close());
+  console.log(failed ? `\n${failed} FAILED` : "\nall passed");
+  process.exit(failed ? 1 : 0);
+})();

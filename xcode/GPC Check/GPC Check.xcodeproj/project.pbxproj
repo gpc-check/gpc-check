@@ -1,0 +1,655 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9A58CBFF309CF46300954E22 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A58CBFE309CF46300954E22 /* AppDelegate.swift */; };
+		9A58CC03309CF46300954E22 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC01309CF46300954E22 /* Main.html */; };
+		9A58CC05309CF46300954E22 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC04309CF46300954E22 /* Icon.png */; };
+		9A58CC07309CF46300954E22 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC06309CF46300954E22 /* Style.css */; };
+		9A58CC09309CF46300954E22 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC08309CF46300954E22 /* Script.js */; };
+		9A58CC0B309CF46300954E22 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A58CC0A309CF46300954E22 /* ViewController.swift */; };
+		9A58CC0E309CF46300954E22 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC0C309CF46300954E22 /* Main.storyboard */; };
+		9A58CC10309CF46400954E22 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC0F309CF46400954E22 /* Assets.xcassets */; };
+		9A58CC17309CF46400954E22 /* GPC Check Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9A58CC16309CF46400954E22 /* GPC Check Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9A58CC1C309CF46400954E22 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A58CC1B309CF46400954E22 /* SafariWebExtensionHandler.swift */; };
+		9A58CC30309CF46400954E22 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC28309CF46400954E22 /* popup.js */; };
+		9A58CC31309CF46400954E22 /* page.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC29309CF46400954E22 /* page.js */; };
+		9A58CC32309CF46400954E22 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC2A309CF46400954E22 /* background.js */; };
+		9A58CC33309CF46400954E22 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC2B309CF46400954E22 /* popup.html */; };
+		9A58CC34309CF46400954E22 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC2C309CF46400954E22 /* README.md */; };
+		9A58CC35309CF46400954E22 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC2D309CF46400954E22 /* icons */; };
+		9A58CC36309CF46400954E22 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC2E309CF46400954E22 /* manifest.json */; };
+		9A58CC37309CF46400954E22 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC2F309CF46400954E22 /* content.js */; };
+		9A94300D30AB434400C650D9 /* adapter-osano.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300930AB434400C650D9 /* adapter-osano.js */; };
+		9A94300E30AB434400C650D9 /* adapter-datagrail.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300C30AB434400C650D9 /* adapter-datagrail.js */; };
+		9A94300F30AB434400C650D9 /* cmp-schema.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300730AB434400C650D9 /* cmp-schema.js */; };
+		9A94301030AB434400C650D9 /* adapter-onetrust.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300A30AB434400C650D9 /* adapter-onetrust.js */; };
+		9A94301130AB434400C650D9 /* report.html in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300530AB434400C650D9 /* report.html */; };
+		9A94301230AB434400C650D9 /* report.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300630AB434400C650D9 /* report.js */; };
+		9A94301330AB434400C650D9 /* adapter-iab.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300B30AB434400C650D9 /* adapter-iab.js */; };
+		9A94301430AB434400C650D9 /* analyze.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300830AB434400C650D9 /* analyze.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9A58CC18309CF46400954E22 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9A58CBF3309CF46300954E22 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9A58CC15309CF46400954E22;
+			remoteInfo = "GPC Check Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9A58CC23309CF46400954E22 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				9A58CC17309CF46400954E22 /* GPC Check Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		9A58CBFB309CF46300954E22 /* GPC Check.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "GPC Check.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A58CBFE309CF46300954E22 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		9A58CC02309CF46300954E22 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		9A58CC04309CF46300954E22 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		9A58CC06309CF46300954E22 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		9A58CC08309CF46300954E22 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		9A58CC0A309CF46300954E22 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		9A58CC0D309CF46300954E22 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		9A58CC0F309CF46400954E22 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9A58CC11309CF46400954E22 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9A58CC16309CF46400954E22 /* GPC Check Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "GPC Check Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A58CC1B309CF46400954E22 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		9A58CC1D309CF46400954E22 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9A58CC28309CF46400954E22 /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = popup.js; path = Resources/popup.js; sourceTree = "<group>"; };
+		9A58CC29309CF46400954E22 /* page.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = page.js; path = Resources/page.js; sourceTree = "<group>"; };
+		9A58CC2A309CF46400954E22 /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = Resources/background.js; sourceTree = "<group>"; };
+		9A58CC2B309CF46400954E22 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = popup.html; path = Resources/popup.html; sourceTree = "<group>"; };
+		9A58CC2C309CF46400954E22 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = Resources/README.md; sourceTree = "<group>"; };
+		9A58CC2D309CF46400954E22 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = Resources/icons; sourceTree = "<group>"; };
+		9A58CC2E309CF46400954E22 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = Resources/manifest.json; sourceTree = "<group>"; };
+		9A58CC2F309CF46400954E22 /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = content.js; path = Resources/content.js; sourceTree = "<group>"; };
+		9A94300530AB434400C650D9 /* report.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = report.html; path = Resources/report.html; sourceTree = "<group>"; };
+		9A94300630AB434400C650D9 /* report.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = report.js; path = Resources/report.js; sourceTree = "<group>"; };
+		9A94300730AB434400C650D9 /* cmp-schema.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "cmp-schema.js"; path = "Resources/cmp-schema.js"; sourceTree = "<group>"; };
+		9A94300830AB434400C650D9 /* analyze.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = analyze.js; path = Resources/analyze.js; sourceTree = "<group>"; };
+		9A94300930AB434400C650D9 /* adapter-osano.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-osano.js"; path = "Resources/adapter-osano.js"; sourceTree = "<group>"; };
+		9A94300A30AB434400C650D9 /* adapter-onetrust.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-onetrust.js"; path = "Resources/adapter-onetrust.js"; sourceTree = "<group>"; };
+		9A94300B30AB434400C650D9 /* adapter-iab.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-iab.js"; path = "Resources/adapter-iab.js"; sourceTree = "<group>"; };
+		9A94300C30AB434400C650D9 /* adapter-datagrail.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-datagrail.js"; path = "Resources/adapter-datagrail.js"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9A58CBF8309CF46300954E22 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		9A58CC13309CF46400954E22 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		9A58CBF2309CF46300954E22 = {
+			isa = PBXGroup;
+			children = (
+				9A58CBFD309CF46300954E22 /* GPC Check */,
+				9A58CC1A309CF46400954E22 /* GPC Check Extension */,
+				9A58CBFC309CF46300954E22 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9A58CBFC309CF46300954E22 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9A58CBFB309CF46300954E22 /* GPC Check.app */,
+				9A58CC16309CF46400954E22 /* GPC Check Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9A58CBFD309CF46300954E22 /* GPC Check */ = {
+			isa = PBXGroup;
+			children = (
+				9A58CBFE309CF46300954E22 /* AppDelegate.swift */,
+				9A58CC0A309CF46300954E22 /* ViewController.swift */,
+				9A58CC0C309CF46300954E22 /* Main.storyboard */,
+				9A58CC0F309CF46400954E22 /* Assets.xcassets */,
+				9A58CC11309CF46400954E22 /* Info.plist */,
+				9A58CC00309CF46300954E22 /* Resources */,
+			);
+			path = "GPC Check";
+			sourceTree = "<group>";
+		};
+		9A58CC00309CF46300954E22 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9A58CC01309CF46300954E22 /* Main.html */,
+				9A58CC04309CF46300954E22 /* Icon.png */,
+				9A58CC06309CF46300954E22 /* Style.css */,
+				9A58CC08309CF46300954E22 /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		9A58CC1A309CF46400954E22 /* GPC Check Extension */ = {
+			isa = PBXGroup;
+			children = (
+				9A58CC27309CF46400954E22 /* Resources */,
+				9A58CC1B309CF46400954E22 /* SafariWebExtensionHandler.swift */,
+				9A58CC1D309CF46400954E22 /* Info.plist */,
+			);
+			path = "GPC Check Extension";
+			sourceTree = "<group>";
+		};
+		9A58CC27309CF46400954E22 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9A94300530AB434400C650D9 /* report.html */,
+				9A94300630AB434400C650D9 /* report.js */,
+				9A94300730AB434400C650D9 /* cmp-schema.js */,
+				9A94300830AB434400C650D9 /* analyze.js */,
+				9A94300930AB434400C650D9 /* adapter-osano.js */,
+				9A94300A30AB434400C650D9 /* adapter-onetrust.js */,
+				9A94300B30AB434400C650D9 /* adapter-iab.js */,
+				9A94300C30AB434400C650D9 /* adapter-datagrail.js */,
+				9A58CC28309CF46400954E22 /* popup.js */,
+				9A58CC29309CF46400954E22 /* page.js */,
+				9A58CC2A309CF46400954E22 /* background.js */,
+				9A58CC2B309CF46400954E22 /* popup.html */,
+				9A58CC2C309CF46400954E22 /* README.md */,
+				9A58CC2D309CF46400954E22 /* icons */,
+				9A58CC2E309CF46400954E22 /* manifest.json */,
+				9A58CC2F309CF46400954E22 /* content.js */,
+			);
+			name = Resources;
+			path = "GPC Check Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9A58CBFA309CF46300954E22 /* GPC Check */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A58CC24309CF46400954E22 /* Build configuration list for PBXNativeTarget "GPC Check" */;
+			buildPhases = (
+				9A58CBF7309CF46300954E22 /* Sources */,
+				9A58CBF8309CF46300954E22 /* Frameworks */,
+				9A58CBF9309CF46300954E22 /* Resources */,
+				9A58CC23309CF46400954E22 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9A58CC19309CF46400954E22 /* PBXTargetDependency */,
+			);
+			name = "GPC Check";
+			productName = "GPC Check";
+			productReference = 9A58CBFB309CF46300954E22 /* GPC Check.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9A58CC15309CF46400954E22 /* GPC Check Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A58CC20309CF46400954E22 /* Build configuration list for PBXNativeTarget "GPC Check Extension" */;
+			buildPhases = (
+				9A58CC12309CF46400954E22 /* Sources */,
+				9A58CC13309CF46400954E22 /* Frameworks */,
+				9A58CC14309CF46400954E22 /* Resources */,
+			);
+			buildRules = (
+			);
+			name = "GPC Check Extension";
+			productName = "GPC Check Extension";
+			productReference = 9A58CC16309CF46400954E22 /* GPC Check Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9A58CBF3309CF46300954E22 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					9A58CBFA309CF46300954E22 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					9A58CC15309CF46400954E22 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+				};
+			};
+			buildConfigurationList = 9A58CBF6309CF46300954E22 /* Build configuration list for PBXProject "GPC Check" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 9A58CBF2309CF46300954E22;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9A58CBFC309CF46300954E22 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9A58CBFA309CF46300954E22 /* GPC Check */,
+				9A58CC15309CF46400954E22 /* GPC Check Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9A58CBF9309CF46300954E22 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				9A58CC05309CF46300954E22 /* Icon.png in Resources */,
+				9A58CC0E309CF46300954E22 /* Main.storyboard in Resources */,
+				9A58CC09309CF46300954E22 /* Script.js in Resources */,
+				9A58CC03309CF46300954E22 /* Main.html in Resources */,
+				9A58CC10309CF46400954E22 /* Assets.xcassets in Resources */,
+				9A58CC07309CF46300954E22 /* Style.css in Resources */,
+			);
+		};
+		9A58CC14309CF46400954E22 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				9A58CC37309CF46400954E22 /* content.js in Resources */,
+				9A58CC30309CF46400954E22 /* popup.js in Resources */,
+				9A58CC36309CF46400954E22 /* manifest.json in Resources */,
+				9A58CC33309CF46400954E22 /* popup.html in Resources */,
+				9A58CC34309CF46400954E22 /* README.md in Resources */,
+				9A58CC35309CF46400954E22 /* icons in Resources */,
+				9A94300D30AB434400C650D9 /* adapter-osano.js in Resources */,
+				9A94300E30AB434400C650D9 /* adapter-datagrail.js in Resources */,
+				9A94300F30AB434400C650D9 /* cmp-schema.js in Resources */,
+				9A94301030AB434400C650D9 /* adapter-onetrust.js in Resources */,
+				9A94301130AB434400C650D9 /* report.html in Resources */,
+				9A94301230AB434400C650D9 /* report.js in Resources */,
+				9A94301330AB434400C650D9 /* adapter-iab.js in Resources */,
+				9A94301430AB434400C650D9 /* analyze.js in Resources */,
+				9A58CC32309CF46400954E22 /* background.js in Resources */,
+				9A58CC31309CF46400954E22 /* page.js in Resources */,
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9A58CBF7309CF46300954E22 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				9A58CC0B309CF46300954E22 /* ViewController.swift in Sources */,
+				9A58CBFF309CF46300954E22 /* AppDelegate.swift in Sources */,
+			);
+		};
+		9A58CC12309CF46400954E22 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				9A58CC1C309CF46400954E22 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9A58CC19309CF46400954E22 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9A58CC15309CF46400954E22 /* GPC Check Extension */;
+			targetProxy = 9A58CC18309CF46400954E22 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		9A58CC01309CF46300954E22 /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9A58CC02309CF46300954E22 /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		9A58CC0C309CF46300954E22 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9A58CC0D309CF46300954E22 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		9A58CC1E309CF46400954E22 /* Debug configuration for PBXProject "GPC Check" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 9N6Q6874XM;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		9A58CC1F309CF46400954E22 /* Release configuration for PBXProject "GPC Check" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 9N6Q6874XM;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		9A58CC21309CF46400954E22 /* Debug configuration for PBXNativeTarget "GPC Check Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = 9N6Q6874XM;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "GPC Check Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "GPC Check Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.gpc-check.GPCCheck.Extension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9A58CC22309CF46400954E22 /* Release configuration for PBXNativeTarget "GPC Check Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = 9N6Q6874XM;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "GPC Check Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "GPC Check Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.gpc-check.GPCCheck.Extension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9A58CC25309CF46400954E22 /* Debug configuration for PBXNativeTarget "GPC Check" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = 9N6Q6874XM;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "GPC Check/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "GPC Check";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.gpc-check.GPCCheck";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9A58CC26309CF46400954E22 /* Release configuration for PBXNativeTarget "GPC Check" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = 9N6Q6874XM;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "GPC Check/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "GPC Check";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.gpc-check.GPCCheck";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9A58CBF6309CF46300954E22 /* Build configuration list for PBXProject "GPC Check" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A58CC1E309CF46400954E22 /* Debug configuration for PBXProject "GPC Check" */,
+				9A58CC1F309CF46400954E22 /* Release configuration for PBXProject "GPC Check" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		9A58CC20309CF46400954E22 /* Build configuration list for PBXNativeTarget "GPC Check Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A58CC21309CF46400954E22 /* Debug configuration for PBXNativeTarget "GPC Check Extension" */,
+				9A58CC22309CF46400954E22 /* Release configuration for PBXNativeTarget "GPC Check Extension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		9A58CC24309CF46400954E22 /* Build configuration list for PBXNativeTarget "GPC Check" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A58CC25309CF46400954E22 /* Debug configuration for PBXNativeTarget "GPC Check" */,
+				9A58CC26309CF46400954E22 /* Release configuration for PBXNativeTarget "GPC Check" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9A58CBF3309CF46300954E22 /* Project object */;
+	validationLevel = 1;
+}

@@ -1,0 +1,27 @@
+# Xcode per-user and build output
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+# Node
+node_modules/
+package-lock.json
+
+# Firefox packaging output
+web-ext-artifacts/
+*.xpi
+
+# Signing material: never commit
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+.amo-credentials*
+
+# Local junk
+.DS_Store
+_to_delete/
+
+# Claude Code local settings
+.claude/settings.local.json

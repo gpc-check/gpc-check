@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GPC Check report</title>
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --line: #e5e5ea; --card: #f5f5f7; --btn: #e8e8ed;
+      --on: #137333; --off: #c5221f; --warn: #c2410c; --link: #1a73e8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1e; --fg: #f5f5f7; --muted: #a1a1a6; --line: #38383a; --card: #2c2c2e; --btn: #3a3a3c;
+        --on: #5bb974; --off: #f28b82; --warn: #fdba74; --link: #8ab4f8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; background: var(--bg); color: var(--fg); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 24px 60px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .url { color: var(--muted); overflow-wrap: anywhere; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; align-items: center; }
+    .chip { padding: 3px 10px; border: 1px solid var(--line); border-radius: 12px; font-size: 12px; }
+    .chip .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    .chip.warn { color: var(--off); border-color: var(--off); }
+    .spacer { flex: 1; }
+    button, select { font: inherit; border: 0; border-radius: 6px; padding: 6px 12px; background: var(--btn); color: var(--fg); cursor: pointer; }
+    ul.findings { list-style: none; padding: 0; margin: 14px 0 0; }
+    ul.findings li { padding: 6px 0 6px 12px; border-left: 3px solid var(--line); margin-bottom: 6px; }
+    ul.findings li.bad { border-color: var(--off); }
+    ul.findings li.warn { border-color: var(--warn); }
+    nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 24px 0 16px; }
+    nav button { background: none; border-radius: 0; padding: 8px 14px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    nav button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--fg); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 10px 6px 0; }
+    td { padding: 8px 10px 8px 0; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    th.num, td.num { text-align: right; white-space: nowrap; }
+    td.bucket { font-weight: 600; white-space: nowrap; }
+    td.state { white-space: nowrap; }
+    .muted, .parent { color: var(--muted); }
+    .parent { font-size: 12px; }
+    .none { color: var(--muted); font-style: italic; }
+    .on { color: var(--on); } .off { color: var(--off); }
+    .flag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 8px; background: var(--card); margin: 0 4px 2px 0; }
+    .flag.undeclared { color: var(--off); border: 1px solid var(--off); background: none; }
+    .flag.tracker { color: var(--warn); }
+    details { margin-top: 6px; }
+    summary { cursor: pointer; color: var(--link); font-size: 12px; }
+    details table { margin: 6px 0 4px; font-size: 12px; }
+    details td, details th { padding: 3px 10px 3px 0; }
+    code, pre { font: 12px ui-monospace, Menlo, monospace; }
+    pre { background: var(--card); padding: 14px; border-radius: 8px; overflow: auto; max-height: 70vh; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .bar { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; color: var(--muted); }
+    .note { color: var(--muted); font-size: 12px; margin-top: 14px; }
+    .flag.offcat { color: var(--off); border: 1px solid var(--off); background: none; font-weight: 600; }
+    td.num.hot { color: var(--off); font-weight: 700; }
+    .offload { margin: 20px 0 0; padding: 14px 16px; border: 1px solid var(--off); border-left-width: 4px; border-radius: 8px; }
+    .offload.clean { border-color: var(--line); border-left-color: var(--on); }
+    .offload h2 { font-size: 15px; margin: 0 0 4px; }
+    .offload h3 { font-size: 13px; margin: 14px 0 4px; }
+    .offload .sub { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
+    .offload table { font-size: 13px; }
+    .offload tr.shared td { color: var(--muted); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>GPC Check report</h1>
+    <div class="url" id="url"></div>
+    <div class="meta" id="meta"></div>
+    <ul class="findings" id="findings"></ul>
+    <section id="offload" class="offload" hidden></section>
+    <nav role="tablist">
+      <button role="tab" data-tab="categories" aria-selected="true">Categories</button>
+      <button role="tab" data-tab="hosts" aria-selected="false">Loaded hosts</button>
+      <button role="tab" data-tab="cookies" aria-selected="false">Cookies</button>
+      <button role="tab" data-tab="raw" aria-selected="false">Raw JSON</button>
+    </nav>
+    <section id="tab-categories"></section>
+    <section id="tab-hosts" hidden></section>
+    <section id="tab-cookies" hidden></section>
+    <section id="tab-raw" hidden></section>
+    <p class="note">Client-side reading only. "Declared" is what the site's consent manager lists; "loaded" is which hosts this page requested. A host can be declared under another domain name, and a site can honor GPC on its servers without any trace here. Cookies are the ones this page's scripts can see: first-party and not HttpOnly; third-party cookies don't show up.</p>
+  </div>
+  <script src="cmp-schema.js"></script>
+  <script src="analyze.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+{
+ "www.osano.com": {
+  "n": 90,
+  "paths": [
+   "/hubfs/hub_generated/template_assets/1/107540355660/1795201654028/template_main.min.css",
+   "/hubfs/hub_generated/module_assets/1/225703281441/1793141723533/module_Announcement_Bar_-_Osano.min.css"
+  ]
+ },
+ "compass.osano.com": {
+  "n": 13,
+  "paths": [
+   "/static/array.js",
+   "/array/phc_br5wMjnW6hyOKicG2YNJwMT9JnZVyevmUh5n8YbuoGC/config",
+   "/e/",
+   "/static/1.456.4/surveys.js"
+  ]
+ },
+ "cmp.osano.com": {
+  "n": 3,
+  "paths": [
+   "/2sUBzx7wRdAfu6J2kkS/8e547744-886f-4a9b-a90f-7e96a47aa604/osano.js",
+   "/2sUBzx7wRdAfu6J2kkS/8e547744-886f-4a9b-a90f-7e96a47aa604/osano-ui.js",
+   "/2sUBzx7wRdAfu6J2kkS/8e547744-886f-4a9b-a90f-7e96a47aa604/en.json"
+  ]
+ },
+ "consent.api.osano.com": {
+  "n": 1,
+  "paths": [
+   "/record"
+  ]
+ },
+ "js.hsforms.net": {
+  "n": 1,
+  "paths": [
+   "/forms/embed/v2.js"
+  ]
+ },
+ "www.dubcdn.com": {
+  "n": 1,
+  "paths": [
+   "/analytics/script.conversion-tracking.js"
+  ]
+ },
+ "js.hubspot.com": {
+  "n": 1,
+  "paths": [
+   "/web-interactives-embed.js"
+  ]
+ },
+ "js.hs-analytics.net": {
+  "n": 1,
+  "paths": [
+   "/analytics/1796208600000/4785246.js"
+  ]
+ },
+ "js.hsadspixel.net": {
+  "n": 1,
+  "paths": [
+   "/pixels.js"
+  ]
+ },
+ "js.hubspotfeedback.com": {
+  "n": 1,
+  "paths": [
+   "/feedbackweb-new.js"
+  ]
+ },
+ "js.usemessages.com": {
+  "n": 1,
+  "paths": [
+   "/conversations-embed.js"
+  ]
+ },
+ "app.hubspot.com": {
+  "n": 2,
+  "paths": [
+   "/content-tools-menu/api/v1/tools-menu/has-permission-json",
+   "/feedback-web-fetcher"
+  ]
+ },
+ "forms-na1.hsforms.com": {
+  "n": 2,
+  "paths": [
+   "/embed/v3/counters.gif"
+  ]
+ },
+ "cta-service-cms2.hubspot.com": {
+  "n": 2,
+  "paths": [
+   "/web-interactives/public/v1/embed/combinedConfigs",
+   "/web-interactives/public/v1/track/view"
+  ]
+ },
+ "track.hubspot.com": {
+  "n": 2,
+  "paths": [
+   "/__ptq.gif"
+  ]
+ },
+ "perf-na1.hsforms.com": {
+  "n": 2,
+  "paths": [
+   "/embed/v3/counters.gif"
+  ]
+ },
+ "4785246.hs-sites.com": {
+  "n": 2,
+  "paths": [
+   "/hs-web-interactive-4785246-210352946767",
+   "/hs-web-interactive-4785246-225703557028"
+  ]
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "categories": [
+  {
+   "id": "269b9722-e0f4-467f-b905-e3a674df1bab",
+   "order": 3,
+   "primitive": "dg-category-essential",
+   "gtm_key": "dg-category-essential",
+   "always_on": true,
+   "hidden": false,
+   "cookie_patterns": [
+    "dgdomain$",
+    "dg\\-category\\-essential$",
+    "dg\\-category\\-mystery\\-category$",
+    "cookiesEnabled$",
+    "datagrail",
+    "enable_gpc$",
+    "dg\\-category\\-mystery\\-category$",
+    "ccpa_dnsmpi$"
+   ],
+   "translations": {
+    "en": {
+     "name": "Essential"
+    }
+   }
+  },
+  {
+   "id": "d16e5fa0-effb-4032-9371-d16e0f65ff7d",
+   "order": 2,
+   "primitive": "dg-category-functional",
+   "gtm_key": "dg-category-functional",
+   "always_on": false,
+   "hidden": false,
+   "cookie_patterns": [
+    "form_completed$",
+    "g_enabled_idps$",
+    "__eoi$",
+    "dg\\-category\\-functional$",
+    "g_enabled_idps$",
+    "lang$",
+    "wp\\-settings\\-",
+    "hide_announcement$",
+    "wp_lang$",
+    "__cf_bm$",
+    "_iub_cs\\-",
+    "__zlcmid$",
+    "SOCS$",
+    "li_fat_id$",
+    "usprivacy",
+    "wordpress_test_cookie$",
+    "cf_chl_rc_m$",
+    "_pf_consent$",
+    "_cq_duid$",
+    "_hjSession_",
+    "wp\\-settings\\-time\\-",
+    "wp\\-postpass_",
+    "_cq_suid$",
+    "PHPSESSID$",
+    "LANG$",
+    "_hjSessionUser_",
+    "hsUTKVisitor$"
+   ],
+   "translations": {
+    "en": {
+     "name": "Functional"
+    }
+   }
+  },
+  {
+   "id": "d0dbad0e-5cfa-443a-ac54-9dec564fcd15",
+   "order": 1,
+   "primitive": "dg-category-performance",
+   "gtm_key": "dg-category-performance",
+   "always_on": false,
+   "hidden": false,
+   "cookie_patterns": [
+    "ajs_anonymous_id$",
+    "ajs_group_id$",
+    "ab\\.storage\\.deviceId\\.",
+    "_gd_svisitor$",
+    "__insp_nv$",
+    "_pk_id\\.",
+    "_biz_flagsA$",
+    "__insp_norec_sess$",
+    "_clsk$",
+    "_ym_d$",
+    "mp_",
+    "ab\\.storage\\.sessionId\\.",
+    "vuid$",
+    "_pk_hsr",
+    "_ga$",
+    "VID$",
+    "_clck$",
+    "dg\\-category\\-performance$",
+    "_pk_ses\\.",
+    "_biz_pendingA$",
+    "MicrosoftApplicationsTelemetryDeviceId$",
+    "_ga_",
+    "AMP_",
+    "_ym_uid$",
+    "__insp_slim$",
+    "_pf_ses\\.9c9c$",
+    "_pk_ses",
+    "_biz_nA$",
+    "_gd_session$",
+    "_biz_uid$",
+    "__insp_targlpt$",
+    "__insp_targlpu$",
+    "_pk_id",
+    "AMP_MKTG_",
+    "ajs_user_id$",
+    "_gid$",
+    "_pk_ref",
+    "_s",
+    "_pk_testcookie",
+    "_sp_id\\.",
+    "__insp_wid$"
+   ],
+   "translations": {
+    "en": {
+     "name": "Performance"
+    }
+   }
+  },
+  {
+   "id": "4d052288-db34-4af7-a35a-33aca07d191f",
+   "order": 4,
+   "primitive": "dg-category-marketing",
+   "gtm_key": "dg-category-marketing",
+   "always_on": false,
+   "hidden": false,
+   "cookie_patterns": [
+    "_gcl_gb$",
+    "_rdt_uuid$",
+    "__gads$",
+    "_pf_id\\.9c9c$",
+    "drift_campaign_refresh$",
+    "_mkto_trk$",
+    "_fbc$",
+    "_pf_ses\\.9c9c$",
+    "dg\\-category\\-marketing$",
+    "_uetvid$",
+    "_gcl_aw$",
+    "_pf_ses\\.4cb2$",
+    "__gpi$",
+    "_gcl_gs$",
+    "sessionid$",
+    "_gd_visitor$",
+    "cookie_utms$",
+    "__hssrc$",
+    "cookie_irs$",
+    "promo_viewed$",
+    "drift_aid$",
+    "dg\\-category\\-mystery$",
+    "__hstc$",
+    "driftt_aid$",
+    "__hssc$",
+    "_uetsid$",
+    "_gcl_au$",
+    "visitor$",
+    "_fbp$",
+    "_6si_cid$",
+    "hubspotutk$"
+   ],
+   "translations": {
+    "en": {
+     "name": "Marketing"
+    }
+   }
+  }
+ ],
+ "preferences": {
+  "cookieOptions": [
+   {
+    "gtm_key": "dg-category-essential",
+    "isEnabled": true
+   },
+   {
+    "gtm_key": "dg-category-functional",
+    "isEnabled": true
+   },
+   {
+    "gtm_key": "dg-category-performance",
+    "isEnabled": true
+   },
+   {
+    "gtm_key": "dg-category-marketing",
+    "isEnabled": true
+   }
+  ],
+  "isCustomised": false
+ },
+ "usPrivacyString": "1YNN",
+ "config": {
+  "version": "ebeaead0-d560-4968-811d-aea871abf1ce",
+  "consentContainerVersionId": "57ca7d0c-a82e-4c87-bd0e-293350f5542d",
+  "dgCustomerId": "3f3524a1-27bc-4b1f-9baa-76591e67c876",
+  "dch": "allow_all",
+  "consentMode": "optout",
+  "consentPolicy": {
+   "name": "US Standard Policy",
+   "default": false
+  },
+  "gppUsNat": false,
+  "trackingDetailsUrl": "https://api.consentjs.datagrail.io/3f3524a1-27bc-4b1f-9baa-76591e67c876/service-metadata.json"
+ }
+}

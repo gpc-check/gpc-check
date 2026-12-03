@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "GPC Check",
+  "version": "1.0.0",
+  "description": "Shows whether Global Privacy Control is being sent, whether the site recorded the opt-out, and what the site's consent manager declares versus what the page loads.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png",
+    "256": "icons/icon-256.png",
+    "512": "icons/icon-512.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GPC Check",
+    "default_icon": {
+      "16": "icons/toolbar/unknown-16.png",
+      "19": "icons/toolbar/unknown-19.png",
+      "32": "icons/toolbar/unknown-32.png",
+      "38": "icons/toolbar/unknown-38.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "cmp-schema.js",
+        "adapter-onetrust.js",
+        "adapter-datagrail.js",
+        "adapter-osano.js",
+        "adapter-iab.js",
+        "page.js"
+      ],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}

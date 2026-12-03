@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GPC Check</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1d1d1f;
+      --muted: #6e6e73;
+      --line: #e5e5ea;
+      --card: #f5f5f7;
+      --btn: #e8e8ed;
+      --on: #137333;
+      --off: #c5221f;
+      --link: #1a73e8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1e;
+        --fg: #f5f5f7;
+        --muted: #a1a1a6;
+        --line: #38383a;
+        --card: #2c2c2e;
+        --btn: #3a3a3c;
+        --on: #5bb974;
+        --off: #f28b82;
+        --link: #8ab4f8;
+      }
+    }
+    * { box-sizing: border-box; }
+    /* Safari widens the popover (showing its own backing past the body) when
+       the document is taller than its maximum popover height and Safari does
+       the scrolling. Keep the document under that height and scroll inside
+       the body instead. */
+    html { background: var(--bg); overflow: hidden; }
+    body {
+      margin: 0;
+      width: 440px;
+      max-height: 580px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    header { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--muted); }
+    .label { font-weight: 600; font-size: 15px; }
+    .chip {
+      margin-left: auto; padding: 2px 8px; border: 1px solid var(--line); border-radius: 10px;
+      font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px;
+    }
+    .chip.warn { color: var(--off); border-color: var(--off); }
+    .host { color: var(--muted); margin-top: 2px; word-break: break-all; }
+    main { padding: 12px 16px; }
+    .summary { margin: 0 0 10px; }
+    .howto { background: var(--card); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+    h2 { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 14px 0 4px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11px; padding: 4px 6px 4px 0; }
+    td { padding: 6px 6px 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
+    th.num, td.num { text-align: right; padding-right: 0; padding-left: 10px; white-space: nowrap; }
+    td.src { width: 38%; padding-right: 8px; overflow-wrap: anywhere; }
+    td.bucket { font-weight: 600; width: 27%; }
+    /* Hyphenate English words that don't fit (lang="en"); break anywhere only as a last resort. */
+    .site { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+    .parent, .meaning, .none { color: var(--muted); }
+    .parent { font-size: 11px; }
+    .none { font-style: italic; }
+    .on { color: var(--on); }
+    .off { color: var(--off); }
+    code { font: 11px ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+    ul.findings { margin: 0 0 4px; padding: 0; list-style: none; }
+    ul.findings li { padding: 5px 0 5px 10px; border-left: 3px solid var(--line); margin-bottom: 4px; }
+    ul.findings li.bad { border-color: var(--off); }
+    ul.findings li.warn { border-color: #c2410c; }
+    details { margin-top: 12px; }
+    summary { cursor: pointer; color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+    footer { padding: 10px 16px 14px; border-top: 1px solid var(--line); }
+    .note { color: var(--muted); font-size: 11px; margin: 0 0 10px; }
+    button {
+      font: inherit; border: 0; border-radius: 6px; padding: 5px 10px;
+      background: var(--btn); color: var(--fg); cursor: pointer;
+    }
+    a.report { margin-left: auto; color: var(--link); text-decoration: none; cursor: pointer; }
+    a.report:hover { text-decoration: underline; }
+    .empty { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <span class="dot" id="dot"></span><span class="label" id="label">Checking…</span>
+      <span class="chip" id="cmp" hidden></span>
+    </div>
+    <div class="host" id="host"></div>
+  </header>
+  <main id="main"></main>
+  <footer>
+    <p class="note">Many sites apply GPC only for visitors in states whose laws require it, so results depend on where the site thinks you are. This tool reads client-side signals only; a site can honor GPC on its servers without showing it here.</p>
+    <div class="row">
+      <button id="recheck">Recheck</button>
+      <button id="copy">Copy JSON</button>
+      <span class="meaning" id="copied"></span>
+      <a class="report" id="report" href="#">Open report</a>
+    </div>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

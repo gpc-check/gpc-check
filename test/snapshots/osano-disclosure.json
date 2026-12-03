@@ -1,0 +1,434 @@
+[
+ {
+  "classification": "ANALYTICS",
+  "name": "^ab._gd\\d.+",
+  "rule": "^ab._gd\\d.+",
+  "provider": "Hubspot Inc",
+  "purpose": "Tracks session_id, device_id, and external_id. pattern type cookie with a common root of ab._gd followed by a string of numbers.",
+  "expiry": "30 days",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "ably-transport-preference",
+  "rule": "ably-transport-preference",
+  "provider": "Hubspot Inc",
+  "purpose": "Web page delivery",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "AnalyticsSyncHistory",
+  "rule": "AnalyticsSyncHistory",
+  "provider": "Linkedin",
+  "purpose": "Used to store information about the time a sync took place with the lms_analytics cookie.",
+  "expiry": "30 Days",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "^bcookie$",
+  "rule": "^bcookie$",
+  "provider": "Linkedin Corporation",
+  "purpose": "Browser Identifier cookie to uniquely identify devices accessing LinkedIn to detect abuse on the platform.",
+  "expiry": "1 Year",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "^bscookie$",
+  "rule": "^bscookie$",
+  "provider": "LinkedIn Corporation",
+  "purpose": "Used for remembering that a logged in user is verified by two factor authentication and has previously logged in ",
+  "expiry": "1 Year",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "^__cf_bm$",
+  "rule": "^__cf_bm$",
+  "provider": "CloudFlare Inc",
+  "purpose": "Used to identify and mitigate automated traffic from bots.",
+  "expiry": "30 mins",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "__cfduid",
+  "rule": "__cfduid",
+  "provider": "CloudFlare Inc",
+  "purpose": "Static file delivery",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "__cfruid",
+  "rule": "__cfruid",
+  "provider": "CloudFlare Inc",
+  "purpose": "Rate Limiting Rule that helps distinguish real users from bots.",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "dub_id",
+  "rule": "dub_id",
+  "provider": "Dub",
+  "purpose": "Affiliate click ID",
+  "expiry": "90 Days",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "dub_partner_data",
+  "rule": "dub_partner_data",
+  "provider": "Dub",
+  "purpose": "Determines which affiliate referred the visitor, plus their discount",
+  "expiry": "90 Days",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "euconsent",
+  "rule": "euconsent",
+  "provider": "Osano Inc",
+  "purpose": null,
+  "expiry": "1 Year",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "^_gcl_au$",
+  "rule": "^_gcl_au$",
+  "provider": "Google LLC",
+  "purpose": "Used by Google AdSense for experimenting with advertisement efficiency across websites using their services",
+  "expiry": "3 Months",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "^_gcl_aw$",
+  "rule": "^_gcl_aw$",
+  "provider": "Google LLC",
+  "purpose": "Stores ad click information so that conversions can be attributed outside the landing page.",
+  "expiry": "90 Days",
+  "type": "cookie"
+ },
+ {
+  "classification": "PERSONALIZATION",
+  "name": "googtrans",
+  "rule": "googtrans",
+  "provider": "Google LLC",
+  "purpose": "This cookie is used to store language settings.",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "_help_center_session",
+  "rule": "_help_center_session",
+  "provider": "Zendesk Inc",
+  "purpose": "Stores unique session key for Help Center Functionality.",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "ANALYTICS",
+  "name": "__hluid",
+  "rule": "__hluid",
+  "provider": "Hubspot Inc",
+  "purpose": "Static file delivery",
+  "expiry": "1 Year",
+  "type": "cookie"
+ },
+ {
+  "classification": "ANALYTICS",
+  "name": "__hmpl",
+  "rule": "__hmpl",
+  "provider": "Hubspot Inc",
+  "purpose": "Session Analytics",
+  "expiry": "1 Year",
+  "type": "cookie"
+ },
+ {
+  "classification": "ANALYTICS",
+  "name": "hs_ab_test",
+  "rule": "hs_ab_test",
+  "provider": "Hubspot Inc",
+  "purpose": "This cookie is used to consistently serve visitors the same version of an A/B test page they’ve seen before.",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "^__hs_cookie_cat_pref$",
+  "rule": "^__hs_cookie_cat_pref$",
+  "provider": "Hubspot Inc",
+  "purpose": "This cookie is used to record the categories a visitor consented to. It contains data on the consented categories.",
+  "expiry": "6 months",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "__hs_do_not_track",
+  "rule": "__hs_do_not_track",
+  "provider": "Hubspot Inc",
+  "purpose": "This cookie can be set to prevent the tracking code from sending any information to HubSpot.",
+  "expiry": "6 Months",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "^__hs_initial_opt_in$",
+  "rule": "^__hs_initial_opt_in$",
+  "provider": "Hubspot Inc",
+  "purpose": "This cookie is used to prevent the banner from always displaying when visitors are browsing in strict mode.",
+  "expiry": "7 Days",
+  "type": "cookie"
+ },
+ {
+  "classification": "PERSONALIZATION",
+  "name": "hs-messages-hide-welcome-message",
+  "rule": "hs-messages-hide-welcome-message",
+  "provider": "Hubspot Inc",
+  "purpose": "Live chat component",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "PERSONALIZATION",
+  "name": "hs-messages-is-open",
+  "rule": "hs-messages-is-open",
+  "provider": "Hubspot Inc",
+  "purpose": "This cookie is used to determine and save whether the chat widget is open for future visits.",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "ANALYTICS",
+  "name": "^hs-messages-widget-position_right$",
+  "rule": "^hs-messages-widget-position_right$",
+  "provider": "HubSpot",
+  "purpose": null,
+  "expiry": "1 Day",
+  "type": "cookie"
+ },
+ {
+  "classification": "PERSONALIZATION",
+  "name": "__hs_notify_banner_dismiss",
+  "rule": "__hs_notify_banner_dismiss",
+  "provider": null,
+  "purpose": "This cookie is used when the website uses a Notify consent banner type.",
+  "expiry": "180 Days",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "__hs_opt_out",
+  "rule": "__hs_opt_out",
+  "provider": "Hubspot Inc",
+  "purpose": "This cookie is used to remember cookie preferences.",
+  "expiry": "6 Months",
+  "type": "cookie"
+ },
+ {
+  "classification": "ANALYTICS",
+  "name": "_hssc",
+  "rule": "_hssc",
+  "provider": "Hubspot Inc",
+  "purpose": "Session management analytics",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "ANALYTICS",
+  "name": "__hssrc",
+  "rule": "__hssrc",
+  "provider": "Hubspot Inc",
+  "purpose": "Session analytics",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "ANALYTICS",
+  "name": "__hstc",
+  "rule": "__hstc",
+  "provider": "Hubspot Inc",
+  "purpose": "Session analytics",
+  "expiry": "6 Months",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "https://www.dubcdn.com/analytics/script.conversion-tracking.js",
+  "rule": "https://www.dubcdn.com/analytics/script.conversion-tracking.js",
+  "provider": "Dub",
+  "purpose": "Credits signups and demo requests to the affiliate who sent the visitor.",
+  "expiry": null,
+  "type": "script"
+ },
+ {
+  "classification": "ANALYTICS",
+  "name": "HUBLYTICS_EVENTS_53",
+  "rule": "HUBLYTICS_EVENTS_53",
+  "provider": "Hubspot Inc",
+  "purpose": "Session Analytics",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "ANALYTICS",
+  "name": "hubspotutk",
+  "rule": "hubspotutk",
+  "provider": "Hubspot Inc",
+  "purpose": "Unique identifier for HubSpot contacts",
+  "expiry": "6 Months",
+  "type": "cookie"
+ },
+ {
+  "classification": "PERSONALIZATION",
+  "name": "i18n-cached-public-locales",
+  "rule": "i18n-cached-public-locales",
+  "provider": "Hubspot Inc",
+  "purpose": "Language detection",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "IDE",
+  "rule": "IDE",
+  "provider": "Google LLC",
+  "purpose": "Targeting cookie",
+  "expiry": "395 Days",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "IndrXzl1YnRYeHUxXzJiYnFvOHU5eFJiRTFOR2lCMXNZekdSSHYzektVMUM2X2Fub255bW91c1VzZXJJZCI%3D",
+  "rule": "IndrXzl1YnRYeHUxXzJiYnFvOHU5eFJiRTFOR2lCMXNZekdSSHYzektVMUM2X2Fub255bW91c1VzZXJJZCI%3D",
+  "provider": "Unify GTM",
+  "purpose": "First party cookie that stores a unique ID for the user to track their session and future return visits. ",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "JSESSIONID",
+  "rule": "JSESSIONID",
+  "provider": "Hubspot Inc",
+  "purpose": "Session management",
+  "expiry": "Session",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "lidc",
+  "rule": "lidc",
+  "provider": "LinkedIn",
+  "purpose": "Marketing tracking",
+  "expiry": "1 Day",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "^li_fat_id$",
+  "rule": "^li_fat_id$",
+  "provider": "LinkedIn",
+  "purpose": "Member indirect identifier for Members for conversion tracking, retargeting, analytics.",
+  "expiry": "30 Days",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "li_gc",
+  "rule": "li_gc",
+  "provider": "LinkedIn",
+  "purpose": "This cookie is classified as essential because it records the user’s consent status.",
+  "expiry": "6 Months",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "li_sugr",
+  "rule": "li_sugr",
+  "provider": "LinkedIn",
+  "purpose": "Marketing cookie",
+  "expiry": "90 Days",
+  "type": "cookie"
+ },
+ {
+  "classification": "ANALYTICS",
+  "name": "messagesUtk",
+  "rule": "messagesUtk",
+  "provider": "Hubspot Inc",
+  "purpose": "This is the cookie used for the chatflows tool. If you're a visitor, this allows you to chat with a representative on the site.",
+  "expiry": "6 Months",
+  "type": "cookie"
+ },
+ {
+  "classification": "ANALYTICS",
+  "name": "Web Analytics",
+  "rule": "ph_phc_br5wMjnW6hyOKicG2YNJwMT9JnZVyevmUh5n8YbuoGC_posthog",
+  "provider": "PostHog",
+  "purpose": "Web and product analytics identifier.",
+  "expiry": "365 Days",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "^test_cookie$",
+  "rule": "^test_cookie$",
+  "provider": "Google LLC",
+  "purpose": "Set by DoubleClick to determine if the website visitor's browser supports cookies.",
+  "expiry": "15 mins",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "UserMatchHistory",
+  "rule": "UserMatchHistory",
+  "provider": "LinkedIn",
+  "purpose": "Marketing",
+  "expiry": "30 days",
+  "type": "cookie"
+ },
+ {
+  "classification": "PERSONALIZATION",
+  "name": "_wn_last",
+  "rule": "_wn_last",
+  "provider": "Osano",
+  "purpose": "Remember the last whats new viewed item",
+  "expiry": "1 Year",
+  "type": "cookie"
+ },
+ {
+  "classification": "MARKETING",
+  "name": "_zitok",
+  "rule": "_zitok",
+  "provider": "Zoom Information Inc",
+  "purpose": "Associates website traffic with known company profiles in the ZoomInfo database.",
+  "expiry": "1 year",
+  "type": "cookie"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "osano_consentmanager",
+  "rule": "osano_consentmanager",
+  "provider": "Osano",
+  "purpose": "Stores the user's current consent status.",
+  "expiry": "1 year",
+  "type": "localStorage"
+ },
+ {
+  "classification": "ESSENTIAL",
+  "name": "osano_consentmanager_uuid",
+  "rule": "osano_consentmanager_uuid",
+  "provider": "Osano",
+  "purpose": "Stores the user's unique consent identifier.",
+  "expiry": "1 year",
+  "type": "localStorage"
+ }
+]

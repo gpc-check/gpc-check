@@ -1,0 +1,90 @@
+# GPC Check
+
+A Safari Web Extension (Manifest V3) that shows whether Global Privacy Control is being sent to the current site, whether the site's consent tooling recorded the opt-out, and what the site's consent manager (CMP) declares versus what the page loads. It is read-only: it never sends GPC itself. Safari's own setting, or another extension, does the sending.
+
+Version 1.0.0.
+
+## Statuses
+
+| Badge | Status | Rule |
+|---|---|---|
+| OFF | GPC is off | `navigator.globalPrivacyControl` is not `true` |
+| ✓ | Opt-out recorded | At least one opted-out signal and no not-opted-out signal |
+| ✕ | Opt-out not recorded | At least one not-opted-out signal and no opted-out signal |
+| ! | Mixed signals | Both kinds present |
+| D | Declared only | No consent state, but `/.well-known/gpc.json` says `"gpc": true` |
+| ? | No response detected | No consent state, no declaration |
+| BLK | CMP blocked | CMP script tag on the page, its global never appears, and requesting the same URL fails. Overrides every other status |
+| 0 | No CMP | GPC sent, no CMP found after 15 s, at least one known tracker host loaded. Replaces "No response detected" only |
+| … | Couldn't read page | Page script didn't respond |
+
+Badge colors: `#137333` recorded, `#C5221F` not recorded, `#C2410C` mixed, `#1A73E8` declared, `#B06000` no response, `#5E35B1` CMP blocked, `#A50E0E` No CMP, `#6E6E73` off/unknown.
+
+GPC signals checked: US Privacy string (`__uspapi` or `usprivacy` cookie, 3rd char), GPP parsed sections or decoded string (`SaleOptOut`, `SharingOptOut`, `TargetedAdvertisingOptOut`: 1 = opted out, 2 = not), OneTrust `OptanonConsent` (`isGpcEnabled`, `groups`), `OTGPPConsent`, `OneTrustWPCCPAGoogleOptOut`, DataGrail's own record (`getConsentPreferences().action` is `"GPC"`), and `/.well-known/gpc.json`. Only `isGpcEnabled` and the DataGrail record count as the CMP's own opt-out record; OneTrust `groups` are shown, not scored. Osano, TrustArc, Cookiebot, Usercentrics, Didomi and other IAB catch-all CMPs keep no GPC record that GPC Check reads, so they show up only through the US Privacy or GPP strings they publish.
+
+## CMP adapters
+
+Each adapter is one file exposing `detect(win)`, `readState(win)` and `readInventory(win, fetchJson)`, all returning the schema in `cmp-schema.js`.
+
+| CMP | Detect | State | Inventory | Declared count |
+|---|---|---|---|---|
+| OneTrust | `script[data-domain-script]`, then `OneTrust.GetDomainData()` | `OnetrustActiveGroups`, `Status: "always active"` | `Groups` (BRANCH groups become the parent), `Cookies`, `Hosts` | cookies (hosts shown beside it) |
+| DataGrail | `DG_BANNER_API` | `getConsentPreferences().cookieOptions` | `getCategories()` + `config().trackingDetailsUrl` (`service-metadata.json`) | services |
+| Osano | `Osano.cm`, script `cmp.osano.com/<customer>/<config>/osano.js` | `Osano.cm.getConsent()`, `jurisdiction`, `consentModel` | `disclosure.api.osano.com/customer/<customer>/config/<config>?language=en` | items (cookies + scripts + localStorage) |
+| IAB catch-all | `__tcfapi` / `__gpp` | ping `cmpId`, named from the IAB CMP list (fetched and cached 7 days; short built-in fallback) | none | n/a |
+
+The catch-all also recognises TrustArc, Cookiebot, Usercentrics and Didomi script tags by name so they can be reported as present or blocked. They have no inventory until their adapters are written.
+
+Buckets: Strictly necessary, Performance, Functional, Targeting/Advertising, Social media, Other. The site's own label is always shown next to the bucket. A bucket the CMP doesn't have reads "not a category on this CMP".
+
+## Declared vs loaded
+
+- `content.js` runs at `document_start` and counts resource requests per host with a `PerformanceObserver` (one small record per host, never one per request).
+- The background matches loaded hosts to the inventory: Osano script-rule regexes first, then exact host, then parent domain / registrable domain. `matchedBy` in the report says which.
+- Registrable domains use a compact built-in suffix list (`co.uk`, `com.au`, `cloudfront.net`, ...), not the full Public Suffix List.
+- A declaration for one host on a shared domain (`www.google.com`) does not cover its siblings (`analytics.google.com`).
+- Third-party hosts with no declaration are flagged `undeclared`; the ones on the built-in tracker list are listed first. First-party hosts and the CMP's own hosts are never flagged.
+- DataGrail declares services by tag name, not host, so its Loaded column is `n/a` and nothing is flagged undeclared.
+
+Inventories are cached per site (hostname) for 24 hours in `storage.local` under `inv:<host>`, shared by all tabs.
+
+## Files
+
+- `manifest.json`: MV3 manifest
+- `cmp-schema.js`: normalized schema, buckets, adapter registry (page world, background, report, Node)
+- `adapter-onetrust.js`, `adapter-datagrail.js`, `adapter-osano.js`, `adapter-iab.js`: one CMP each (page world)
+- `page.js`: runs in the page's JS world; reads GPC, `__uspapi`, `__gpp`, and runs the adapters
+- `content.js`: injects the page scripts, counts loaded hosts, reads first-party cookies, probes a CMP script that never started, sends 7 snapshots over 15 seconds
+- `analyze.js`: registrable domains, declared-vs-loaded matching, CMP status, bucket table, findings, CSV (background, report, Node)
+- `background.js`: GPC scoring, `gpc.json`, inventory cache, record assembly, badge. It carries bundled copies of `cmp-schema.js` and `analyze.js` between the `BUNDLE` markers so the worker is one self-contained file; after editing either of those, run `node tools/bundle-background.js`
+- `popup.html`, `popup.js`: popup (status, CMP badge, bucket table, findings, GPC signals)
+- `report.html`, `report.js`: full report in a new tab (Categories, Loaded hosts, Raw JSON; CSV and JSON export)
+
+## Tests
+
+From the repo root:
+
+```sh
+node test/run.js                              # adapters + scoring against saved snapshots, no dependencies
+npm i jsdom && node test/integration.js       # real content/page/background/popup/report in jsdom, about 16 s
+```
+
+## Build for Safari (macOS)
+
+The Xcode project already exists at `xcode/GPC Check/` in this repo. Do not re-run `safari-web-extension-converter`: it resets the bundle IDs (`io.github.gpc-check.GPCCheck`, `io.github.gpc-check.GPCCheck.Extension`).
+
+1. Copy changed files into `GPC Check Extension/Resources/`. New files must also be added in Xcode: drag them into the "GPC Check Extension > Resources" group with "Add to target: GPC Check Extension" checked.
+2. Clean (Cmd+Shift+K), then Run (Cmd+R). The host app opens; quit it.
+3. Safari > Settings > Developer: check "Allow unsigned extensions" (resets each time Safari quits, unless signed with a Developer ID).
+4. Safari > Settings > Extensions: enable GPC Check, then Edit Websites > Allow on every website.
+5. Safari > Settings > Advanced > Privacy: check "Use Global Privacy Control".
+
+## Known limits
+
+- Client-side only. A site can honor GPC on its servers without any trace here.
+- Many sites apply GPC only to visitors geolocated to states that require it.
+- "Declared" is the CMP's own list. A vendor can be declared under a different domain than the one it loads from.
+- The tracker list and the suffix list are short and built in; they are not EasyList or the Public Suffix List.
+- OneTrust category IDs vary by site; C0001 to C0005 use the default mapping, anything else is mapped by its label.
+- Not in this version: a fired-while-off timeline, Google Consent Mode, and inventories for TrustArc, Cookiebot, Usercentrics and Didomi.
+- The page can see and spoof the postMessage channel. Acceptable for a diagnostic tool, not for evidence in a dispute.
