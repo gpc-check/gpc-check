@@ -1,0 +1,233 @@
+{
+ "url": "https://www.ketch.com/",
+ "capturedAt": "2026-12-06T15:22:05.388Z",
+ "gpc": true,
+ "cookies": {
+  "_swb": "2ce730fc-2623-4e3b-a8d1-8f018e2eef89",
+  "gpcsignal": "true",
+  "_uetmsdns": "1",
+  "__kla_off": "true",
+  "usprivacy": "1---",
+  "us_privacy": "1---"
+ },
+ "localStorage": {
+  "_ketch_consent_v1_": "eyJiaXpzaXRlYW5hbHl0aWNzIjp7InN0YXR1cyI6ImRlbmllZCIsImNhbm9uaWNhbFB1cnBvc2VzIjpbImFuYWx5dGljcyJdfSwicGVyc2FkcyI6eyJzdGF0dXMiOiJkZW5pZWQiLCJjYW5vbmljYWxQdXJwb3NlcyI6WyJiZWhhdmlvcmFsX2FkdmVydGlzaW5nIl19LCJjb3JlcHJvZHNlcnYiOnsic3RhdHVzIjoiZ3JhbnRlZCIsImNhbm9uaWNhbFB1cnBvc2VzIjpbImVzc2VudGlhbF9zZXJ2aWNlcyJdfSwicGVyc29uemF0aW9uIjp7InN0YXR1cyI6ImRlbmllZCIsImNhbm9uaWNhbFB1cnBvc2VzIjpbInBlcnNvbmFsaXphdGlvbiJdfX0=",
+  "_swb_consent_": "eyJjb2xsZWN0ZWRBdCI6MTc5NjU3MDUxMywiY29udGV4dCI6eyJjb25maWd1cmF0aW9uSWQiOiJjM2RwZEdOb1ltbDBZMjl5Y0M5emQybDBZMmhpYVhRdmNISnZaSFZqZEdsdmJpOWtaV1poZFd4MEwyVnVMekUzT1RZd056SXdNalk9IiwiaXNzdWVkQXQiOjAsInNvdXJjZSI6InBsdWdpbnMuZ3BjIn0sImNvbnRyb2xsZXJDb2RlIjoiIiwiZW52aXJvbm1lbnRDb2RlIjoicHJvZHVjdGlvbiIsImlkZW50aXRpZXMiOnsic3diX3N3aXRjaGJpdCI6IjJjZTczMGZjLTI2MjMtNGUzYi1hOGQxLThmMDE4ZTJlZWY4OSJ9LCJqdXJpc2RpY3Rpb25Db2RlIjoiZGVmYXVsdCIsInByb3BlcnR5Q29kZSI6InN3aXRjaGJpdCIsInByb3RvY29scyI6e30sInB1cnBvc2VzIjp7ImJpenNpdGVhbmFseXRpY3MiOnsiYWxsb3dlZCI6ImZhbHNlIiwiY29sbGVjdGVkQXQiOjAsImlzc3VlZEF0IjowLCJsZWdhbEJhc2lzQ29kZSI6ImNvbnNlbnRfb3B0b3V0Iiwic291cmNlIjoiIn0sImNvcmVwcm9kc2VydiI6eyJhbGxvd2VkIjoidHJ1ZSIsImNvbGxlY3RlZEF0IjowLCJpc3N1ZWRBdCI6MCwibGVnYWxCYXNpc0NvZGUiOiJkaXNjbG9zdXJlIiwic291cmNlIjoiIn0sInBlcnNhZHMiOnsiYWxsb3dlZCI6ImZhbHNlIiwiY29sbGVjdGVkQXQiOjAsImlzc3VlZEF0IjowLCJsZWdhbEJhc2lzQ29kZSI6ImNvbnNlbnRfb3B0b3V0Iiwic291cmNlIjoiIn0sInBlcnNvbnphdGlvbiI6eyJhbGxvd2VkIjoiZmFsc2UiLCJjb2xsZWN0ZWRBdCI6MCwiaXNzdWVkQXQiOjAsImxlZ2FsQmFzaXNDb2RlIjoiY29uc2VudF9vcHRvdXQiLCJzb3VyY2UiOiIifX0sInZlbmRvckNvbnNlbnRzIjp7fSwiaW50ZXJhY3RpdmUiOnRydWUsImNhY2hlZEF0IjoxNzk2NTcwNTEzfQ==",
+  "_swb_consent__metadata": "eyJpYXQiOjE3OTY1NzA1MTMsImV4cCI6MTc5NjY1NjkxM30="
+ },
+ "scripts": [
+  "https://www.ketch.com/s/43a8xB7xz9IIEsTxMLysaKmDouOYiRvXNsyIyBo0c1mUfUU6",
+  "https://www.googletagmanager.com/gtm.js?id=GTM-M8386F7&gtg_health=1",
+  "https://www.ketch.com/s/43a8xB7xyagUHKWeT9jWFafsouOYiRvXNsyIyBo0c1mUfUU6",
+  "https://www.ketch.com/s/gtm.js?id=GTM-M8386F7",
+  "https://www.ketch.com/_next/static/immutable/chunks/22od0-s_fa2h0.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2ebvxcnl_tn6w.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2sntmhclvd8ld.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/0a4un064xf8x8.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/turbopack-3xd-7z66s-4wg.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/05wzr9x5fuhy7.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/0pew-xxx43sxn.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/1kmoxxcy575-w.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/348buk93cd1sr.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/1eiezl_v0b4k5.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2mgy65r6f-omh.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/29hiypace3d1g.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/36oca7ci6glxf.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/23s4vlfe2u76a.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2cf7ops_1oaht.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/3k6jseg_ax97p.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/0f82xr7fzr7ng.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/1lqa3zokvr3ar.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/23w-57j34ykpi.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/25ptrjcd578xp.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/0isnez-ayg2t3.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/1tdeq4m7rih69.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/22y9-zwp4isan.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/22pfdub9-5ufg.js",
+  "https://global.ketchcdn.com/web/v3/config/switchbitcorp/switchbit/block_script.js",
+  "https://global.ketchcdn.com/web/v3/config/switchbitcorp/switchbit/boot.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+  "https://cdn.ketchjs.com/ketchtag/stable/v2.12/ketch-sdk.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/3hwt10undfopp.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/36fgxduc4en4j.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/1_hslr62f198z.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/0fpdu3yillqn0.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2c_igc36k0j0c.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/3ehd3t-b-cj1b.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/3irujhepjj-5_.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/23sxw14n-37rt.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/3xzfyv5k6x2-y.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/012ukgfh1i989.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/3ifxtuuyalhyb.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/39cz70v1ud82p.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2cscx4wpcvmzf.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/43x1-uam7a1x2.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2shvfinlo9r1n.js"
+ ],
+ "hosts": {
+  "www.ketch.com": {
+   "n": 93,
+   "paths": [
+    "/_next/static/immutable/media/07a39a8a4660cc7c-s.p.1v5bejj26fx9h.woff2",
+    "/_next/static/immutable/media/605ce01b664af129-s.p.0zr6hhvz-h9nw.woff2",
+    "/fonts/SharpSansDisplayNo.2-ExtraBold.woff2",
+    "/fonts/GeistPixel-Square.woff2"
+   ]
+  },
+  "global.ketchcdn.com": {
+   "n": 9,
+   "paths": [
+    "/web/v3/config/switchbitcorp/switchbit/block_script.js",
+    "/web/v3/config/switchbitcorp/switchbit/boot.js",
+    "/web/v3/ip",
+    "/locker/v1/stats/2026-12-06/signals.json"
+   ]
+  },
+  "cdn.ketchjs.com": {
+   "n": 1,
+   "paths": [
+    "/ketchtag/stable/v2.12/ketch-sdk.js"
+   ]
+  },
+  "www.googletagmanager.com": {
+   "n": 1,
+   "paths": [
+    "/gtm.js"
+   ]
+  },
+  "www.google-analytics.com": {
+   "n": 1,
+   "paths": [
+    "/g/s/collect"
+   ]
+  }
+ },
+ "usp": {
+  "d": {
+   "version": 1,
+   "uspString": "1---"
+  },
+  "ok": true
+ },
+ "gppPing": {
+  "d": {
+   "gppVersion": "1.1",
+   "cmpStatus": "loaded",
+   "cmpDisplayStatus": "disabled",
+   "signalStatus": "ready",
+   "supportedAPIs": [],
+   "cmpId": 340,
+   "sectionList": [],
+   "applicableSections": [
+    -1
+   ],
+   "gppString": "DBAA",
+   "parsedSections": {}
+  },
+  "ok": true
+ },
+ "cmp": {
+  "ketch": {
+   "consent": {
+    "purposes": {
+     "bizsiteanalytics": false,
+     "persads": false,
+     "personzation": false,
+     "coreprodserv": true
+    },
+    "protocols": {
+     "usps": "1---"
+    },
+    "vendorConsents": {
+     "tcf": {},
+     "google": {}
+    },
+    "isGpcEnabled": true,
+    "source": {
+     "bizsiteanalytics": "plugins.gpc",
+     "persads": "plugins.gpc",
+     "personzation": "plugins.gpc",
+     "coreprodserv": "plugins.gpc"
+    }
+   },
+   "jurisdiction": "default",
+   "regionInfo": "US-DC",
+   "gpcSignalEnabled": true,
+   "_ketch_consent_v1_decoded": {
+    "bizsiteanalytics": {
+     "status": "denied",
+     "canonicalPurposes": [
+      "analytics"
+     ]
+    },
+    "persads": {
+     "status": "denied",
+     "canonicalPurposes": [
+      "behavioral_advertising"
+     ]
+    },
+    "coreprodserv": {
+     "status": "granted",
+     "canonicalPurposes": [
+      "essential_services"
+     ]
+    },
+    "personzation": {
+     "status": "denied",
+     "canonicalPurposes": [
+      "personalization"
+     ]
+    }
+   },
+   "_swb_consent_decoded": {
+    "collectedAt": 1796570513,
+    "context": {
+     "configurationId": "c3dpdGNoYml0Y29ycC9zd2l0Y2hiaXQvcHJvZHVjdGlvbi9kZWZhdWx0L2VuLzE3OTYwNzIwMjY=",
+     "issuedAt": 0,
+     "source": "plugins.gpc"
+    },
+    "controllerCode": "",
+    "environmentCode": "production",
+    "identities": {
+     "swb_switchbit": "2ce730fc-2623-4e3b-a8d1-8f018e2eef89"
+    },
+    "jurisdictionCode": "default",
+    "propertyCode": "switchbit",
+    "protocols": {},
+    "purposes": {
+     "bizsiteanalytics": {
+      "allowed": "false",
+      "collectedAt": 0,
+      "issuedAt": 0,
+      "legalBasisCode": "consent_optout",
+      "source": ""
+     },
+     "coreprodserv": {
+      "allowed": "true",
+      "collectedAt": 0,
+      "issuedAt": 0,
+      "legalBasisCode": "disclosure",
+      "source": ""
+     },
+     "persads": {
+      "allowed": "false",
+      "collectedAt": 0,
+      "issuedAt": 0,
+      "legalBasisCode": "consent_optout",
+      "source": ""
+     },
+     "personzation": {
+      "allowed": "false",
+      "collectedAt": 0,
+      "issuedAt": 0,
+      "legalBasisCode": "consent_optout",
+      "source": ""
+     }
+    },
+    "vendorConsents": {},
+    "interactive": true,
+    "cachedAt": 1796570513
+   }
+  }
+ }
+}

@@ -1,0 +1,466 @@
+{
+ "url": "https://transcend.io/",
+ "capturedAt": "2026-12-06T15:22:18.022Z",
+ "gpc": false,
+ "cookies": {
+  "_ALGOLIA": "anonymous-8d5fd4a4-7846-4a43-bd00-ed9b94aa7050",
+  "intercom-id-f7yqnv3x": "871cd2ba-4871-4620-bf36-f42d96e552b5",
+  "intercom-session-f7yqnv3x": "",
+  "intercom-device-id-f7yqnv3x": "66885e93-7ffe-4bce-a544-4ca9c6100edb",
+  "ajs_anonymous_id": "224e51d5-1344-4578-b884-f82e2b3e33d1",
+  "_ga": "GA1.1.774967517.1796570533",
+  "_ga_Y61M7LSS57": "GS2.1.s1796570532$o1$g0$t1796570532$j60$l0$h1905564560",
+  "_gcl_au": "1.1.597839721.1796570533",
+  "__hstc": "143007402.29847854c8e17746d97493f5460abe59.1796570532864.1796570532864.1796570532864.1",
+  "hubspotutk": "29847854c8e17746d97493f5460abe59",
+  "__hssrc": "1",
+  "__hssc": "143007402.1.1796570532864",
+  "_fbp": "fb.1.1796570533123.194086640984131416",
+  "__obref": "a2ee7016-5f6b-4f43-bfe2-4bc5d7b543f4"
+ },
+ "localStorage": {
+  "tcmQuarantine": "{\"requests\":[],\"cookies\":[]}"
+ },
+ "scripts": [
+  "https://ddwl4m2hdecbv.cloudfront.net/b/Z6PVLHQJGY6R/Z6PVLHQJGY6R.js.gz",
+  "https://js-na2.hs-banner.com/v2/245967136/banner.js",
+  "https://js-na2.hs-analytics.net/analytics/1796570400000/245967136.js",
+  "https://connect.facebook.net/signals/config/1516798610154861?v=2.9.442&r=stable&domain=transcend.io&hme=c97a47f1e76c62dde8dda24b5deedf53964e725149daf3171ca373767bd2e783&ex_m=119%2C243%2C172%2C27%2C82%2C83%2C163%2C78%2C77%2C11%2C182%2C102%2C20%2C154%2C142%2C46%2C85%2C90%2C184%2C111%2C150%2C177%2C8%2C4%2C5%2C7%2C6%2C3%2C103%2C116%2C162%2C72%2C186%2C110%2C185%2C212%2C264%2C37%2C84%2C285%2C284%2C283%2C14%2C25%2C28%2C40%2C62%2C118%2C68%2C10%2C73%2C112%2C113%2C114%2C120%2C145%2C38%2C36%2C147%2C148%2C149%2C144%2C143%2C173%2C86%2C176%2C174%2C175%2C57%2C69%2C67%2C138%2C19%2C180%2C52%2C336%2C337%2C338%2C335%2C32%2C17%2C31%2C18%2C33%2C34%2C35%2C55%2C164%2C87%2C127%2C22%2C24%2C51%2C47%2C49%2C48%2C95%2C104%2C108%2C125%2C161%2C165%2C53%2C126%2C29%2C26%2C134%2C79%2C43%2C167%2C166%2C168%2C158%2C156%2C30%2C42%2C66%2C124%2C179%2C80%2C21%2C129%2C93%2C76%2C23%2C97%2C98%2C131%2C96%2C152%2C151%2C155%2C109%2C178%2C181%2C41%2C352%2C354%2C375%2C257%2C239%2C70%2C240%2C238%2C378%2C369%2C59%2C258%2C122%2C146%2C92%2C136%2C61%2C54%2C56%2C128%2C135%2C141%2C140%2C65%2C74%2C169%2C88%2C89%2C130%2C44%2C39%2C60%2C63%2C115%2C183%2C1%2C139%2C16%2C137%2C12%2C2%2C64%2C105%2C15%2C75%2C71%2C133%2C101%2C100%2C188%2C189%2C106%2C107%2C9%2C117%2C187%2C58%2C159%2C99%2C91%2C81%2C132%2C121%2C170%2C50%2C160%2C0%2C94%2C153%2C157%2C171%2C45%2C123%2C13%2C190",
+  "https://connect.facebook.net/en_US/fbevents.js",
+  "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+  "https://www.googletagmanager.com/gtag/js?id=AW-803277969",
+  "https://cdn.segment.com/next-integrations/integrations/vendor/commons.1b78f84a8c1751144d06.js.gz",
+  "https://www.googletagmanager.com/gtag/js?id=G-Y61M7LSS57",
+  "https://js.hs-scripts.com/245967136.js",
+  "https://cdn.segment.com/next-integrations/integrations/facebook-pixel/2.11.5/facebook-pixel.dynamic.js.gz",
+  "https://cdn.segment.com/next-integrations/integrations/linkedin-insight-tag/1.0.1/linkedin-insight-tag.dynamic.js.gz",
+  "https://cdn.segment.com/next-integrations/integrations/google-adwords-new/1.3.0/google-adwords-new.dynamic.js.gz",
+  "https://cdn.segment.com/next-integrations/actions/google-analytics-4-web/1499a729b622c27a38e2.js",
+  "https://cdn.segment.com/next-integrations/actions/hubspot-web/2d7ac172c2469481acdb.js",
+  "https://tag.demandbase.com/6ca09ff78067db02.min.js",
+  "https://widget.intercom.io/widget/f7yqnv3x",
+  "https://transcend.io/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+  "https://transcend.io/_next/static/immutable/chunks/2039rsar2dq9s.js",
+  "https://transcend.io/_next/static/immutable/chunks/3drw8-1zxjpbu.js",
+  "https://transcend.io/_next/static/immutable/chunks/2vsvkcpmtx6u8.js",
+  "https://transcend.io/_next/static/immutable/chunks/0uucxfe2703vr.js",
+  "https://transcend.io/_next/static/immutable/chunks/3yppx8juf-fsg.js",
+  "https://transcend.io/_next/static/immutable/chunks/18wsa84ytvbu9.js",
+  "https://transcend.io/_next/static/immutable/chunks/2nmenpwahk478.js",
+  "https://transcend.io/_next/static/immutable/chunks/25pim_b0ggv22.js",
+  "https://transcend.io/_next/static/immutable/chunks/3ve46zmp69hth.js",
+  "https://transcend.io/_next/static/immutable/chunks/0gxk6y-kmg318.js",
+  "https://transcend.io/_next/static/immutable/chunks/29vww681tv_7u.js",
+  "https://transcend.io/_next/static/immutable/chunks/3v_9974ijohuv.js",
+  "https://transcend.io/_next/static/immutable/chunks/2e8pia38b77zw.js",
+  "https://transcend.io/_next/static/immutable/chunks/0n8a48dgpjl5q.js",
+  "https://transcend.io/_next/static/immutable/chunks/3vexf7ry7w_2_.js",
+  "https://transcend.io/_next/static/immutable/chunks/36sgqhukrj3ro.js",
+  "https://transcend.io/_next/static/immutable/chunks/15fa_qm40ghdh.js",
+  "https://transcend.io/_next/static/immutable/chunks/3eeimahbji6bx.js",
+  "https://transcend.io/_next/static/immutable/chunks/220jcpl1texhb.js",
+  "https://transcend.io/_next/static/immutable/chunks/1d79s-oldng5_.js",
+  "https://transcend.io/_next/static/immutable/chunks/2akgo44bk_876.js",
+  "https://transcend.io/_next/static/immutable/chunks/3wrf6y4axqhbj.js",
+  "https://transcend.io/_next/static/immutable/chunks/3fszu9wxf6b5q.js",
+  "https://transcend.io/_next/static/immutable/chunks/3h6y_w3_99b6k.js",
+  "https://transcend.io/_next/static/immutable/chunks/0wol0a51yhybc.js",
+  "https://transcend.io/_next/static/immutable/chunks/1ts93_t73rugc.js",
+  "https://transcend.io/_next/static/immutable/chunks/07kij_tyq9yt2.js",
+  "https://transcend.io/_next/static/immutable/chunks/1m7lreo37b41i.js",
+  "https://transcend.io/_next/static/immutable/chunks/16ijdh-0y2e6i.js",
+  "https://transcend.io/_next/static/immutable/chunks/1fuds-qeg16z9.js",
+  "https://transcend.io/_next/static/immutable/chunks/3elb_88so05m9.js",
+  "https://transcend.io/_next/static/immutable/chunks/2aoxipbevh_n9.js",
+  "https://transcend.io/_next/static/immutable/chunks/19v8dxnqeu51h.js",
+  "https://transcend.io/_next/static/immutable/chunks/2g3azvjmp15j0.js",
+  "https://transcend.io/_next/static/immutable/chunks/30xxu9u_304gs.js",
+  "https://transcend.io/_next/static/immutable/chunks/turbopack-17j1pqsaapwup.js",
+  "https://transcend.io/_next/static/immutable/chunks/1ov41lh6yvla1.js",
+  "https://transcend.io/_next/static/immutable/chunks/32ap8q5uftb4b.js",
+  "https://transcend.io/_next/static/immutable/chunks/1erwvw-fq0z5-.js",
+  "https://transcend.io/_next/static/immutable/chunks/18akw6d60fmw_.js",
+  "https://transcend.io/_next/static/immutable/chunks/3t3a8l0c1t7xs.js",
+  "https://transcend.io/_next/static/immutable/chunks/2krmith7vbmcu.js",
+  "https://transcend.io/_next/static/immutable/chunks/1agivlemrt78k.js",
+  "https://transcend.io/_next/static/immutable/chunks/0jjwgj6syfh2v.js",
+  "https://transcend.io/_next/static/build-TfctsWXpff2fKS/_buildManifest.js?dpl=dpl_JDt9bc1FCJ7L8e4KVSnfDcvHVXb9",
+  "https://transcend.io/_next/static/build-TfctsWXpff2fKS/_ssgManifest.js?dpl=dpl_JDt9bc1FCJ7L8e4KVSnfDcvHVXb9",
+  "https://transcend.io/_next/static/build-TfctsWXpff2fKS/_clientMiddlewareManifest.js?dpl=dpl_JDt9bc1FCJ7L8e4KVSnfDcvHVXb9",
+  "https://transcend.io/_vercel/insights/script.js",
+  "https://transcend.io/_vercel/speed-insights/script.js",
+  "https://transcend.io/_next/static/immutable/chunks/3_lzv_8-qoh7w.js",
+  "https://transcend.io/_next/static/immutable/chunks/3llejmb6q4ai-.js",
+  "https://transcend.io/_next/static/immutable/chunks/07h86wfc-q-rv.js",
+  "https://transcend.io/_next/static/immutable/chunks/1-rsv5ltz_ab1.js",
+  "https://transcend.io/_next/static/immutable/chunks/1s02bim-jefht.js",
+  "https://transcend.io/_next/static/immutable/chunks/2y9z_uj-uc4hk.js",
+  "https://transcend.io/_next/static/immutable/chunks/3jgkji7wsxcbk.js",
+  "https://transcend.io/_next/static/immutable/chunks/1t6r_zs_2u52p.js",
+  "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/803277969/?random=1796570532847&cv=11&fst=1796570532847&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c21v9181639422za208zd9181639422xecxf1&gcd=13t3t3Z3t5l1&dma=0&tag_exp=115616985~115938466~115938469~120213116~120385422~123322201~124324574~124324582~124706730~124706738&u_w=1366&u_h=768&url=https%3A%2F%2Ftranscend.io%2F&rcb=15&frm=0&tiba=Transcend%20Agent%20%26%20Data%20Control%20Platform&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=597839721.1796570533&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4",
+  "https://transcend.io/_next/static/immutable/chunks/18v6ii1hwk2b-.js",
+  "https://transcend.io/_next/static/immutable/chunks/29zz12ucp7ayw.js",
+  "https://transcend.io/_next/static/immutable/chunks/3od0iaqom5qin.js",
+  "https://transcend.io/_next/static/immutable/chunks/2qwv_mbjuph_l.js",
+  "https://transcend.io/_next/static/immutable/chunks/0awcdoa23x479.js",
+  "https://transcend-cdn.com/cm/e0d8c73f-0369-4ab4-b9ee-fa9922f76842/airgap.js",
+  "https://transcend.io/_next/static/immutable/chunks/3mkvlkb8gzl_7.js",
+  "https://transcend.io/_next/static/immutable/chunks/1582gj-1dv9fk.js",
+  "https://bzrcdn.openai.com/sdk/oaiq.min.js",
+  "https://js.navattic.com/sdk.js?key=pkey_cmhl1jy02001w04lb3wagbl6c",
+  "https://paapi2959.d41.co/sync/",
+  "https://cdn-0.d41.co/tags/dnb_coretag_v6.min.js"
+ ],
+ "hosts": {
+  "transcend.io": {
+   "n": 83,
+   "paths": [
+    "/_next/static/immutable/chunks/0xsqzwvxj0c_n.css",
+    "/_next/static/immutable/media/GT_Planar_VF-s.p.3vtqomrdg40nm.woff2",
+    "/_next/static/immutable/chunks/3qbmpbtcqw7pw.css",
+    "/_next/static/immutable/chunks/3tt7m1_7i6076.css"
+   ]
+  },
+  "cdn.sanity.io": {
+   "n": 29,
+   "paths": [
+    "/images/ztw74qc4/production/c85b6e23daf2f3f7015ad8d50fcd0bcbc806d51d-853x244.png",
+    "/images/ztw74qc4/production/39268c284734f3005540d640f07884880463668d-635x222.png",
+    "/images/ztw74qc4/production/634d4b5d159818e1ef616e208b7767edcfb406e3-75x37.svg",
+    "/images/ztw74qc4/production/09c008678382bc2ecd6477341cdf0cf92eace989-138x25.png"
+   ]
+  },
+  "transcend-cdn.com": {
+   "n": 4,
+   "paths": [
+    "/cm/e0d8c73f-0369-4ab4-b9ee-fa9922f76842/airgap.js",
+    "/cm/e0d8c73f-0369-4ab4-b9ee-fa9922f76842/ui.js",
+    "/cm/e0d8c73f-0369-4ab4-b9ee-fa9922f76842/translations/en.json",
+    "/cm/e0d8c73f-0369-4ab4-b9ee-fa9922f76842/cm.css"
+   ]
+  },
+  "tr-sync.transcend.io": {
+   "n": 1,
+   "paths": [
+    "/consent-manager/e0d8c73f-0369-4ab4-b9ee-fa9922f76842"
+   ]
+  },
+  "widget.intercom.io": {
+   "n": 1,
+   "paths": [
+    "/widget/f7yqnv3x"
+   ]
+  },
+  "tag.demandbase.com": {
+   "n": 1,
+   "paths": [
+    "/6ca09ff78067db02.min.js"
+   ]
+  },
+  "s.company-target.com": {
+   "n": 1,
+   "paths": [
+    "/s/sync"
+   ]
+  },
+  "api.company-target.com": {
+   "n": 1,
+   "paths": [
+    "/api/v3/ip.json"
+   ]
+  },
+  "id.rlcdn.com": {
+   "n": 1,
+   "paths": [
+    "/464526.gif"
+   ]
+  },
+  "tag-logger.demandbase.com": {
+   "n": 1,
+   "paths": [
+    "/bg9s"
+   ]
+  },
+  "cdn.segment.com": {
+   "n": 8,
+   "paths": [
+    "/v1/projects/Nza31zEGSr0gZAOpCTZ6Xcr7LW6F6nrV/settings",
+    "/next-integrations/actions/hubspot-web/2d7ac172c2469481acdb.js",
+    "/next-integrations/actions/google-analytics-4-web/1499a729b622c27a38e2.js",
+    "/next-integrations/actions/4596/98c634b6302314f5278d.js"
+   ]
+  },
+  "www.googletagmanager.com": {
+   "n": 2,
+   "paths": [
+    "/gtag/js",
+    "/gtag/js"
+   ]
+  },
+  "js.hs-scripts.com": {
+   "n": 1,
+   "paths": [
+    "/245967136.js"
+   ]
+  },
+  "snap.licdn.com": {
+   "n": 1,
+   "paths": [
+    "/li.lms-analytics/insight.min.js"
+   ]
+  },
+  "js-na2.hs-banner.com": {
+   "n": 1,
+   "paths": [
+    "/v2/245967136/banner.js"
+   ]
+  },
+  "js-na2.hs-analytics.net": {
+   "n": 1,
+   "paths": [
+    "/analytics/1796570400000/245967136.js"
+   ]
+  },
+  "connect.facebook.net": {
+   "n": 2,
+   "paths": [
+    "/en_US/fbevents.js",
+    "/signals/config/1516798610154861"
+   ]
+  },
+  "stats.g.doubleclick.net": {
+   "n": 1,
+   "paths": [
+    "/g/collect"
+   ]
+  },
+  "analytics.google.com": {
+   "n": 1,
+   "paths": [
+    "/g/collect"
+   ]
+  },
+  "api.segment.io": {
+   "n": 3,
+   "paths": [
+    "/v1/p",
+    "/v1/i",
+    "/v1/t"
+   ]
+  },
+  "googleads.g.doubleclick.net": {
+   "n": 1,
+   "paths": [
+    "/pagead/viewthroughconversion/803277969/"
+   ]
+  },
+  "www.google.com": {
+   "n": 3,
+   "paths": [
+    "/ccm/collect",
+    "/rmkt/collect/803277969/",
+    "/pagead/1p-user-list/803277969/"
+   ]
+  },
+  "ad.doubleclick.net": {
+   "n": 1,
+   "paths": [
+    "/ccm/s/collect"
+   ]
+  },
+  "px.ads.linkedin.com": {
+   "n": 2,
+   "paths": [
+    "/collect",
+    "/wa/"
+   ]
+  },
+  "track-na2.hubspot.com": {
+   "n": 2,
+   "paths": [
+    "/__ptq.gif",
+    "/__ptq.gif"
+   ]
+  },
+  "ddwl4m2hdecbv.cloudfront.net": {
+   "n": 1,
+   "paths": [
+    "/b/Z6PVLHQJGY6R/Z6PVLHQJGY6R.js.gz"
+   ]
+  },
+  "www.facebook.com": {
+   "n": 2,
+   "paths": [
+    "/tr/",
+    "/tr/"
+   ]
+  },
+  "bzrcdn.openai.com": {
+   "n": 2,
+   "paths": [
+    "/sdk/oaiq.min.js",
+    "/pixel-config/v1/LsmrUdqWkdmAXbGo4J7cPp.json"
+   ]
+  },
+  "js.navattic.com": {
+   "n": 1,
+   "paths": [
+    "/sdk.js"
+   ]
+  },
+  "events.navattic.com": {
+   "n": 2,
+   "paths": [
+    "/api/visitors/config",
+    "/api/visitors/config/page"
+   ]
+  },
+  "paapi2959.d41.co": {
+   "n": 2,
+   "paths": [
+    "/sync/",
+    "/api"
+   ]
+  },
+  "cdn-0.d41.co": {
+   "n": 1,
+   "paths": [
+    "/tags/dnb_coretag_v6.min.js"
+   ]
+  },
+  "bzr.openai.com": {
+   "n": 1,
+   "paths": [
+    "/v1/sdk/events"
+   ]
+  }
+ },
+ "usp": null,
+ "gppPing": null,
+ "cmp": {
+  "transcend": {
+   "consent": {
+    "purposes": {
+     "BetaFeatureUpdates": "Auto",
+     "Sales": "Auto",
+     "SaleOfInfo": "Auto",
+     "ProductUpdates": "Auto",
+     "Advertising": "Auto",
+     "Analytics": "Auto",
+     "Functional": "Auto",
+     "Marketing": "Auto"
+    },
+    "confirmed": false,
+    "prompted": false,
+    "timestamp": "2026-12-06T15:22:05.912Z",
+    "updated": false
+   },
+   "privacySignals": [],
+   "regimes": [
+    "Unknown"
+   ],
+   "regimePurposes": [],
+   "purposeTypes": {
+    "BetaFeatureUpdates": {
+     "name": "BetaFeatureUpdates",
+     "description": "Transcend BETA feature communications.",
+     "defaultConsent": "Auto",
+     "showInConsentManager": true,
+     "configurable": true,
+     "essential": false,
+     "trackingType": "BetaFeatureUpdates",
+     "optOutSignals": []
+    },
+    "Sales": {
+     "name": "Sales",
+     "description": "Allow our Sales team to reach out to you",
+     "defaultConsent": "Auto",
+     "showInConsentManager": false,
+     "configurable": true,
+     "essential": false,
+     "trackingType": "Sales",
+     "optOutSignals": []
+    },
+    "SaleOfInfo": {
+     "name": "SaleOfInfo",
+     "description": "Sale of personal information. Sharing of personal information.",
+     "defaultConsent": "Auto",
+     "showInConsentManager": true,
+     "configurable": true,
+     "essential": false,
+     "trackingType": "SaleOfInfo",
+     "optOutSignals": [
+      "DNT",
+      "GPC"
+     ]
+    },
+    "ProductUpdates": {
+     "name": "ProductUpdates",
+     "description": "Stay up to date with latest and great new features in the Transcend product",
+     "defaultConsent": "Auto",
+     "showInConsentManager": false,
+     "configurable": true,
+     "essential": false,
+     "trackingType": "ProductUpdates",
+     "optOutSignals": []
+    },
+    "Advertising": {
+     "name": "Advertising",
+     "description": "Helps us and others serve ads relevant to you.",
+     "defaultConsent": "Auto",
+     "showInConsentManager": true,
+     "configurable": true,
+     "essential": false,
+     "trackingType": "Advertising",
+     "optOutSignals": []
+    },
+    "Analytics": {
+     "name": "Analytics",
+     "description": "Help us learn how our site is used and how it performs.",
+     "defaultConsent": "Auto",
+     "showInConsentManager": true,
+     "configurable": true,
+     "essential": false,
+     "trackingType": "Analytics",
+     "optOutSignals": []
+    },
+    "Functional": {
+     "name": "Functional",
+     "description": "Personalization, autofilled forms, etc.",
+     "defaultConsent": "Auto",
+     "showInConsentManager": true,
+     "configurable": true,
+     "essential": false,
+     "trackingType": "Functional",
+     "optOutSignals": []
+    },
+    "Marketing": {
+     "name": "Marketing",
+     "description": "Internal marketing comms to customers",
+     "defaultConsent": "Auto",
+     "showInConsentManager": false,
+     "configurable": true,
+     "essential": false,
+     "trackingType": "Marketing",
+     "optOutSignals": []
+    },
+    "Essential": {
+     "name": "Essential",
+     "description": "",
+     "defaultConsent": true,
+     "configurable": false,
+     "essential": true
+    },
+    "Unknown": {
+     "name": "Unknown",
+     "description": "",
+     "defaultConsent": false,
+     "configurable": false,
+     "essential": false
+    }
+   },
+   "version": "9.180.0",
+   "isOptedOut": true
+  }
+ }
+}

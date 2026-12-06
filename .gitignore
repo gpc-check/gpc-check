@@ -25,3 +25,6 @@ _to_delete/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Vendor CMP scripts captured for adapter work: keep local, never commit
+test/snapshots/pending/**/*.js
