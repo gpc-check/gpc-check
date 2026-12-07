@@ -1,0 +1,335 @@
+{
+ "purposes": [
+  {
+   "code": "bizsiteanalytics",
+   "name": "Analytics",
+   "legalBasisCode": "consent_optout",
+   "canonicalPurposeCodes": [
+    "analytics"
+   ],
+   "cookies": [
+    {
+     "name": "AnalyticsSyncHistory",
+     "serviceProvider": "LinkedIn  "
+    },
+    {
+     "name": "__cf_bm",
+     "serviceProvider": "Cloudflare"
+    },
+    {
+     "name": "dmn_chk_*",
+     "serviceProvider": "Posthog"
+    },
+    {
+     "name": "elfsight_viewed_recently",
+     "serviceProvider": "Elfsight"
+    },
+    {
+     "name": "_ga",
+     "serviceProvider": "Google Analytics"
+    },
+    {
+     "name": "_ga_*",
+     "serviceProvider": "Google Analytics"
+    },
+    {
+     "name": "gaCookie1",
+     "serviceProvider": null
+    },
+    {
+     "name": "gaCookie1_gid",
+     "serviceProvider": null
+    },
+    {
+     "name": "_gat",
+     "serviceProvider": "Google Analytics"
+    },
+    {
+     "name": "_gid",
+     "serviceProvider": "Google Analytics"
+    },
+    {
+     "name": "_hjSessionUser_*",
+     "serviceProvider": "Hotjar"
+    },
+    {
+     "name": "_hp2_hld*",
+     "serviceProvider": "Heap"
+    },
+    {
+     "name": "_hp2_id.*",
+     "serviceProvider": "Heap"
+    },
+    {
+     "name": "_hp2_ses_props.*",
+     "serviceProvider": "Heap"
+    },
+    {
+     "name": "hs_ab_test",
+     "serviceProvider": null
+    },
+    {
+     "name": "__hssc",
+     "serviceProvider": "HubSpot"
+    },
+    {
+     "name": "__hssrc",
+     "serviceProvider": "HubSpot"
+    },
+    {
+     "name": "__hstc",
+     "serviceProvider": "HubSpot"
+    },
+    {
+     "name": "hubspotutk",
+     "serviceProvider": "HubSpot"
+    },
+    {
+     "name": "_leadgenie_session",
+     "serviceProvider": "Apollo.io"
+    },
+    {
+     "name": "mt_optIn",
+     "serviceProvider": "Abmatic AI"
+    },
+    {
+     "name": "nv_visitor_consent",
+     "serviceProvider": "Navattic"
+    },
+    {
+     "name": "ph_phc_*_posthog",
+     "serviceProvider": "Posthog"
+    },
+    {
+     "name": "_rdt_uuid",
+     "serviceProvider": "Reddit"
+    },
+    {
+     "name": "rxVisitor",
+     "serviceProvider": "dynatrace"
+    },
+    {
+     "name": "tuid",
+     "serviceProvider": "Ookla"
+    },
+    {
+     "name": "VISITOR_PRIVACY_METADATA",
+     "serviceProvider": "Google Youtube"
+    },
+    {
+     "name": "YSC",
+     "serviceProvider": "Google Youtube"
+    }
+   ]
+  },
+  {
+   "code": "persads",
+   "name": "Behavioral Advertising",
+   "legalBasisCode": "consent_optout",
+   "canonicalPurposeCodes": [
+    "behavioral_advertising"
+   ],
+   "cookies": [
+    {
+     "name": "ar_debug",
+     "serviceProvider": "Google Privacy Sandbox"
+    },
+    {
+     "name": "bcookie",
+     "serviceProvider": "LinkedIn  "
+    },
+    {
+     "name": "_fbp",
+     "serviceProvider": "Facebook Ads"
+    },
+    {
+     "name": "fr",
+     "serviceProvider": "Facebook Ads"
+    },
+    {
+     "name": "_gcl_au",
+     "serviceProvider": "Google Ads"
+    },
+    {
+     "name": "_grsf*",
+     "serviceProvider": null
+    },
+    {
+     "name": "IDE",
+     "serviceProvider": "Google Ads"
+    },
+    {
+     "name": "__kla_off",
+     "serviceProvider": "Klaviyo"
+    },
+    {
+     "name": "li_sugr",
+     "serviceProvider": "LinkedIn Ads"
+    },
+    {
+     "name": "rxvt",
+     "serviceProvider": "dynatrace"
+    },
+    {
+     "name": "__Secure-YEC",
+     "serviceProvider": "Google Youtube"
+    },
+    {
+     "name": "__Secure-YNID",
+     "serviceProvider": "Google Youtube"
+    },
+    {
+     "name": "UserMatchHistory",
+     "serviceProvider": "LinkedIn Ads"
+    },
+    {
+     "name": "_zitok",
+     "serviceProvider": "ZoomInfo"
+    }
+   ]
+  },
+  {
+   "code": "coreprodserv",
+   "name": "Essential Services",
+   "legalBasisCode": "disclosure",
+   "canonicalPurposeCodes": [
+    "essential_services"
+   ],
+   "cookies": [
+    {
+     "name": "bscookie",
+     "serviceProvider": "LinkedIn  "
+    },
+    {
+     "name": "__cf_bm",
+     "serviceProvider": "Cloudflare"
+    },
+    {
+     "name": "cf_clearance",
+     "serviceProvider": "Cloudflare"
+    },
+    {
+     "name": "_cfuvid",
+     "serviceProvider": "Cloudflare"
+    },
+    {
+     "name": "connect.sid",
+     "serviceProvider": null
+    },
+    {
+     "name": "cookietest",
+     "serviceProvider": null
+    },
+    {
+     "name": "datadome",
+     "serviceProvider": "Datadome"
+    },
+    {
+     "name": "dd_testcookie",
+     "serviceProvider": "Datadog"
+    },
+    {
+     "name": "dtCookie",
+     "serviceProvider": "dynatrace"
+    },
+    {
+     "name": "dtPC",
+     "serviceProvider": "dynatrace"
+    },
+    {
+     "name": "dTValidationCookie",
+     "serviceProvider": "dynatrace"
+    },
+    {
+     "name": "gpcsignal",
+     "serviceProvider": null
+    },
+    {
+     "name": "_GRECAPTCHA",
+     "serviceProvider": "Google Recaptcha"
+    },
+    {
+     "name": "_hjSession_*",
+     "serviceProvider": "Hotjar"
+    },
+    {
+     "name": "_hjTLDTest",
+     "serviceProvider": "Hotjar"
+    },
+    {
+     "name": "__hs_do_not_track",
+     "serviceProvider": "HubSpot"
+    },
+    {
+     "name": "_ketch_consent_v1_",
+     "serviceProvider": "Ketch"
+    },
+    {
+     "name": "LAST_RESULT_ENTRY_KEY",
+     "serviceProvider": "Google Youtube"
+    },
+    {
+     "name": "lidc",
+     "serviceProvider": "LinkedIn  "
+    },
+    {
+     "name": "li_gp",
+     "serviceProvider": "LinkedIn  "
+    },
+    {
+     "name": "Path",
+     "serviceProvider": "Navattic"
+    },
+    {
+     "name": "__Secure-ROLLOUT_TOKEN",
+     "serviceProvider": "Google Youtube"
+    },
+    {
+     "name": "_swb",
+     "serviceProvider": "Ketch"
+    },
+    {
+     "name": "_swb_consent_",
+     "serviceProvider": "Ketch"
+    },
+    {
+     "name": "test_cookie",
+     "serviceProvider": "Google Ads"
+    },
+    {
+     "name": "TESTCOOKIESENABLED",
+     "serviceProvider": "Google Ad Manager"
+    },
+    {
+     "name": "_uetmsdns",
+     "serviceProvider": "Microsoft Ads"
+    },
+    {
+     "name": "usprivacy",
+     "serviceProvider": "IAB Tech Lab"
+    },
+    {
+     "name": "us_privacy",
+     "serviceProvider": "IAB Tech Lab"
+    },
+    {
+     "name": "VISITOR_INFO1_LIVE",
+     "serviceProvider": "Google Youtube"
+    },
+    {
+     "name": "X-CSRF-TOKEN",
+     "serviceProvider": null
+    }
+   ]
+  },
+  {
+   "code": "personzation",
+   "name": "Personalization",
+   "legalBasisCode": "consent_optout",
+   "canonicalPurposeCodes": [
+    "personalization"
+   ],
+   "cookies": []
+  }
+ ]
+}

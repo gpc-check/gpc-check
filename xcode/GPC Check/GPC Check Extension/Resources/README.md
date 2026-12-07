@@ -2,7 +2,7 @@
 
 A Safari Web Extension (Manifest V3) that shows whether Global Privacy Control is being sent to the current site, whether the site's consent tooling recorded the opt-out, and what the site's consent manager (CMP) declares versus what the page loads. It is read-only: it never sends GPC itself. Safari's own setting, or another extension, does the sending.
 
-Version 1.0.0.
+Version 1.1.0.
 
 ## Statuses
 
@@ -20,7 +20,7 @@ Version 1.0.0.
 
 Badge colors: `#137333` recorded, `#C5221F` not recorded, `#C2410C` mixed, `#1A73E8` declared, `#B06000` no response, `#5E35B1` CMP blocked, `#A50E0E` No CMP, `#6E6E73` off/unknown.
 
-GPC signals checked: US Privacy string (`__uspapi` or `usprivacy` cookie, 3rd char), GPP parsed sections or decoded string (`SaleOptOut`, `SharingOptOut`, `TargetedAdvertisingOptOut`: 1 = opted out, 2 = not), OneTrust `OptanonConsent` (`isGpcEnabled`, `groups`), `OTGPPConsent`, `OneTrustWPCCPAGoogleOptOut`, DataGrail's own record (`getConsentPreferences().action` is `"GPC"`), and `/.well-known/gpc.json`. Only `isGpcEnabled` and the DataGrail record count as the CMP's own opt-out record; OneTrust `groups` are shown, not scored. Osano, TrustArc, Cookiebot, Usercentrics, Didomi and other IAB catch-all CMPs keep no GPC record that GPC Check reads, so they show up only through the US Privacy or GPP strings they publish.
+GPC signals checked: US Privacy string (`__uspapi` or `usprivacy` cookie, 3rd char), GPP parsed sections or decoded string (`SaleOptOut`, `SharingOptOut`, `TargetedAdvertisingOptOut`: 1 = opted out, 2 = not), OneTrust `OptanonConsent` (`isGpcEnabled`, `groups`), `OTGPPConsent`, `OneTrustWPCCPAGoogleOptOut`, DataGrail's own record (`getConsentPreferences().action` is `"GPC"`), Ketch's own record (a purpose's consent `source` is `"plugins.gpc"`), Transcend's own record (`airgap.getPrivacySignals()` holds `GPC` and a purpose set to opt out on GPC is off), and `/.well-known/gpc.json`. Only `isGpcEnabled` and the DataGrail, Ketch and Transcend records count as the CMP's own opt-out record; OneTrust `groups` are shown, not scored. Termly, CookieYes and iubenda turn categories off on GPC (when the site enables it) but keep no record of why, so their state is shown, not scored. Osano, TrustArc, Cookiebot, Usercentrics, Didomi and other IAB catch-all CMPs keep no GPC record that GPC Check reads, so they show up only through the US Privacy or GPP strings they publish.
 
 ## CMP adapters
 
@@ -31,6 +31,11 @@ Each adapter is one file exposing `detect(win)`, `readState(win)` and `readInven
 | OneTrust | `script[data-domain-script]`, then `OneTrust.GetDomainData()` | `OnetrustActiveGroups`, `Status: "always active"` | `Groups` (BRANCH groups become the parent), `Cookies`, `Hosts` | cookies (hosts shown beside it) |
 | DataGrail | `DG_BANNER_API` | `getConsentPreferences().cookieOptions` | `getCategories()` + `config().trackingDetailsUrl` (`service-metadata.json`) | services |
 | Osano | `Osano.cm`, script `cmp.osano.com/<customer>/<config>/osano.js` | `Osano.cm.getConsent()`, `jurisdiction`, `consentModel` | `disclosure.api.osano.com/customer/<customer>/config/<config>?language=en` | items (cookies + scripts + localStorage) |
+| Ketch | `ketch()` with an empty `semaphore` queue (the boot.js stub queues until the SDK loads), script `global.ketchcdn.com/web/v3/config/<org>/<property>/boot.js` | `ketch("getConsent")` purposes and `source`, `ketch("getJurisdiction")` | `global.ketchcdn.com/web/v3/config/<org>/<property>/<environment>/<jurisdiction>/en/config.json`: purposes with their cookies | cookies |
+| Transcend | `airgap.getConsent`, script `transcend-cdn.com/cm/<bundle>/airgap.js` | `airgap.getConsent()` (`Auto` shown as on), `getPurposeTypes()`, `getPrivacySignals()`, `getRegimes()` | the rules inside `airgap.js` (`purposeMap` host -> purposes, `cookies` name or regex -> purposes), fetched as text and parsed, never run | items (cookies + hosts) |
+| Termly | `Termly.getConsentState`, script `app.termly.io/resource-blocker/<website>` (or `embed.min.js` with `data-website-uuid`) | `Termly.getConsentState()` (`do_not_sell` kept aside) | `app.termly.io/api/v1/snippets/websites/<website>/cookies?lang=en`; needs only the script path, so it loads even when the script is blocked | cookies |
+| CookieYes | `getCkyConsent`, script `cdn-cookieyes.com/client_data/<site>/script.js` | `getCkyConsent()`, `activeLaw` as the model; `_gpcStatus` and the site's `respectGPC` setting shown | the running script's `_ckyStore._categories` (cookies) and `_providersToBlock` (hosts); no public file, so none when blocked | cookies (hosts shown beside it) |
+| iubenda | `_iub.cs.api.getPurposesState`, scripts `cdn.iubenda.com/cs/…/iubenda_cs.js` and `cs.iubenda.com/cookie-solution/confs/js/<policy>.js` | `getPurposesState()`: purposes 1-5 plus US opt-outs `s`, `sh`, `adv`; `gdprApplies`/`ccpaApplies` as the jurisdiction | the published cookie policy, `www.iubenda.com/api/privacy-policy/<policy>/cookie-policy/no-markup`: purpose headings, services with their company, and the cookie names under "Trackers duration" | cookies |
 | IAB catch-all | `__tcfapi` / `__gpp` | ping `cmpId`, named from the IAB CMP list (fetched and cached 7 days; short built-in fallback) | none | n/a |
 
 The catch-all also recognises TrustArc, Cookiebot, Usercentrics and Didomi script tags by name so they can be reported as present or blocked. They have no inventory until their adapters are written.
@@ -52,7 +57,7 @@ Inventories are cached per site (hostname) for 24 hours in `storage.local` under
 
 - `manifest.json`: MV3 manifest
 - `cmp-schema.js`: normalized schema, buckets, adapter registry (page world, background, report, Node)
-- `adapter-onetrust.js`, `adapter-datagrail.js`, `adapter-osano.js`, `adapter-iab.js`: one CMP each (page world)
+- `adapter-onetrust.js`, `adapter-datagrail.js`, `adapter-osano.js`, `adapter-ketch.js`, `adapter-transcend.js`, `adapter-termly.js`, `adapter-cookieyes.js`, `adapter-iubenda.js`, `adapter-iab.js`: one CMP each (page world)
 - `page.js`: runs in the page's JS world; reads GPC, `__uspapi`, `__gpp`, and runs the adapters
 - `content.js`: injects the page scripts, counts loaded hosts, reads first-party cookies, probes a CMP script that never started, sends 7 snapshots over 15 seconds
 - `analyze.js`: registrable domains, declared-vs-loaded matching, CMP status, bucket table, findings, CSV (background, report, Node)

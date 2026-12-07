@@ -1,0 +1,170 @@
+{
+ "url": "https://www.iubenda.com/en/",
+ "capturedAt": "2026-12-06T15:21:28.394Z",
+ "gpc": false,
+ "cookies": {
+  "usprivacy": "{\"uspString\":\"1YN-\",\"firstAcknowledgeDate\":\"2026-12-06T15:21:15.734Z\",\"optOutDate\":null}",
+  "_iub_cs-s1-uspr": "{\"s\":true,\"sh\":true,\"adv\":true}"
+ },
+ "localStorage": {},
+ "scripts": [
+  "https://cdn.rudderlabs.com/v3/modern/rsa.min.js",
+  "https://cs.iubenda.com/cookie-solution/confs/js/252372.js",
+  "https://cdn.iubenda.com/cookie_solution/iubenda_cs/1.111.1/core-en.js",
+  "https://cs.iubenda.com/sync/1.js",
+  "https://cdn.iubenda.com/cs/gpp/beta/stub.js",
+  "https://cdn.iubenda.com/cs/beta/iubenda_cs.js",
+  "https://data.iubenda.com/sdk.js",
+  "https://www.iubenda.com/wp-content/plugins/carousel-block/build/carousel/view.js?ver=1a1ce9a50957bdefe484",
+  "https://www.iubenda.com/wp-content/themes/iubenda-fse/blocks/advanced-tabs/build/view.js?ver=1b42ca9d3a77c2703194",
+  "https://www.iubenda.com/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/legacy-dropdown/script.min.js?ver=540000",
+  "https://cdn.iubenda.com/aw/versions/latest/accessibility-widget.iife.js",
+  "https://cdn.iubenda.com/cs/floatable-hubspot-live-chat/versions/latest/floatable-hubspot-live-chat.iife.js",
+  "https://embeds.acswapp.com/accessibility/app.js",
+  "https://embeds.acswapp.com/accessibility/widget.js",
+  "https://cdn.iubenda.com/ui-v2/versions/latest/ui-v2.iife.js",
+  "https://www.iubenda.com/wp-content/themes/iubenda-fse/blocks/mega-menu/build/mega-menu/view.js?ver=4ab534d90fad6cc3a25a",
+  "https://www.iubenda.com/wp-content/plugins/sitepress-multilingual-cms/dist/js/language-switcher-block-keyboard-navigation/app.js?ver=1795735277",
+  "https://www.iubenda.com/wp-content/plugins/carousel-block/build/vendor/swiper-custom.js?ver=2.1.6",
+  "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js?ver=5.0.0",
+  "https://www.iubenda.com/wp-content/themes/iubenda-fse/assets/js/app/app.js?ver=1.2.1.1793106772",
+  "https://www.iubenda.com/wp-content/themes/iubenda-fse/assets/build/blocks/expand/view.js?ver=faa8e432d99414ac268a",
+  "https://cdn.hub-prod.team.blue/loader/widget-loader.js",
+  "https://www.iubenda.com/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"
+ ],
+ "hosts": {
+  "cs.iubenda.com": {
+   "n": 2,
+   "paths": [
+    "/sync/1.js",
+    "/cookie-solution/confs/js/252372.js"
+   ]
+  },
+  "cdn.iubenda.com": {
+   "n": 6,
+   "paths": [
+    "/cs/beta/iubenda_cs.js",
+    "/cs/gpp/beta/stub.js",
+    "/cookie_solution/iubenda_cs/1.111.1/core-en.js",
+    "/ui-v2/versions/latest/ui-v2.iife.js"
+   ]
+  },
+  "data.iubenda.com": {
+   "n": 3,
+   "paths": [
+    "/sdk.js",
+    "/site-config",
+    "/collect"
+   ]
+  },
+  "www.iubenda.com": {
+   "n": 38,
+   "paths": [
+    "/wp-content/themes/iubenda-fse/assets/fonts/Poppins-Regular.woff2",
+    "/wp-includes/blocks/navigation/style.min.css",
+    "/wp-content/uploads/2025/12/privacy-policy.png",
+    "/wp-content/plugins/carousel-block/build/vendor/swiper-custom.css"
+   ]
+  },
+  "cdn.rudderlabs.com": {
+   "n": 1,
+   "paths": [
+    "/v3/modern/rsa.min.js"
+   ]
+  },
+  "cdn.hub-prod.team.blue": {
+   "n": 2,
+   "paths": [
+    "/loader/widget-loader.js",
+    "/widget/index.html"
+   ]
+  },
+  "widget.trustpilot.com": {
+   "n": 2,
+   "paths": [
+    "/bootstrap/v5/tp.widget.bootstrap.min.js",
+    "/trustboxes/53aa8807dec7e10d38f59f32/index.html"
+   ]
+  },
+  "idb.iubenda.com": {
+   "n": 2,
+   "paths": [
+    "/csdata",
+    "/csdata"
+   ]
+  },
+  "embeds.acswapp.com": {
+   "n": 7,
+   "paths": [
+    "/accessibility/app.js",
+    "/accessibility/check",
+    "/accessibility/widget.js",
+    "/accessibility/config.json"
+   ]
+  },
+  "www.g2.com": {
+   "n": 1,
+   "paths": [
+    "/products/iubenda/rating_schema.json"
+   ]
+  }
+ },
+ "usp": {
+  "d": {
+   "version": 1,
+   "uspString": "1YN-"
+  },
+  "ok": true
+ },
+ "gppPing": {
+  "d": {
+   "gppVersion": "1.1",
+   "cmpStatus": "stub",
+   "cmpDisplayStatus": "hidden",
+   "signalStatus": "not ready",
+   "supportedAPIs": [],
+   "cmpId": 123,
+   "sectionList": [],
+   "applicableSections": [],
+   "gppString": "",
+   "parsedSections": {}
+  },
+  "ok": true
+ },
+ "cmp": {
+  "iubenda": {
+   "purposes": {
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "s": true,
+    "sh": true,
+    "adv": true
+   },
+   "ccpaApplies": true,
+   "ccpaOptedOut": false,
+   "gdprApplies": true,
+   "preferenceExpressed": false,
+   "consentAction": "invalidate",
+   "csConfiguration": {
+    "cookiePolicyId": 252372,
+    "siteId": 1,
+    "enableUspr": true,
+    "perPurposeConsent": true
+   },
+   "csPurposes": [
+    3,
+    5,
+    4,
+    1,
+    2,
+    6,
+    "sh",
+    "adv",
+    "s"
+   ]
+  }
+ }
+}

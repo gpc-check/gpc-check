@@ -1,0 +1,532 @@
+{
+ "url": "https://www.ketch.com/",
+ "capturedAt": "2026-12-06T15:22:05.571Z",
+ "gpc": false,
+ "cookies": {
+  "_swb": "17da3242-4fbe-4a61-a1f9-4d1fde661537",
+  "_gcl_au": "1.1.1754312673.1796570513",
+  "_hp2_id.1268384896": "{\"userId\":\"7936359535237515\",\"pageviewId\":\"6904780915670612\",\"sessionId\":\"1844886827840903\",\"identity\":null,\"trackerVersion\":\"4.0\"}",
+  "_uetmsdns": "0",
+  "usprivacy": "1---",
+  "us_privacy": "1---",
+  "_hp2_ses_props.1268384896": "{\"ts\":1796570513266,\"d\":\"www.ketch.com\",\"h\":\"/\"}",
+  "__obref": "1c52bff3-4ca0-4dff-a489-fd24cc9abd7e",
+  "_ga_18PZHWKH7V": "GS2.1.s1796570513$o1$g0$t1796570513$j60$l0$h0$dQM3eVWTJA-R3uv5rST7ifeaInPi5LZRP0w",
+  "_ga": "GA1.1.184874696.1796570514",
+  "_rdt_uuid": "1796570513858.8180ec4c-b718-404b-af01-d8c4d6a693e1",
+  "__hstc": "189852020.e1c3f9559acea2c593835229ad43f445.1796570514052.1796570514052.1796570514052.1",
+  "hubspotutk": "e1c3f9559acea2c593835229ad43f445",
+  "__hssrc": "1",
+  "__hssc": "189852020.1.1796570514052",
+  "_zitok": "ddb69c35a758bc042e291796570513",
+  "_cs_id": "e1554b7f-9385-a3a3-cfb4-d10873301ce0.1796570514.1.1796570514.1796570514.1.1830734514291.1.x",
+  "_fbp": "fb.1.1796570514392.350825747423185797"
+ },
+ "localStorage": {
+  "_ketch_consent_v1_": "eyJiaXpzaXRlYW5hbHl0aWNzIjp7InN0YXR1cyI6ImdyYW50ZWQiLCJjYW5vbmljYWxQdXJwb3NlcyI6WyJhbmFseXRpY3MiXX0sInBlcnNhZHMiOnsic3RhdHVzIjoiZ3JhbnRlZCIsImNhbm9uaWNhbFB1cnBvc2VzIjpbImJlaGF2aW9yYWxfYWR2ZXJ0aXNpbmciXX0sImNvcmVwcm9kc2VydiI6eyJzdGF0dXMiOiJncmFudGVkIiwiY2Fub25pY2FsUHVycG9zZXMiOlsiZXNzZW50aWFsX3NlcnZpY2VzIl19LCJwZXJzb256YXRpb24iOnsic3RhdHVzIjoiZ3JhbnRlZCIsImNhbm9uaWNhbFB1cnBvc2VzIjpbInBlcnNvbmFsaXphdGlvbiJdfX0=",
+  "_swb_consent_": "eyJjb2xsZWN0ZWRBdCI6MTc5NjU3MDUxMywiY29udGV4dCI6eyJjb25maWd1cmF0aW9uSWQiOiJjM2RwZEdOb1ltbDBZMjl5Y0M5emQybDBZMmhpYVhRdmNISnZaSFZqZEdsdmJpOWtaV1poZFd4MEwyVnVMekUzT1RZd056SXdNalk9IiwiaXNzdWVkQXQiOjAsInNvdXJjZSI6ImxlZ2FsQmFzaXNEZWZhdWx0In0sImNvbnRyb2xsZXJDb2RlIjoiIiwiZW52aXJvbm1lbnRDb2RlIjoicHJvZHVjdGlvbiIsImlkZW50aXRpZXMiOnsic3diX3N3aXRjaGJpdCI6IjE3ZGEzMjQyLTRmYmUtNGE2MS1hMWY5LTRkMWZkZTY2MTUzNyJ9LCJqdXJpc2RpY3Rpb25Db2RlIjoiZGVmYXVsdCIsInByb3BlcnR5Q29kZSI6InN3aXRjaGJpdCIsInByb3RvY29scyI6e30sInB1cnBvc2VzIjp7ImJpenNpdGVhbmFseXRpY3MiOnsiYWxsb3dlZCI6InRydWUiLCJjb2xsZWN0ZWRBdCI6MCwiaXNzdWVkQXQiOjAsImxlZ2FsQmFzaXNDb2RlIjoiY29uc2VudF9vcHRvdXQiLCJzb3VyY2UiOiIifSwiY29yZXByb2RzZXJ2Ijp7ImFsbG93ZWQiOiJ0cnVlIiwiY29sbGVjdGVkQXQiOjAsImlzc3VlZEF0IjowLCJsZWdhbEJhc2lzQ29kZSI6ImRpc2Nsb3N1cmUiLCJzb3VyY2UiOiIifSwicGVyc2FkcyI6eyJhbGxvd2VkIjoidHJ1ZSIsImNvbGxlY3RlZEF0IjowLCJpc3N1ZWRBdCI6MCwibGVnYWxCYXNpc0NvZGUiOiJjb25zZW50X29wdG91dCIsInNvdXJjZSI6IiJ9LCJwZXJzb256YXRpb24iOnsiYWxsb3dlZCI6InRydWUiLCJjb2xsZWN0ZWRBdCI6MCwiaXNzdWVkQXQiOjAsImxlZ2FsQmFzaXNDb2RlIjoiY29uc2VudF9vcHRvdXQiLCJzb3VyY2UiOiIifX0sInZlbmRvckNvbnNlbnRzIjp7fSwiaW50ZXJhY3RpdmUiOmZhbHNlLCJjYWNoZWRBdCI6MTc5NjU3MDUxM30=",
+  "_swb_consent__metadata": "eyJpYXQiOjE3OTY1NzA1MTMsImV4cCI6MTc5NjY1NjkxM30="
+ },
+ "scripts": [
+  "https://connect.facebook.net/signals/config/742901317643683?v=2.9.442&r=stable&domain=www.ketch.com&hme=c97a47f1e76c62dde8dda24b5deedf53964e725149daf3171ca373767bd2e783&ex_m=119%2C243%2C172%2C27%2C82%2C83%2C163%2C78%2C77%2C11%2C182%2C102%2C20%2C154%2C142%2C46%2C85%2C90%2C184%2C111%2C150%2C177%2C8%2C4%2C5%2C7%2C6%2C3%2C103%2C116%2C162%2C72%2C186%2C110%2C185%2C212%2C264%2C37%2C84%2C285%2C284%2C283%2C14%2C25%2C28%2C40%2C62%2C118%2C68%2C10%2C73%2C112%2C113%2C114%2C120%2C145%2C38%2C36%2C147%2C148%2C149%2C144%2C143%2C173%2C86%2C176%2C174%2C175%2C57%2C69%2C67%2C138%2C19%2C180%2C52%2C336%2C337%2C338%2C335%2C32%2C17%2C31%2C18%2C33%2C34%2C35%2C55%2C164%2C87%2C127%2C22%2C24%2C51%2C47%2C49%2C48%2C95%2C104%2C108%2C125%2C161%2C165%2C53%2C126%2C29%2C26%2C134%2C79%2C43%2C167%2C166%2C168%2C158%2C156%2C30%2C42%2C66%2C124%2C179%2C80%2C21%2C129%2C93%2C76%2C23%2C97%2C98%2C131%2C96%2C152%2C151%2C155%2C109%2C178%2C181%2C41%2C352%2C354%2C375%2C257%2C239%2C70%2C240%2C238%2C378%2C369%2C59%2C258%2C122%2C146%2C92%2C136%2C61%2C54%2C56%2C128%2C135%2C141%2C140%2C65%2C74%2C169%2C88%2C89%2C130%2C44%2C39%2C60%2C63%2C115%2C183%2C1%2C139%2C16%2C137%2C12%2C2%2C64%2C105%2C15%2C75%2C71%2C133%2C101%2C100%2C188%2C189%2C106%2C107%2C9%2C117%2C187%2C58%2C159%2C99%2C91%2C81%2C132%2C121%2C170%2C50%2C160%2C0%2C94%2C153%2C157%2C171%2C45%2C123%2C13%2C190",
+  "https://connect.facebook.net/en_US/fbevents.js",
+  "https://js.hs-banner.com/v2/7186579/banner.js",
+  "https://js.hubspot.com/web-interactives-embed.js",
+  "https://js.hs-analytics.net/analytics/1796570400000/7186579.js",
+  "https://js.hscollectedforms.net/collectedforms.js",
+  "https://js.hsadspixel.net/pixels.js",
+  "https://www.redditstatic.com/ads/pixel.js?pixel_id=a2_jt7k8lkxwpgz",
+  "https://bzrcdn.openai.com/sdk/oaiq.min.js",
+  "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+  "https://www.ketch.com/s/43a8xB7xz9IIEsTxMLysaKmDouOYiRvXNsyIyBo0c1mUfUU6",
+  "https://cdn.heapanalytics.com/js/heap-1268384896.js",
+  "https://www.googletagmanager.com/gtm.js?id=GTM-M8386F7&gtg_health=1",
+  "https://www.ketch.com/s/43a8xB7xyagUHKWeT9jWFafsouOYiRvXNsyIyBo0c1mUfUU6",
+  "https://www.ketch.com/s/gtm.js?id=GTM-M8386F7",
+  "https://www.ketch.com/_next/static/immutable/chunks/22od0-s_fa2h0.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2ebvxcnl_tn6w.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2sntmhclvd8ld.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/0a4un064xf8x8.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/turbopack-3xd-7z66s-4wg.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/05wzr9x5fuhy7.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/0pew-xxx43sxn.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/1kmoxxcy575-w.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/348buk93cd1sr.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/1eiezl_v0b4k5.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2mgy65r6f-omh.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/29hiypace3d1g.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/36oca7ci6glxf.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/23s4vlfe2u76a.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2cf7ops_1oaht.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/3k6jseg_ax97p.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/0f82xr7fzr7ng.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/1lqa3zokvr3ar.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/23w-57j34ykpi.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/25ptrjcd578xp.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/0isnez-ayg2t3.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/1tdeq4m7rih69.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/22y9-zwp4isan.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/22pfdub9-5ufg.js",
+  "https://global.ketchcdn.com/web/v3/config/switchbitcorp/switchbit/block_script.js",
+  "https://global.ketchcdn.com/web/v3/config/switchbitcorp/switchbit/boot.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+  "https://cdn.ketchjs.com/ketchtag/stable/v2.12/ketch-sdk.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/3hwt10undfopp.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/36fgxduc4en4j.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/1_hslr62f198z.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/0fpdu3yillqn0.js",
+  "https://script.getbreakout.ai/command_bar_widget.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2c_igc36k0j0c.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/3ehd3t-b-cj1b.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/3irujhepjj-5_.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/23sxw14n-37rt.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/3xzfyv5k6x2-y.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/012ukgfh1i989.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/3ifxtuuyalhyb.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/39cz70v1ud82p.js",
+  "https://script.getbreakout.ai/breakout-command-bar/wc/breakout-command-bar.js",
+  "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/615731599/?random=1796570513241&cv=11&fst=1796570513241&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45892e6c21v881342827za20szb813583770zd813583770xecxf4&gcd=13t3t3t3t5l1&dma=0&tag_exp=115938466~115938468~120213116~120385422~123322203~124324574~124324582~124334915&u_w=1366&u_h=768&url=https%3A%2F%2Fwww.ketch.com%2F&rcb=15&frm=0&tiba=Ketch%3A%20Data%20Privacy%20Software%20for%20Compliance%20%26%20AI-Ready%20Data&did=dN2JhM2&gdid=dN2JhM2.dNzdkNz&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1754312673.1796570513&_tu=BA&gtb=2&data=event%3Dgtag.config&gap.gtb=2&ept=9&rfmt=3&fmt=4",
+  "https://static.hotjar.com/c/hotjar-3827831.js?sv=6",
+  "https://js.hs-scripts.com/7186579.js",
+  "https://tracking.g2crowd.com/attribution_tracking/conversions/4659.js?p=https://www.ketch.com/&e=",
+  "https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache=33do4d",
+  "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/615731599/?random=1796570513558&cv=11&fst=1796570513558&bg=ffffff&guid=ON&async=1&gtm=45892e6c21v881342827z8813583770za20kzb813583770zd813583770xeaxf4&gcd=13t3t3t3t5l1&dma=0&tag_exp=115938466~115938468~120213116~120385422~123322203~124324574~124324582~124334915&u_w=1366&u_h=768&url=https%3A%2F%2Fwww.ketch.com%2F&rcb=15&frm=0&tiba=Ketch%3A%20Data%20Privacy%20Software%20for%20Compliance%20%26%20AI-Ready%20Data&did=dN2JhM2&gdid=dN2JhM2.dNzdkNz&hn=www.googleadservices.com&rdp=1&npa=0&us_privacy=1---&pscdl=noapi&auid=1754312673.1796570513&_tu=DAI&gtb=2&gap.gtb=2&ept=9&rfmt=3&fmt=4",
+  "https://www.ketch.com/_next/static/immutable/chunks/2cscx4wpcvmzf.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/43x1-uam7a1x2.js",
+  "https://static.hotjar.com/uxa/144e6bc2807c3.js",
+  "https://static.hotjar.com/releases/15.288.1/es2019/1300354-8496462b.js",
+  "https://www.googletagmanager.com/gtag/js?id=AW-615731599",
+  "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/615731599/?random=1796570514040&cv=11&fst=1796570514040&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45892e6c21v881342827za20szb813583770zd813583770xecxf4&gcd=13t3t3t3t5l1&dma=0&tag_exp=115938466~115938468~120213116~120385422~123322203~124324574~124324582~124334915&u_w=1366&u_h=768&url=https%3A%2F%2Fwww.ketch.com%2F&rcb=15&frm=0&tiba=Ketch%3A%20Data%20Privacy%20Software%20for%20Compliance%20%26%20AI-Ready%20Data&did=dN2JhM2%2CdZTQ1Zm&gdid=dN2JhM2.dZTQ1Zm.dNzdkNz&hn=www.googleadservices.com&npa=0&us_privacy=1---&pscdl=noapi&auid=1754312673.1796570513&_tu=BA&gtb=2&data=event%3Dgtag.config&gap.gtb=2&ept=9&rfmt=3&fmt=4",
+  "https://tag.clearbitscripts.com/v1/pk_6616ce3bc70ca250562a0ac6b4ea8fc0/tags.js",
+  "https://www.ketch.com/_next/static/immutable/chunks/2shvfinlo9r1n.js",
+  "https://js.zi-scripts.com/zi-tag.js",
+  "blob:https://www.ketch.com/4539aa06-7fe8-474b-87e5-86e3a38e3a40"
+ ],
+ "hosts": {
+  "www.ketch.com": {
+   "n": 90,
+   "paths": [
+    "/_next/static/immutable/media/07a39a8a4660cc7c-s.p.1v5bejj26fx9h.woff2",
+    "/_next/static/immutable/media/605ce01b664af129-s.p.0zr6hhvz-h9nw.woff2",
+    "/fonts/SharpSansDisplayNo.2-ExtraBold.woff2",
+    "/fonts/GeistPixel-Square.woff2"
+   ]
+  },
+  "global.ketchcdn.com": {
+   "n": 9,
+   "paths": [
+    "/web/v3/config/switchbitcorp/switchbit/block_script.js",
+    "/web/v3/config/switchbitcorp/switchbit/boot.js",
+    "/locker/v1/stats/2026-12-06/signals.json",
+    "/locker/v1/stats/2026-12-06/requests.json"
+   ]
+  },
+  "cdn.ketchjs.com": {
+   "n": 1,
+   "paths": [
+    "/ketchtag/stable/v2.12/ketch-sdk.js"
+   ]
+  },
+  "www.googletagmanager.com": {
+   "n": 2,
+   "paths": [
+    "/gtm.js",
+    "/gtag/js"
+   ]
+  },
+  "cdn.heapanalytics.com": {
+   "n": 1,
+   "paths": [
+    "/js/heap-1268384896.js"
+   ]
+  },
+  "script.getbreakout.ai": {
+   "n": 38,
+   "paths": [
+    "/command_bar_widget.js",
+    "/breakout-command-bar/wc/breakout-command-bar.js",
+    "/breakout-command-bar/wc/breakout-command-bar.css",
+    "/breakout-command-bar/wc/assets/index-DZyVB6gA.js"
+   ]
+  },
+  "www.google.com": {
+   "n": 9,
+   "paths": [
+    "/ccm/collect",
+    "/rmkt/collect/615731599/",
+    "/ccm/collect",
+    "/pagead/1p-user-list/615731599/"
+   ]
+  },
+  "ad.doubleclick.net": {
+   "n": 1,
+   "paths": [
+    "/ccm/s/collect"
+   ]
+  },
+  "googleads.g.doubleclick.net": {
+   "n": 3,
+   "paths": [
+    "/pagead/viewthroughconversion/615731599/",
+    "/pagead/viewthroughconversion/615731599/",
+    "/pagead/viewthroughconversion/615731599/"
+   ]
+  },
+  "heapanalytics.com": {
+   "n": 1,
+   "paths": [
+    "/h"
+   ]
+  },
+  "chat.prod.meaku.ai": {
+   "n": 4,
+   "paths": [
+    "/tenant/chat/v2/agent/1/config/static/",
+    "/tenant/chat/api/track/batch/",
+    "/tenant/chat/v2/agent/1/config/",
+    "/tenant/chat/api/track/batch/"
+   ]
+  },
+  "static.hotjar.com": {
+   "n": 3,
+   "paths": [
+    "/c/hotjar-3827831.js",
+    "/uxa/144e6bc2807c3.js",
+    "/releases/15.288.1/es2019/1300354-8496462b.js"
+   ]
+  },
+  "snap.licdn.com": {
+   "n": 1,
+   "paths": [
+    "/li.lms-analytics/insight.min.js"
+   ]
+  },
+  "bzrcdn.openai.com": {
+   "n": 2,
+   "paths": [
+    "/sdk/oaiq.min.js",
+    "/pixel-config/v1/Rp3f22mpExuAnirFv32eLy.json"
+   ]
+  },
+  "www.redditstatic.com": {
+   "n": 1,
+   "paths": [
+    "/ads/pixel.js"
+   ]
+  },
+  "assets.apollo.io": {
+   "n": 1,
+   "paths": [
+    "/micro/website-tracker/tracker.iife.js"
+   ]
+  },
+  "js.zi-scripts.com": {
+   "n": 2,
+   "paths": [
+    "/zi-tag.js",
+    "/unified/v1/master/getSubscriptions"
+   ]
+  },
+  "tracking.g2crowd.com": {
+   "n": 1,
+   "paths": [
+    "/attribution_tracking/conversions/4659.js"
+   ]
+  },
+  "js.hs-scripts.com": {
+   "n": 1,
+   "paths": [
+    "/7186579.js"
+   ]
+  },
+  "aplo-evnt.com": {
+   "n": 2,
+   "paths": [
+    "/api/v1/intent_pixel/can_track_visitor",
+    "/api/v1/intent_pixel/track_request"
+   ]
+  },
+  "stats.g.doubleclick.net": {
+   "n": 1,
+   "paths": [
+    "/g/collect"
+   ]
+  },
+  "analytics.google.com": {
+   "n": 1,
+   "paths": [
+    "/g/s/collect"
+   ]
+  },
+  "alb.reddit.com": {
+   "n": 1,
+   "paths": [
+    "/rp"
+   ]
+  },
+  "px.ads.linkedin.com": {
+   "n": 2,
+   "paths": [
+    "/collect",
+    "/wa/"
+   ]
+  },
+  "tracking-api.g2.com": {
+   "n": 1,
+   "paths": [
+    "/attribution_tracking/conversions/assign"
+   ]
+  },
+  "js.hsadspixel.net": {
+   "n": 1,
+   "paths": [
+    "/pixels.js"
+   ]
+  },
+  "js.hscollectedforms.net": {
+   "n": 1,
+   "paths": [
+    "/collectedforms.js"
+   ]
+  },
+  "js.hubspot.com": {
+   "n": 1,
+   "paths": [
+    "/web-interactives-embed.js"
+   ]
+  },
+  "js.hs-banner.com": {
+   "n": 1,
+   "paths": [
+    "/v2/7186579/banner.js"
+   ]
+  },
+  "js.hs-analytics.net": {
+   "n": 1,
+   "paths": [
+    "/analytics/1796570400000/7186579.js"
+   ]
+  },
+  "content.hotjar.io": {
+   "n": 1,
+   "paths": [
+    "/cs/tag/settings/144e6bc2807c3.json"
+   ]
+  },
+  "forms.hscollectedforms.net": {
+   "n": 1,
+   "paths": [
+    "/collected-forms/v1/config/json"
+   ]
+  },
+  "cta-service-cms2.hubspot.com": {
+   "n": 1,
+   "paths": [
+    "/web-interactives/public/v1/embed/combinedConfigs"
+   ]
+  },
+  "api.hubapi.com": {
+   "n": 1,
+   "paths": [
+    "/hs-script-loader-public/v2/config/pixels-and-events/json"
+   ]
+  },
+  "connect.facebook.net": {
+   "n": 2,
+   "paths": [
+    "/en_US/fbevents.js",
+    "/signals/config/742901317643683"
+   ]
+  },
+  "track.hubspot.com": {
+   "n": 1,
+   "paths": [
+    "/__ptq.gif"
+   ]
+  },
+  "forms.hsforms.com": {
+   "n": 1,
+   "paths": [
+    "/embed/v3/counters.gif"
+   ]
+  },
+  "ws.zoominfo.com": {
+   "n": 1,
+   "paths": [
+    "/pixel/615fb4500b0f5a00156ef075/"
+   ]
+  },
+  "perf-na1.hsforms.com": {
+   "n": 1,
+   "paths": [
+    "/embed/v3/counters.gif"
+   ]
+  },
+  "www.facebook.com": {
+   "n": 1,
+   "paths": [
+    "/tr/"
+   ]
+  },
+  "bzr.openai.com": {
+   "n": 1,
+   "paths": [
+    "/v1/sdk/events"
+   ]
+  },
+  "tag.clearbitscripts.com": {
+   "n": 1,
+   "paths": [
+    "/v1/pk_6616ce3bc70ca250562a0ac6b4ea8fc0/tags.js"
+   ]
+  },
+  "fonts.googleapis.com": {
+   "n": 1,
+   "paths": [
+    "/css2"
+   ]
+  },
+  "assets.getbreakout.ai": {
+   "n": 3,
+   "paths": [
+    "/ketch-tenant/assets/3b5a22cd-908c-413f-9ab5-4bb0de863fec.webp",
+    "/ketch-tenant/assets/1022a520-5b56-4108-b832-b76d3d121bc3.webp",
+    "/ketch-tenant/assets/9983f11d-e232-470a-a782-5a1260addfed.png"
+   ]
+  },
+  "fonts.gstatic.com": {
+   "n": 2,
+   "paths": [
+    "/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+    "/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2"
+   ]
+  }
+ },
+ "usp": {
+  "d": {
+   "version": 1,
+   "uspString": "1---"
+  },
+  "ok": true
+ },
+ "gppPing": {
+  "d": {
+   "gppVersion": "1.1",
+   "cmpStatus": "loaded",
+   "cmpDisplayStatus": "disabled",
+   "signalStatus": "ready",
+   "supportedAPIs": [],
+   "cmpId": 340,
+   "sectionList": [],
+   "applicableSections": [
+    -1
+   ],
+   "gppString": "DBAA",
+   "parsedSections": {}
+  },
+  "ok": true
+ },
+ "cmp": {
+  "ketch": {
+   "consent": {
+    "purposes": {
+     "bizsiteanalytics": true,
+     "persads": true,
+     "coreprodserv": true,
+     "personzation": true
+    },
+    "protocols": {
+     "usps": "1---"
+    },
+    "vendorConsents": {
+     "tcf": {},
+     "google": {}
+    },
+    "source": {
+     "bizsiteanalytics": "legalBasisDefault",
+     "persads": "legalBasisDefault",
+     "coreprodserv": "legalBasisDefault",
+     "personzation": "legalBasisDefault"
+    }
+   },
+   "jurisdiction": "default",
+   "regionInfo": "US-DC",
+   "gpcSignalEnabled": false,
+   "_ketch_consent_v1_decoded": {
+    "bizsiteanalytics": {
+     "status": "granted",
+     "canonicalPurposes": [
+      "analytics"
+     ]
+    },
+    "persads": {
+     "status": "granted",
+     "canonicalPurposes": [
+      "behavioral_advertising"
+     ]
+    },
+    "coreprodserv": {
+     "status": "granted",
+     "canonicalPurposes": [
+      "essential_services"
+     ]
+    },
+    "personzation": {
+     "status": "granted",
+     "canonicalPurposes": [
+      "personalization"
+     ]
+    }
+   },
+   "_swb_consent_decoded": {
+    "collectedAt": 1796570513,
+    "context": {
+     "configurationId": "c3dpdGNoYml0Y29ycC9zd2l0Y2hiaXQvcHJvZHVjdGlvbi9kZWZhdWx0L2VuLzE3OTYwNzIwMjY=",
+     "issuedAt": 0,
+     "source": "legalBasisDefault"
+    },
+    "controllerCode": "",
+    "environmentCode": "production",
+    "identities": {
+     "swb_switchbit": "17da3242-4fbe-4a61-a1f9-4d1fde661537"
+    },
+    "jurisdictionCode": "default",
+    "propertyCode": "switchbit",
+    "protocols": {},
+    "purposes": {
+     "bizsiteanalytics": {
+      "allowed": "true",
+      "collectedAt": 0,
+      "issuedAt": 0,
+      "legalBasisCode": "consent_optout",
+      "source": ""
+     },
+     "coreprodserv": {
+      "allowed": "true",
+      "collectedAt": 0,
+      "issuedAt": 0,
+      "legalBasisCode": "disclosure",
+      "source": ""
+     },
+     "persads": {
+      "allowed": "true",
+      "collectedAt": 0,
+      "issuedAt": 0,
+      "legalBasisCode": "consent_optout",
+      "source": ""
+     },
+     "personzation": {
+      "allowed": "true",
+      "collectedAt": 0,
+      "issuedAt": 0,
+      "legalBasisCode": "consent_optout",
+      "source": ""
+     }
+    },
+    "vendorConsents": {},
+    "interactive": false,
+    "cachedAt": 1796570513
+   }
+  }
+ }
+}

@@ -1,0 +1,300 @@
+{
+ "www.ketch.com": {
+  "n": 90,
+  "paths": [
+   "/_next/static/immutable/media/07a39a8a4660cc7c-s.p.1v5bejj26fx9h.woff2",
+   "/_next/static/immutable/media/605ce01b664af129-s.p.0zr6hhvz-h9nw.woff2",
+   "/fonts/SharpSansDisplayNo.2-ExtraBold.woff2",
+   "/fonts/GeistPixel-Square.woff2"
+  ]
+ },
+ "global.ketchcdn.com": {
+  "n": 9,
+  "paths": [
+   "/web/v3/config/switchbitcorp/switchbit/block_script.js",
+   "/web/v3/config/switchbitcorp/switchbit/boot.js",
+   "/locker/v1/stats/2026-12-06/signals.json",
+   "/locker/v1/stats/2026-12-06/requests.json"
+  ]
+ },
+ "cdn.ketchjs.com": {
+  "n": 1,
+  "paths": [
+   "/ketchtag/stable/v2.12/ketch-sdk.js"
+  ]
+ },
+ "www.googletagmanager.com": {
+  "n": 2,
+  "paths": [
+   "/gtm.js",
+   "/gtag/js"
+  ]
+ },
+ "cdn.heapanalytics.com": {
+  "n": 1,
+  "paths": [
+   "/js/heap-1268384896.js"
+  ]
+ },
+ "script.getbreakout.ai": {
+  "n": 38,
+  "paths": [
+   "/command_bar_widget.js",
+   "/breakout-command-bar/wc/breakout-command-bar.js",
+   "/breakout-command-bar/wc/breakout-command-bar.css",
+   "/breakout-command-bar/wc/assets/index-DZyVB6gA.js"
+  ]
+ },
+ "www.google.com": {
+  "n": 9,
+  "paths": [
+   "/ccm/collect",
+   "/rmkt/collect/615731599/",
+   "/ccm/collect",
+   "/pagead/1p-user-list/615731599/"
+  ]
+ },
+ "ad.doubleclick.net": {
+  "n": 1,
+  "paths": [
+   "/ccm/s/collect"
+  ]
+ },
+ "googleads.g.doubleclick.net": {
+  "n": 3,
+  "paths": [
+   "/pagead/viewthroughconversion/615731599/",
+   "/pagead/viewthroughconversion/615731599/",
+   "/pagead/viewthroughconversion/615731599/"
+  ]
+ },
+ "heapanalytics.com": {
+  "n": 1,
+  "paths": [
+   "/h"
+  ]
+ },
+ "chat.prod.meaku.ai": {
+  "n": 4,
+  "paths": [
+   "/tenant/chat/v2/agent/1/config/static/",
+   "/tenant/chat/api/track/batch/",
+   "/tenant/chat/v2/agent/1/config/",
+   "/tenant/chat/api/track/batch/"
+  ]
+ },
+ "static.hotjar.com": {
+  "n": 3,
+  "paths": [
+   "/c/hotjar-3827831.js",
+   "/uxa/144e6bc2807c3.js",
+   "/releases/15.288.1/es2019/1300354-8496462b.js"
+  ]
+ },
+ "snap.licdn.com": {
+  "n": 1,
+  "paths": [
+   "/li.lms-analytics/insight.min.js"
+  ]
+ },
+ "bzrcdn.openai.com": {
+  "n": 2,
+  "paths": [
+   "/sdk/oaiq.min.js",
+   "/pixel-config/v1/Rp3f22mpExuAnirFv32eLy.json"
+  ]
+ },
+ "www.redditstatic.com": {
+  "n": 1,
+  "paths": [
+   "/ads/pixel.js"
+  ]
+ },
+ "assets.apollo.io": {
+  "n": 1,
+  "paths": [
+   "/micro/website-tracker/tracker.iife.js"
+  ]
+ },
+ "js.zi-scripts.com": {
+  "n": 2,
+  "paths": [
+   "/zi-tag.js",
+   "/unified/v1/master/getSubscriptions"
+  ]
+ },
+ "tracking.g2crowd.com": {
+  "n": 1,
+  "paths": [
+   "/attribution_tracking/conversions/4659.js"
+  ]
+ },
+ "js.hs-scripts.com": {
+  "n": 1,
+  "paths": [
+   "/7186579.js"
+  ]
+ },
+ "aplo-evnt.com": {
+  "n": 2,
+  "paths": [
+   "/api/v1/intent_pixel/can_track_visitor",
+   "/api/v1/intent_pixel/track_request"
+  ]
+ },
+ "stats.g.doubleclick.net": {
+  "n": 1,
+  "paths": [
+   "/g/collect"
+  ]
+ },
+ "analytics.google.com": {
+  "n": 1,
+  "paths": [
+   "/g/s/collect"
+  ]
+ },
+ "alb.reddit.com": {
+  "n": 1,
+  "paths": [
+   "/rp"
+  ]
+ },
+ "px.ads.linkedin.com": {
+  "n": 2,
+  "paths": [
+   "/collect",
+   "/wa/"
+  ]
+ },
+ "tracking-api.g2.com": {
+  "n": 1,
+  "paths": [
+   "/attribution_tracking/conversions/assign"
+  ]
+ },
+ "js.hsadspixel.net": {
+  "n": 1,
+  "paths": [
+   "/pixels.js"
+  ]
+ },
+ "js.hscollectedforms.net": {
+  "n": 1,
+  "paths": [
+   "/collectedforms.js"
+  ]
+ },
+ "js.hubspot.com": {
+  "n": 1,
+  "paths": [
+   "/web-interactives-embed.js"
+  ]
+ },
+ "js.hs-banner.com": {
+  "n": 1,
+  "paths": [
+   "/v2/7186579/banner.js"
+  ]
+ },
+ "js.hs-analytics.net": {
+  "n": 1,
+  "paths": [
+   "/analytics/1796570400000/7186579.js"
+  ]
+ },
+ "content.hotjar.io": {
+  "n": 1,
+  "paths": [
+   "/cs/tag/settings/144e6bc2807c3.json"
+  ]
+ },
+ "forms.hscollectedforms.net": {
+  "n": 1,
+  "paths": [
+   "/collected-forms/v1/config/json"
+  ]
+ },
+ "cta-service-cms2.hubspot.com": {
+  "n": 1,
+  "paths": [
+   "/web-interactives/public/v1/embed/combinedConfigs"
+  ]
+ },
+ "api.hubapi.com": {
+  "n": 1,
+  "paths": [
+   "/hs-script-loader-public/v2/config/pixels-and-events/json"
+  ]
+ },
+ "connect.facebook.net": {
+  "n": 2,
+  "paths": [
+   "/en_US/fbevents.js",
+   "/signals/config/742901317643683"
+  ]
+ },
+ "track.hubspot.com": {
+  "n": 1,
+  "paths": [
+   "/__ptq.gif"
+  ]
+ },
+ "forms.hsforms.com": {
+  "n": 1,
+  "paths": [
+   "/embed/v3/counters.gif"
+  ]
+ },
+ "ws.zoominfo.com": {
+  "n": 1,
+  "paths": [
+   "/pixel/615fb4500b0f5a00156ef075/"
+  ]
+ },
+ "perf-na1.hsforms.com": {
+  "n": 1,
+  "paths": [
+   "/embed/v3/counters.gif"
+  ]
+ },
+ "www.facebook.com": {
+  "n": 1,
+  "paths": [
+   "/tr/"
+  ]
+ },
+ "bzr.openai.com": {
+  "n": 1,
+  "paths": [
+   "/v1/sdk/events"
+  ]
+ },
+ "tag.clearbitscripts.com": {
+  "n": 1,
+  "paths": [
+   "/v1/pk_6616ce3bc70ca250562a0ac6b4ea8fc0/tags.js"
+  ]
+ },
+ "fonts.googleapis.com": {
+  "n": 1,
+  "paths": [
+   "/css2"
+  ]
+ },
+ "assets.getbreakout.ai": {
+  "n": 3,
+  "paths": [
+   "/ketch-tenant/assets/3b5a22cd-908c-413f-9ab5-4bb0de863fec.webp",
+   "/ketch-tenant/assets/1022a520-5b56-4108-b832-b76d3d121bc3.webp",
+   "/ketch-tenant/assets/9983f11d-e232-470a-a782-5a1260addfed.png"
+  ]
+ },
+ "fonts.gstatic.com": {
+  "n": 2,
+  "paths": [
+   "/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2"
+  ]
+ }
+}

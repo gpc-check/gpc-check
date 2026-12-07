@@ -1,0 +1,265 @@
+{
+ "url": "https://termly.io/",
+ "capturedAt": "2026-12-06T15:21:52.796Z",
+ "gpc": false,
+ "cookies": {
+  "csrf_token": "f2db361c-c114-40e0-b275-801cccd20860",
+  "_ga_TPD6VMTVN7": "GS2.1.s1796570501$o1$g0$t1796570501$j60$l0$h0$dpxzmRp1Osc7g77UprcLTve-HbF2nlWafgQ",
+  "_ga": "GA1.1.2120382708.1796570501",
+  "_vwo_uuid_v2": "DFFB6957252A71105938FD2D3206EAA8D|28d52f83f7a89c4a517570e7e5674680",
+  "_vwo_uuid": "DFFB6957252A71105938FD2D3206EAA8D",
+  "_vwo_sn": "0:1::::::1796570500087",
+  "_vwo_ds": "3$1796570500:32.66509758:::::1796570500:1796570500:1",
+  "__hstc": "128002579.98b195c8f92b86a3331eda1a48d55a36.1796570501129.1796570501129.1796570501129.1",
+  "hubspotutk": "98b195c8f92b86a3331eda1a48d55a36",
+  "__hssrc": "1",
+  "__hssc": "128002579.1.1796570501129",
+  "_vis_opt_s": "1|",
+  "_vis_opt_test_cookie": "1",
+  "IR_PI": "bcd974bc-f188-11f1-80cd-5529a65c45db|1796656901146",
+  "_fbp": "fb.1.1796570503463.159967910391948757",
+  "_gcl_au": "1.1.1559853091.1796570501",
+  "IR_10463": "1796570505889|0|1796570505889||"
+ },
+ "localStorage": {
+  "termly_gtm_template_default_consents": "{\"ad_personalization\":\"granted\",\"ad_storage\":\"granted\",\"ad_user_data\":\"granted\",\"analytics_storage\":\"granted\",\"functionality_storage\":\"granted\",\"personalization_storage\":\"granted\",\"security_storage\":\"granted\",\"social_storage\":\"granted\",\"unclassified_storage\":\"granted\"}",
+  "TERMLY_API_CACHE": "{\"TERMLY_STATISTIC\":{\"createdAt\":1796570500853,\"value\":\"__tltpl_9598d17a-6c78-437c-83a3-52d50ae899fd\"},\"__tltpl_9598d17a-6c78-437c-83a3-52d50ae899fd\":{\"createdAt\":1796570500854,\"value\":{\"8faafee9-5a6c-4cda-8b7b-55f8316ab288\":{\"notify\":true,\"version\":23,\"showBanner\":true},\"981690a7-560f-43b7-a2cb-b2dd70899506\":{\"notify\":true,\"version\":1,\"showBanner\":true},\"6375dc8f-70c5-4c7d-ad70-edcd123bd451\":{\"notify\":true,\"version\":48,\"showBanner\":true},\"05f55d8a-a00b-45d4-8053-55f6d8637f46\":{\"notify\":true,\"version\":8,\"showBanner\":true}}}}"
+ },
+ "scripts": [
+  "https://d.impactradius-event.com/A1929808-76af-46f5-b987-7820e0c86cbb1.js",
+  "https://termly.io/4nyj/vkBgVI8P7b_ei4k-ZtalZH8mZpTsGNVtQ1fufGmum1ohSK05",
+  "https://js.hs-analytics.net/analytics/1796570400000/8385170.js",
+  "https://js.hsadspixel.net/pixels.js",
+  "https://js.hubspot.com/web-interactives-embed.js",
+  "https://js.hscollectedforms.net/collectedforms.js",
+  "https://js.hs-banner.com/v2/8385170/banner.js",
+  "https://www.googletagmanager.com/gtm.js?id=GTM-KJBTQ26D",
+  "https://d.impactradius-event.com/A1929808-76af-46f5-b987-7820e0c86cbb1.js",
+  "https://termly.io/4nyj/vkBgVI8P68Wn4_kwAazCAQMiZpTsGNVtQ1fufGmum1ohSK05",
+  "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+  "https://connect.facebook.net/signals/config/2035873620315878?v=2.9.442&r=stable&domain=termly.io&hme=c97a47f1e76c62dde8dda24b5deedf53964e725149daf3171ca373767bd2e783&ex_m=119%2C243%2C172%2C27%2C82%2C83%2C163%2C78%2C77%2C11%2C182%2C102%2C20%2C154%2C142%2C46%2C85%2C90%2C184%2C111%2C150%2C177%2C8%2C4%2C5%2C7%2C6%2C3%2C103%2C116%2C162%2C72%2C186%2C110%2C185%2C212%2C264%2C37%2C84%2C285%2C284%2C283%2C14%2C25%2C28%2C40%2C62%2C118%2C68%2C10%2C73%2C112%2C113%2C114%2C120%2C145%2C38%2C36%2C147%2C148%2C149%2C144%2C143%2C173%2C86%2C176%2C174%2C175%2C57%2C69%2C67%2C138%2C19%2C180%2C52%2C336%2C337%2C338%2C335%2C32%2C17%2C31%2C18%2C33%2C34%2C35%2C55%2C164%2C87%2C127%2C22%2C24%2C51%2C47%2C49%2C48%2C95%2C104%2C108%2C125%2C161%2C165%2C53%2C126%2C29%2C26%2C134%2C79%2C43%2C167%2C166%2C168%2C158%2C156%2C30%2C42%2C66%2C124%2C179%2C80%2C21%2C129%2C93%2C76%2C23%2C97%2C98%2C131%2C96%2C152%2C151%2C155%2C109%2C178%2C181%2C41%2C352%2C354%2C375%2C257%2C239%2C70%2C240%2C238%2C378%2C369%2C59%2C258%2C122%2C146%2C92%2C136%2C61%2C54%2C56%2C128%2C135%2C141%2C140%2C65%2C74%2C169%2C88%2C89%2C130%2C44%2C39%2C60%2C63%2C115%2C183%2C1%2C139%2C16%2C137%2C12%2C2%2C64%2C105%2C15%2C75%2C71%2C133%2C101%2C100%2C188%2C189%2C106%2C107%2C9%2C117%2C187%2C58%2C159%2C99%2C91%2C81%2C132%2C121%2C170%2C50%2C160%2C0%2C94%2C153%2C157%2C171%2C45%2C123%2C13%2C190",
+  "https://connect.facebook.net/en_US/fbevents.js",
+  "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+  "https://www.googletagmanager.com/gtm.js?id=GTM-KJBTQ26D&gtg_health=1",
+  "https://termly.io/4nyj/",
+  "https://termly.io/wp-content/themes/genesis-tly-v4/v2/js/script.min.js?ver=1790602997",
+  "https://app.termly.io/resource-blocker/9598d17a-6c78-437c-83a3-52d50ae899fd?autoBlock=off",
+  "https://www.googletagmanager.com/gtag/js?id=AW-848173323",
+  "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/848173323/?random=1796570503542&cv=11&fst=1796570503542&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c21v9181644644za208zb9171516534zd9171516534xecxf1&gcd=13r3r3r3r5l1&dma=0&tag_exp=115616986~115938465~115938469~117776796~118012007~120213116~120385422~123322201~124324574~124324582~124334915~124706729~124706737&u_w=1366&u_h=768&url=https%3A%2F%2Ftermly.io%2F&rcb=7&frm=0&tiba=All-in-One%20Data%20Privacy%20Compliance%20Solution%20for%20Websites%20%26%20Apps%20-%20Termly&did=dY2E1Nz%2CdNzg2MD%2CdZTQ1Zm&gdid=dY2E1Nz.dNzg2MD.dZTQ1Zm&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1559853091.1796570501&_tu=CA&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4",
+  "https://termly.io/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js",
+  "https://js.hs-scripts.com/8385170.js",
+  "https://js.hs-scripts.com/8385170.js",
+  "https://static.zdassets.com/ekr/snippet.js?key=7a71a0eb-6676-4de1-acb1-b7c226d1d3d2"
+ ],
+ "hosts": {
+  "termly.io": {
+   "n": 49,
+   "paths": [
+    "/wp-content/themes/genesis-tly-v4/v2/img/termly-logo.svg",
+    "/wp-content/uploads/termly_solutions_showcase_with_badges.webp",
+    "/4nyj/",
+    "/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js"
+   ]
+  },
+  "app.termly.io": {
+   "n": 5,
+   "paths": [
+    "/images/badge.png",
+    "/resource-blocker/9598d17a-6c78-437c-83a3-52d50ae899fd",
+    "/api/v1/snippets/websites/9598d17a-6c78-437c-83a3-52d50ae899fd/cookies",
+    "/api/v1/snippets/websites/9598d17a-6c78-437c-83a3-52d50ae899fd/statistics"
+   ]
+  },
+  "www.googletagmanager.com": {
+   "n": 3,
+   "paths": [
+    "/gtm.js",
+    "/gtm.js",
+    "/gtag/js"
+   ]
+  },
+  "snap.licdn.com": {
+   "n": 2,
+   "paths": [
+    "/li.lms-analytics/insight.min.js",
+    "/li.lms-analytics/insight.min.js"
+   ]
+  },
+  "js.hs-scripts.com": {
+   "n": 2,
+   "paths": [
+    "/8385170.js",
+    "/8385170.js"
+   ]
+  },
+  "connect.facebook.net": {
+   "n": 2,
+   "paths": [
+    "/en_US/fbevents.js",
+    "/signals/config/2035873620315878"
+   ]
+  },
+  "www.google.com": {
+   "n": 4,
+   "paths": [
+    "/ccm/collect",
+    "/ccm/collect",
+    "/rmkt/collect/848173323/",
+    "/pagead/1p-user-list/848173323/"
+   ]
+  },
+  "ad.doubleclick.net": {
+   "n": 1,
+   "paths": [
+    "/ccm/s/collect"
+   ]
+  },
+  "d.impactradius-event.com": {
+   "n": 2,
+   "paths": [
+    "/A1929808-76af-46f5-b987-7820e0c86cbb1.js",
+    "/A1929808-76af-46f5-b987-7820e0c86cbb1.js"
+   ]
+  },
+  "px.ads.linkedin.com": {
+   "n": 2,
+   "paths": [
+    "/collect",
+    "/wa/"
+   ]
+  },
+  "js.hubspot.com": {
+   "n": 1,
+   "paths": [
+    "/web-interactives-embed.js"
+   ]
+  },
+  "js.hsadspixel.net": {
+   "n": 1,
+   "paths": [
+    "/pixels.js"
+   ]
+  },
+  "js.hs-banner.com": {
+   "n": 1,
+   "paths": [
+    "/v2/8385170/banner.js"
+   ]
+  },
+  "js.hscollectedforms.net": {
+   "n": 1,
+   "paths": [
+    "/collectedforms.js"
+   ]
+  },
+  "js.hs-analytics.net": {
+   "n": 1,
+   "paths": [
+    "/analytics/1796570400000/8385170.js"
+   ]
+  },
+  "dev.visualwebsiteoptimizer.com": {
+   "n": 6,
+   "paths": [
+    "/j.php",
+    "/cdn/edrv/worker-ba6c906084528f22536afa70eed4ebdd.br.js",
+    "/cdn/edrv/va_gq-b5b2d7f0aff677656e0c86e5dca282c5.br.js",
+    "/eu01/collect/v.gif"
+   ]
+  },
+  "stats.g.doubleclick.net": {
+   "n": 1,
+   "paths": [
+    "/g/collect"
+   ]
+  },
+  "analytics.google.com": {
+   "n": 1,
+   "paths": [
+    "/g/s/collect"
+   ]
+  },
+  "termly.7zqw8y.net": {
+   "n": 1,
+   "paths": [
+    "/xur/10463"
+   ]
+  },
+  "cta-service-cms2.hubspot.com": {
+   "n": 1,
+   "paths": [
+    "/web-interactives/public/v1/embed/combinedConfigs"
+   ]
+  },
+  "api.hubapi.com": {
+   "n": 1,
+   "paths": [
+    "/hs-script-loader-public/v2/config/pixels-and-events/json"
+   ]
+  },
+  "track.hubspot.com": {
+   "n": 1,
+   "paths": [
+    "/__ptq.gif"
+   ]
+  },
+  "forms.hscollectedforms.net": {
+   "n": 1,
+   "paths": [
+    "/collected-forms/v1/config/json"
+   ]
+  },
+  "forms.hsforms.com": {
+   "n": 1,
+   "paths": [
+    "/embed/v3/counters.gif"
+   ]
+  },
+  "perf-na1.hsforms.com": {
+   "n": 1,
+   "paths": [
+    "/embed/v3/counters.gif"
+   ]
+  },
+  "www.facebook.com": {
+   "n": 1,
+   "paths": [
+    "/tr/"
+   ]
+  },
+  "googleads.g.doubleclick.net": {
+   "n": 1,
+   "paths": [
+    "/pagead/viewthroughconversion/848173323/"
+   ]
+  },
+  "static.zdassets.com": {
+   "n": 1,
+   "paths": [
+    "/ekr/snippet.js"
+   ]
+  },
+  "ekr.zdassets.com": {
+   "n": 1,
+   "paths": [
+    "/compose/7a71a0eb-6676-4de1-acb1-b7c226d1d3d2"
+   ]
+  }
+ },
+ "usp": null,
+ "gppPing": null,
+ "cmp": {
+  "termly": {
+   "state": {
+    "essential": true,
+    "advertising": true,
+    "analytics": true,
+    "performance": true,
+    "social_networking": true,
+    "unclassified": true,
+    "do_not_sell": false
+   },
+   "consentType": "optout"
+  }
+ }
+}

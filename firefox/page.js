@@ -12,7 +12,7 @@
   const FETCH = "__gpcCheckFetch";
   const FETCH_RES = "__gpcCheckFetchResponse";
   const CMP = window.GPCCMP || null;
-  const VENDORS = ["onetrust", "datagrail", "osano"];
+  const VENDORS = ["onetrust", "datagrail", "osano", "ketch", "transcend", "termly", "cookieyes", "iubenda"];
 
   // CMP callbacks can be sync or async, and some never fire. Cap every call.
   const withTimeout = (fn, ms = 1500) =>
@@ -182,11 +182,34 @@
     return CMP.adapters[adapterId].readInventory(window, bridgeFetch);
   }
 
+  // How the page's navigator.globalPrivacyControl is defined. The browser's own
+  // is a built-in getter on Navigator.prototype and nothing on navigator itself.
+  // A content blocker's rule (uBlock Origin's set-constant) or a site script
+  // replaces it with a script getter, often on both. Only a supporting signal:
+  // toString can be faked. content.js reads the browser's own value.
+  const isNative = (f) => {
+    try {
+      return /\{\s*\[native code\]\s*\}\s*$/.test(Function.prototype.toString.call(f));
+    } catch {
+      return false;
+    }
+  };
+  const describe = (d) => (!d ? "none" : d.get ? (isNative(d.get) ? "native getter" : "script getter") : "value");
+  function gpcDescriptor() {
+    try {
+      const proto = typeof Navigator === "function" ? Object.getOwnPropertyDescriptor(Navigator.prototype, "globalPrivacyControl") : null;
+      return { proto: describe(proto), own: describe(Object.getOwnPropertyDescriptor(navigator, "globalPrivacyControl")) };
+    } catch (e) {
+      return { error: String(e) };
+    }
+  }
+
   async function collect() {
     const g = navigator.globalPrivacyControl;
     const [usp, gpp, cmp] = await Promise.all([readUsp(), readGpp(), readCmp()]);
     return {
       gpc: g === true ? true : g === false ? false : null,
+      gpcDescriptor: gpcDescriptor(),
       usp,
       gpp,
       cmp,

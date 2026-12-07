@@ -1,0 +1,63 @@
+{
+ "www.cookieyes.com": {
+  "n": 54,
+  "paths": [
+   "/_next/static/media/61ae16d0e771ba7d-s.p.woff2",
+   "/_next/static/media/0c27e82b9dd8783c-s.p.woff2",
+   "/_next/static/media/98d15f882e658979-s.p.woff2",
+   "/_next/static/media/aca38ef93a604a18-s.p.woff2"
+  ]
+ },
+ "assets.cookieyes.com": {
+  "n": 27,
+  "paths": [
+   "/lp/black-friday-2026/notification_sale_left_blue_453605d182.png",
+   "/lp/black-friday-2026/notification_sale_right_blue_4ce98908b3.png",
+   "/lp/black-friday-2026/notification_dark_imgvector573_ba9d78ece8.svg",
+   "/lp/black-friday-2026/notification_dark_imgvector574_6635796c48.svg"
+  ]
+ },
+ "cdn-cookieyes.com": {
+  "n": 9,
+  "paths": [
+   "/client_data/e5ee5d26e0341217ffb7eccd/script.js",
+   "/client_data/e5ee5d26e0341217ffb7eccd/banner.js",
+   "/client_data/e5ee5d26e0341217ffb7eccd/rrF4gNix.json",
+   "/client_data/e5ee5d26e0341217ffb7eccd/config/C5kcTTt8.json"
+  ]
+ },
+ "log.cookieyes.com": {
+  "n": 1,
+  "paths": [
+   "/api/v1/log"
+  ]
+ },
+ "analytics.ahrefs.com": {
+  "n": 1,
+  "paths": [
+   "/analytics.js"
+  ]
+ },
+ "www.googletagmanager.com": {
+  "n": 3,
+  "paths": [
+   "/gtm.js",
+   "/gtag/js",
+   "/gtag/js"
+  ]
+ },
+ "pagead2.googlesyndication.com": {
+  "n": 3,
+  "paths": [
+   "/ccm/collect",
+   "/ccm/collect",
+   "/ccm/collect"
+  ]
+ },
+ "www.google-analytics.com": {
+  "n": 1,
+  "paths": [
+   "/g/collect"
+  ]
+ }
+}

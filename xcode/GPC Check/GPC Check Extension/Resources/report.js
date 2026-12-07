@@ -27,7 +27,7 @@ function exportData() {
     version: record.version,
     url: record.url,
     timestamp: new Date(record.ts).toISOString(),
-    gpc: { sent: record.gpcSent, status: record.gpcStatus, label: record.result.gpcLabel, evidence: record.result.evidence, wellKnown: record.gpcJson },
+    gpc: { sent: record.gpcSent, pageSees: record.gpcPage, status: record.gpcStatus, label: record.result.gpcLabel, evidence: record.result.evidence, wellKnown: record.gpcJson },
     status: { id: record.result.status, label: record.result.label },
     cmp: record.cmp,
     consentState: record.state,
@@ -68,6 +68,7 @@ function renderHeader() {
   meta.append(status);
   if (record.result.gpcStatus !== record.result.status) meta.append(el("span", { class: "chip" }, `GPC: ${record.result.gpcLabel}`));
   meta.append(el("span", { class: "chip" }, `GPC sent: ${record.gpcSent === true ? "yes" : record.gpcSent === false ? "no" : "unknown"}`));
+  if (record.result.status === "hidden") meta.append(el("span", { class: "chip warn" }, `Page sees GPC: ${String(record.gpcPage)}`));
   const warn = record.cmp.status === "blocked" || record.cmp.status === "none_trackers";
   meta.append(el("span", { class: warn ? "chip warn" : "chip" }, record.cmp.label));
   if (record.cmp.jurisdiction) meta.append(el("span", { class: "chip" }, `Jurisdiction: ${record.cmp.jurisdiction}`));

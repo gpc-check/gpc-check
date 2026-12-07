@@ -1,0 +1,195 @@
+{
+ "termly.io": {
+  "n": 49,
+  "paths": [
+   "/wp-content/themes/genesis-tly-v4/v2/img/termly-logo.svg",
+   "/wp-content/uploads/termly_solutions_showcase_with_badges.webp",
+   "/4nyj/",
+   "/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js"
+  ]
+ },
+ "app.termly.io": {
+  "n": 5,
+  "paths": [
+   "/images/badge.png",
+   "/resource-blocker/9598d17a-6c78-437c-83a3-52d50ae899fd",
+   "/api/v1/snippets/websites/9598d17a-6c78-437c-83a3-52d50ae899fd/cookies",
+   "/api/v1/snippets/websites/9598d17a-6c78-437c-83a3-52d50ae899fd/statistics"
+  ]
+ },
+ "www.googletagmanager.com": {
+  "n": 3,
+  "paths": [
+   "/gtm.js",
+   "/gtm.js",
+   "/gtag/js"
+  ]
+ },
+ "snap.licdn.com": {
+  "n": 2,
+  "paths": [
+   "/li.lms-analytics/insight.min.js",
+   "/li.lms-analytics/insight.min.js"
+  ]
+ },
+ "js.hs-scripts.com": {
+  "n": 2,
+  "paths": [
+   "/8385170.js",
+   "/8385170.js"
+  ]
+ },
+ "connect.facebook.net": {
+  "n": 2,
+  "paths": [
+   "/en_US/fbevents.js",
+   "/signals/config/2035873620315878"
+  ]
+ },
+ "www.google.com": {
+  "n": 4,
+  "paths": [
+   "/ccm/collect",
+   "/ccm/collect",
+   "/rmkt/collect/848173323/",
+   "/pagead/1p-user-list/848173323/"
+  ]
+ },
+ "ad.doubleclick.net": {
+  "n": 1,
+  "paths": [
+   "/ccm/s/collect"
+  ]
+ },
+ "d.impactradius-event.com": {
+  "n": 2,
+  "paths": [
+   "/A1929808-76af-46f5-b987-7820e0c86cbb1.js",
+   "/A1929808-76af-46f5-b987-7820e0c86cbb1.js"
+  ]
+ },
+ "px.ads.linkedin.com": {
+  "n": 2,
+  "paths": [
+   "/collect",
+   "/wa/"
+  ]
+ },
+ "js.hubspot.com": {
+  "n": 1,
+  "paths": [
+   "/web-interactives-embed.js"
+  ]
+ },
+ "js.hsadspixel.net": {
+  "n": 1,
+  "paths": [
+   "/pixels.js"
+  ]
+ },
+ "js.hs-banner.com": {
+  "n": 1,
+  "paths": [
+   "/v2/8385170/banner.js"
+  ]
+ },
+ "js.hscollectedforms.net": {
+  "n": 1,
+  "paths": [
+   "/collectedforms.js"
+  ]
+ },
+ "js.hs-analytics.net": {
+  "n": 1,
+  "paths": [
+   "/analytics/1796570400000/8385170.js"
+  ]
+ },
+ "dev.visualwebsiteoptimizer.com": {
+  "n": 6,
+  "paths": [
+   "/j.php",
+   "/cdn/edrv/worker-ba6c906084528f22536afa70eed4ebdd.br.js",
+   "/cdn/edrv/va_gq-b5b2d7f0aff677656e0c86e5dca282c5.br.js",
+   "/eu01/collect/v.gif"
+  ]
+ },
+ "stats.g.doubleclick.net": {
+  "n": 1,
+  "paths": [
+   "/g/collect"
+  ]
+ },
+ "analytics.google.com": {
+  "n": 1,
+  "paths": [
+   "/g/s/collect"
+  ]
+ },
+ "termly.7zqw8y.net": {
+  "n": 1,
+  "paths": [
+   "/xur/10463"
+  ]
+ },
+ "cta-service-cms2.hubspot.com": {
+  "n": 1,
+  "paths": [
+   "/web-interactives/public/v1/embed/combinedConfigs"
+  ]
+ },
+ "api.hubapi.com": {
+  "n": 1,
+  "paths": [
+   "/hs-script-loader-public/v2/config/pixels-and-events/json"
+  ]
+ },
+ "track.hubspot.com": {
+  "n": 1,
+  "paths": [
+   "/__ptq.gif"
+  ]
+ },
+ "forms.hscollectedforms.net": {
+  "n": 1,
+  "paths": [
+   "/collected-forms/v1/config/json"
+  ]
+ },
+ "forms.hsforms.com": {
+  "n": 1,
+  "paths": [
+   "/embed/v3/counters.gif"
+  ]
+ },
+ "perf-na1.hsforms.com": {
+  "n": 1,
+  "paths": [
+   "/embed/v3/counters.gif"
+  ]
+ },
+ "www.facebook.com": {
+  "n": 1,
+  "paths": [
+   "/tr/"
+  ]
+ },
+ "googleads.g.doubleclick.net": {
+  "n": 1,
+  "paths": [
+   "/pagead/viewthroughconversion/848173323/"
+  ]
+ },
+ "static.zdassets.com": {
+  "n": 1,
+  "paths": [
+   "/ekr/snippet.js"
+  ]
+ },
+ "ekr.zdassets.com": {
+  "n": 1,
+  "paths": [
+   "/compose/7a71a0eb-6676-4de1-acb1-b7c226d1d3d2"
+  ]
+ }
+}

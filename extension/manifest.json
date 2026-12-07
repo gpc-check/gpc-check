@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GPC Check",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shows whether Global Privacy Control is being sent, whether the site recorded the opt-out, and what the site's consent manager declares versus what the page loads.",
   "icons": {
     "16": "icons/icon-16.png",
@@ -42,6 +42,11 @@
         "adapter-onetrust.js",
         "adapter-datagrail.js",
         "adapter-osano.js",
+        "adapter-ketch.js",
+        "adapter-transcend.js",
+        "adapter-termly.js",
+        "adapter-cookieyes.js",
+        "adapter-iubenda.js",
         "adapter-iab.js",
         "page.js"
       ],

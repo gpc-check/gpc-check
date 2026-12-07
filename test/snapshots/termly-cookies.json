@@ -1,0 +1,336 @@
+{
+ "cookies": {
+  "unclassified": [
+   {
+    "name": "_vis_opt_exp_104_combi",
+    "domain": ".termly.io",
+    "category": "unclassified"
+   },
+   {
+    "name": "_vis_opt_exp_108_combi",
+    "domain": ".termly.io",
+    "category": "unclassified"
+   }
+  ],
+  "essential": [
+   {
+    "name": "csrf_token",
+    "domain": "app.termly.io",
+    "category": "essential"
+   },
+   {
+    "name": "__cf_bm",
+    "domain": ".termly-io.zendesk.com",
+    "category": "essential"
+   },
+   {
+    "name": "csrf_token",
+    "domain": "termly.io",
+    "category": "essential"
+   },
+   {
+    "name": "__cf_bm",
+    "domain": ".hscollectedforms.net",
+    "category": "essential"
+   },
+   {
+    "name": "__cf_bm",
+    "domain": ".hubspot.net",
+    "category": "essential"
+   },
+   {
+    "name": "__cf_bm",
+    "domain": ".hsappstatic.net",
+    "category": "essential"
+   },
+   {
+    "name": "yt-icons-last-purged",
+    "domain": "www.youtube.com",
+    "category": "essential"
+   },
+   {
+    "name": "termly_gtm_template_default_consents",
+    "domain": "termly.io",
+    "category": "essential"
+   },
+   {
+    "name": "TERMLY_API_CACHE",
+    "domain": "termly.io",
+    "category": "essential"
+   },
+   {
+    "name": "__cf_bm",
+    "domain": ".hubapi.com",
+    "category": "essential"
+   }
+  ],
+  "performance": [
+   {
+    "name": "__Secure-YNID",
+    "domain": ".youtube.com",
+    "category": "performance"
+   },
+   {
+    "name": "AWSALBCORS",
+    "domain": "termly.7zqw8y.net",
+    "category": "performance"
+   },
+   {
+    "name": "AWSALBTG",
+    "domain": "form.typeform.com",
+    "category": "performance"
+   },
+   {
+    "name": "VISITOR_PRIVACY_METADATA",
+    "domain": ".youtube.com",
+    "category": "performance"
+   },
+   {
+    "name": "ytidb::LAST_RESULT_ENTRY_KEY",
+    "domain": "www.youtube.com",
+    "category": "performance"
+   },
+   {
+    "name": "_cfuvid",
+    "domain": ".termly-io.zendesk.com",
+    "category": "performance"
+   },
+   {
+    "name": "VISITOR_INFO1_LIVE",
+    "domain": ".youtube.com",
+    "category": "performance"
+   },
+   {
+    "name": "tf_random_id",
+    "domain": "form.typeform.com",
+    "category": "performance"
+   },
+   {
+    "name": "ZD-buid",
+    "domain": "termly.io",
+    "category": "performance"
+   },
+   {
+    "name": "__Secure-ROLLOUT_TOKEN",
+    "domain": ".youtube.com",
+    "category": "performance"
+   },
+   {
+    "name": "AWSALB",
+    "domain": "termly.7zqw8y.net",
+    "category": "performance"
+   },
+   {
+    "name": "YSC",
+    "domain": ".youtube.com",
+    "category": "performance"
+   },
+   {
+    "name": "tf_respondent_cc",
+    "domain": ".typeform.com",
+    "category": "performance"
+   },
+   {
+    "name": "weglot_wp_rocket_cache",
+    "domain": "termly.io",
+    "category": "performance"
+   },
+   {
+    "name": "66cec1b44280e4ed06a79f36.clientId",
+    "domain": "termly.io",
+    "category": "performance"
+   },
+   {
+    "name": "AWSALBTGCORS",
+    "domain": "form.typeform.com",
+    "category": "performance"
+   }
+  ],
+  "analytics": [
+   {
+    "name": "__cf_bm",
+    "domain": ".hsforms.com",
+    "category": "analytics"
+   },
+   {
+    "name": "_ga",
+    "domain": ".termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "l.gif",
+    "domain": "dev.visualwebsiteoptimizer.com",
+    "category": "analytics"
+   },
+   {
+    "name": "Gjr3ESma-visitorId",
+    "domain": "form.typeform.com",
+    "category": "analytics"
+   },
+   {
+    "name": "_vwo_uuid",
+    "domain": ".termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "hubspotutk",
+    "domain": ".termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "v.gif",
+    "domain": "dev.visualwebsiteoptimizer.com",
+    "category": "analytics"
+   },
+   {
+    "name": "s.gif",
+    "domain": "dev.visualwebsiteoptimizer.com",
+    "category": "analytics"
+   },
+   {
+    "name": "attribution_user_id",
+    "domain": ".typeform.com",
+    "category": "analytics"
+   },
+   {
+    "name": "_vwo_ds",
+    "domain": ".termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "__hssc",
+    "domain": ".termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "_vwo_sn",
+    "domain": ".termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "__hstc",
+    "domain": ".termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "ZD-suid",
+    "domain": "termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "vwoSn",
+    "domain": "termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "counters.gif",
+    "domain": "perf-na1.hsforms.com",
+    "category": "analytics"
+   },
+   {
+    "name": "__cf_bm",
+    "domain": ".hs-scripts.com",
+    "category": "analytics"
+   },
+   {
+    "name": "VWO config",
+    "domain": "termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "__cf_bm",
+    "domain": ".hubspot.com",
+    "category": "analytics"
+   },
+   {
+    "name": "__cf_bm",
+    "domain": ".hs-banner.com",
+    "category": "analytics"
+   },
+   {
+    "name": "_ga_#",
+    "domain": ".termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "848173323",
+    "domain": "www.google.com",
+    "category": "analytics"
+   },
+   {
+    "name": "_vis_opt_s",
+    "domain": ".termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "_vis_opt_test_cookie",
+    "domain": ".termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "__cf_bm",
+    "domain": ".hs-analytics.net",
+    "category": "analytics"
+   },
+   {
+    "name": "__ptq.gif",
+    "domain": "track.hubspot.com",
+    "category": "analytics"
+   },
+   {
+    "name": "_vwo_uuid_v2",
+    "domain": ".termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "__cf_bm",
+    "domain": ".hsadspixel.net",
+    "category": "analytics"
+   },
+   {
+    "name": "__hssrc",
+    "domain": ".termly.io",
+    "category": "analytics"
+   },
+   {
+    "name": "__cf_bm",
+    "domain": ".hsforms.net",
+    "category": "analytics"
+   }
+  ],
+  "advertising": [
+   {
+    "name": "IR_#",
+    "domain": ".termly.io",
+    "category": "advertising"
+   },
+   {
+    "name": "test_cookie",
+    "domain": ".doubleclick.net",
+    "category": "advertising"
+   },
+   {
+    "name": "IR_gbd",
+    "domain": ".termly.io",
+    "category": "advertising"
+   },
+   {
+    "name": "brwsr",
+    "domain": ".7zqw8y.net",
+    "category": "advertising"
+   },
+   {
+    "name": "_gcl_ls",
+    "domain": "termly.io",
+    "category": "advertising"
+   },
+   {
+    "name": "_gcl_au",
+    "domain": ".termly.io",
+    "category": "advertising"
+   }
+  ],
+  "social_networking": [],
+  "prefix": []
+ }
+}

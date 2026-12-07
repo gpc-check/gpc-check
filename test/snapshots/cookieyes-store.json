@@ -1,0 +1,330 @@
+{
+ "categories": [
+  {
+   "slug": "necessary",
+   "isNecessary": true,
+   "defaultConsent": {
+    "gdpr": true,
+    "ccpa": true
+   },
+   "cookies": [
+    {
+     "cookieID": "cookieyes_privacy_policy_generator_session",
+     "domain": "privacypolicy.cookieyes.com"
+    },
+    {
+     "cookieID": "XSRF-TOKEN",
+     "domain": "cookiepolicy.cookieyes.com"
+    },
+    {
+     "cookieID": "cookieyes_cookie_policy_generator_session",
+     "domain": "cookiepolicy.cookieyes.com"
+    },
+    {
+     "cookieID": "__cf_bm",
+     "domain": "bzrcdn.openai.com"
+    },
+    {
+     "cookieID": "_cfuvid",
+     "domain": "bzrcdn.openai.com"
+    },
+    {
+     "cookieID": "irclickid",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "tpclickid",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "cookieyes-*",
+     "domain": ".cookieyes.com"
+    }
+   ]
+  },
+  {
+   "slug": "functional",
+   "isNecessary": false,
+   "defaultConsent": {
+    "gdpr": false,
+    "ccpa": true
+   },
+   "cookies": [
+    {
+     "cookieID": "lang",
+     "domain": "app.cookieyes.com"
+    },
+    {
+     "cookieID": "ytidb::LAST_RESULT_ENTRY_KEY",
+     "domain": "youtube.com"
+    },
+    {
+     "cookieID": "intercom-id-*",
+     "domain": ".www.cookieyes.com"
+    },
+    {
+     "cookieID": "intercom-session-*",
+     "domain": ".www.cookieyes.com"
+    },
+    {
+     "cookieID": "intercom-device-id-*",
+     "domain": ".www.cookieyes.com"
+    },
+    {
+     "cookieID": "__Secure-ROLLOUT_TOKEN",
+     "domain": "youtube.com"
+    },
+    {
+     "cookieID": "NEXT_LOCALE",
+     "domain": "www.cookieyes.com"
+    },
+    {
+     "cookieID": "_cs_ex",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_cs_c",
+     "domain": ".cookieyes.com"
+    }
+   ]
+  },
+  {
+   "slug": "analytics",
+   "isNecessary": false,
+   "defaultConsent": {
+    "gdpr": false,
+    "ccpa": true
+   },
+   "cookies": [
+    {
+     "cookieID": "_ga",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_hjTLDTest",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_gcl_au",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_clck",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_clsk",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "MR",
+     "domain": "c.bing.com"
+    },
+    {
+     "cookieID": "_ga_*",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_hjSessionUser_*",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_hjSession_*",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_cltk",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_hjAbsoluteSessionInProgress",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "VISITOR_PRIVACY_METADATA",
+     "domain": ".youtube.com"
+    },
+    {
+     "cookieID": "mp_*_mixpanel",
+     "domain": "app.cookieyes.com"
+    },
+    {
+     "cookieID": "cky_flowId",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "__obref",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_cs_id",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_cs_s",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_cs_root-domain",
+     "domain": ".cookieyes.com"
+    }
+   ]
+  },
+  {
+   "slug": "performance",
+   "isNecessary": false,
+   "defaultConsent": {
+    "gdpr": false,
+    "ccpa": true
+   },
+   "cookies": [
+    {
+     "cookieID": "SRM_B",
+     "domain": "c.bing.com"
+    },
+    {
+     "cookieID": "_uetsid",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_uetvid",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "__oaiq_domain_probe",
+     "domain": ".cookieyes.com"
+    },
+    {
+     "cookieID": "_cs_same_site",
+     "domain": "app.cookieyes.com"
+    }
+   ]
+  },
+  {
+   "slug": "advertisement",
+   "isNecessary": false,
+   "defaultConsent": {
+    "gdpr": false,
+    "ccpa": true
+   },
+   "cookies": [
+    {
+     "cookieID": "YSC",
+     "domain": ".youtube.com"
+    },
+    {
+     "cookieID": "VISITOR_INFO1_LIVE",
+     "domain": ".youtube.com"
+    },
+    {
+     "cookieID": "test_cookie",
+     "domain": ".doubleclick.net"
+    },
+    {
+     "cookieID": "SM",
+     "domain": "c.clarity.ms"
+    },
+    {
+     "cookieID": "MUID",
+     "domain": ".bing.com"
+    },
+    {
+     "cookieID": "ANONCHK",
+     "domain": "c.clarity.ms"
+    },
+    {
+     "cookieID": "IDE",
+     "domain": ".doubleclick.net"
+    },
+    {
+     "cookieID": "__Secure-YEC",
+     "domain": ".youtube.com"
+    },
+    {
+     "cookieID": "__Secure-YNID",
+     "domain": ".youtube.com"
+    }
+   ]
+  }
+ ],
+ "providersToBlock": [
+  {
+   "url": ".linkedin.com",
+   "categories": [
+    "functional"
+   ]
+  },
+  {
+   "url": "youtube.com",
+   "categories": [
+    "functional",
+    "analytics",
+    "advertisement"
+   ]
+  },
+  {
+   "url": "widget.intercom.io/widget|intercom.io",
+   "categories": [
+    "functional"
+   ]
+  },
+  {
+   "url": "isafjord.se",
+   "categories": [
+    "functional"
+   ]
+  },
+  {
+   "url": "hotjar.com",
+   "categories": [
+    "analytics"
+   ]
+  },
+  {
+   "url": "clarity.ms",
+   "categories": [
+    "analytics"
+   ]
+  },
+  {
+   "url": "bing.com",
+   "categories": [
+    "analytics",
+    "performance",
+    "advertisement"
+   ]
+  },
+  {
+   "url": "mxpnl.com",
+   "categories": [
+    "analytics"
+   ]
+  },
+  {
+   "url": "bzrcdn.openai.com",
+   "categories": [
+    "analytics",
+    "performance"
+   ]
+  },
+  {
+   "url": "contentsquare.net",
+   "categories": [
+    "analytics",
+    "performance"
+   ]
+  },
+  {
+   "url": "doubleclick.net",
+   "categories": [
+    "advertisement"
+   ]
+  },
+  {
+   "url": "c.clarity.ms",
+   "categories": [
+    "advertisement"
+   ]
+  }
+ ]
+}

@@ -81,7 +81,7 @@ const resources = () => ({
   ],
 });
 
-function openTab(tabId, { url, scripts, hosts, blocked, setup }) {
+function openTab(tabId, { url, scripts, hosts, blocked, setup, isolatedGpc }) {
   const html = `<!doctype html><html><head>${scripts.map((s) => `<script src="${s.src}"${s.attr || ""}></script>`).join("")}</head><body></body></html>`;
   const dom = new JSDOM(html, { url, runScripts: "dangerously", resources: resources(), pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
   const w = dom.window;
@@ -107,8 +107,17 @@ function openTab(tabId, { url, scripts, hosts, blocked, setup }) {
     observe() { this.cb({ getEntries: () => entries }); }
   };
   setup(w);
-  w.eval(read("content.js"));
+  w.eval(isolated(read("content.js"), w, isolatedGpc));
   return dom;
+}
+
+// jsdom has one JS world. A tab with isolatedGpc runs content.js with its own
+// navigator, as the browser's isolated world would, so a page-world override
+// doesn't reach it.
+function isolated(src, w, gpc) {
+  if (gpc === undefined) return src;
+  w.__gpcCheckIsolatedNavigator = F.isolatedNavigator(gpc);
+  return `((navigator) => {\n${src}\n})(window.__gpcCheckIsolatedNavigator);`;
 }
 
 const osanoScripts = [{ src: F.OSANO_SCRIPT }];
@@ -141,6 +150,19 @@ const tabs = {
          });
        } },
 };
+
+// A site in Firefox with a uBlock Origin set-constant rule: GPC on in the browser, hidden
+// from the page by set-constant. OneTrust loads and reports it saw no GPC.
+tabs[9] = { url: OT, scripts: onetrustScripts, hosts: F.OT_HOSTS, isolatedGpc: true,
+  setup: (w) => {
+    F.uboHideGpc(w);
+    later(1000, () => Object.assign(w, { OneTrust: F.onetrustWindow().OneTrust, OnetrustActiveGroups: ",1,2,3,4," }));
+  } };
+// Normal on and off with the isolated read in place: both worlds agree.
+tabs[10] = { url: "https://www.example.com/", scripts: [], hosts: { "www.example.com": 3 }, isolatedGpc: true,
+  setup: (w) => Object.defineProperty(w.Navigator.prototype, "globalPrivacyControl", { configurable: true, get: () => true }) };
+tabs[11] = { url: "https://www.example.com/", scripts: [], hosts: { "www.example.com": 3 }, isolatedGpc: false,
+  setup: (w) => Object.defineProperty(w.Navigator.prototype, "globalPrivacyControl", { configurable: true, get: () => false }) };
 
 const counts = (rec) => rec.buckets.filter((b) => b.present).map((b) => b.categories.reduce((a, c) => a + c.declared.count, 0)).join("/");
 let failed = 0;
@@ -328,6 +350,53 @@ async function renderPage(file, script, tabId, search = "", tabUrl) {
   });
   check("report with nothing off keeps the section hidden (datagrail.io, all on)", () => {
     assert.equal(report.getElementById("offload").hidden, true);
+  });
+
+  // ---------------- GPC hidden from the page (uBO set-constant) ----------------
+  check("GPC hidden: browser sends GPC, uBO-style getters make the page see false -> 'hidden', CMP not judged", () => {
+    const r = rec(9);
+    assert.equal(r.result.status, "hidden");
+    assert.equal(r.result.label, "GPC hidden from page");
+    assert.equal(r.gpcSent, true, "gpcSent stays truthful: the browser sent it");
+    assert.equal(r.gpcPage, false);
+    assert.equal(r.raw.page.gpc, false, "page.js read the replaced property");
+    assert.deepEqual(r.raw.gpcIsolated, { present: true, value: true });
+    assert.deepEqual(r.raw.page.gpcDescriptor, { proto: "script getter", own: "script getter" });
+    const ev = Object.fromEntries(r.result.evidence.map((e) => [e.source, e.value]));
+    assert.equal(ev["navigator.globalPrivacyControl (page)"], "false");
+    assert.equal(ev["navigator.globalPrivacyControl (browser)"], "true");
+    assert.ok(!r.result.evidence.some((e) => /^OneTrust|US Privacy|GPP/.test(e.source)), "consent signals not evaluated");
+    assert.equal(r.cmp.label, "OneTrust · via SDK", "the CMP is still named");
+    assert.equal(badges[9].text, "HID");
+  });
+  check("GPC normal on and off unchanged with the isolated read: both worlds agree", () => {
+    assert.equal(rec(10).gpcSent, true);
+    assert.notEqual(rec(10).result.status, "hidden");
+    assert.notEqual(rec(10).result.status, "off");
+    assert.equal(rec(11).result.status, "off");
+    assert.equal(rec(11).gpcSent, false);
+    assert.equal(rec(11).result.label, "GPC is off");
+    for (const id of [1, 2, 3, 6, 7]) assert.notEqual(rec(id).result.status, "hidden", `tab ${id}`);
+    assert.equal(rec(2).result.status, "off");
+    assert.equal(rec(7).gpcSent, true);
+  });
+  const popupH = await renderPage("popup.html", "popup.js", 9);
+  check("popup 'GPC hidden from page': label, summary, what to do, no turn-on instructions", () => {
+    assert.equal(popupH.getElementById("label").textContent, "GPC hidden from page");
+    assert.ok(/replaced the page's navigator\.globalPrivacyControl/.test(popupH.querySelector("main .summary").textContent));
+    const howto = [...popupH.querySelectorAll("main .howto")].map((d) => d.textContent).join(" ");
+    assert.ok(/content blocker/.test(howto), howto);
+    assert.ok(!/Turn it on in/.test(howto), "not told to turn GPC on");
+    assert.ok(![...popupH.querySelectorAll("ul.findings li")].some((li) => /^GPC hidden from page\./.test(li.textContent)), "summary not repeated as a finding");
+    assert.equal(popupH.querySelectorAll("main img").length, 0, "text only");
+  });
+  const reportH = await renderPage("report.html", "report.js", 9, "?tab=9");
+  check("report 'GPC hidden from page': chips, finding, export", () => {
+    const chips = [...reportH.querySelectorAll("#meta .chip")].map((c) => c.textContent);
+    assert.ok(chips.includes("GPC hidden from page"), chips.join(" | "));
+    assert.ok(chips.includes("GPC sent: yes"), chips.join(" | "));
+    assert.ok(chips.includes("Page sees GPC: false"), chips.join(" | "));
+    assert.ok(/^GPC hidden from page\./.test(reportH.querySelector("#findings li").textContent));
   });
 
   doms.forEach((d) => d.window.close());

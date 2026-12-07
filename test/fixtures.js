@@ -8,6 +8,9 @@
 //   datagrail-service-metadata.json datagrail.io, service-metadata.json
 //   *-hosts.json                    resource hosts: request count + first 4 paths
 //   detection-only-cmps.json        trustarc.com, cookiebot.com, usercentrics.com, didomi.io
+//   ketch-*, termly-*, cookieyes-*, transcend-*, iubenda-*
+//                                   captured 2026-12-06 in headless Firefox, GPC off and on;
+//                                   see the section for these five below
 const fs = require("fs");
 const path = require("path");
 const snap = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, "snapshots", f), "utf8"));
@@ -106,6 +109,133 @@ function detectionOnlyWindow(id, { blocked = false, empty = false } = {}) {
   return w;
 }
 
+// ---------------- ketch.com, termly.io, cookieyes.com, transcend.io, iubenda.com ----------------
+// Captured 2026-12-06 in headless Firefox 161 (fresh profile, US-DC, no
+// consent choice), once with GPC on and once off, so the *-state.json files
+// carry both answers each CMP's API gave. Inventories are trimmed copies of
+// the CMP's own public file; for Transcend, the rules airgap.js embeds
+// (the script itself is the vendor's code and is not kept).
+const KETCH = snap("ketch-state.json");
+const KETCH_CONFIG = snap("ketch-config.json");
+const KETCH_HOSTS = snap("ketch-hosts.json");
+const KETCH_HOSTS_GPC = snap("ketch-hosts-gpc.json"); // the same page, loaded with GPC on
+const KETCH_SCRIPT = KETCH.script;
+const KETCH_CONFIG_URL = "https://global.ketchcdn.com/web/v3/config/switchbitcorp/switchbit/production/default/en/config.json";
+const ketchDoc = () => doc([{ src: KETCH_SCRIPT }]);
+// The SDK answers ketch(command, callback). getEnvironment's answer was not
+// captured; the adapter falls back to "production" without it.
+function ketchWindow({ gpc = false, environment } = {}) {
+  const s = gpc ? KETCH.gpcOn : KETCH.gpcOff;
+  const answers = { getConsent: s.consent, getJurisdiction: s.jurisdiction };
+  if (environment !== undefined) answers.getEnvironment = environment;
+  return {
+    document: ketchDoc(),
+    semaphore: [],
+    ketch: (cmd, cb) => {
+      if (cmd in answers) cb(JSON.parse(JSON.stringify(answers[cmd])));
+    },
+  };
+}
+// boot.js ran but the SDK didn't: its stub only queues calls.
+function ketchStubWindow() {
+  const w = { document: ketchDoc(), semaphore: [["init", {}]] };
+  w.ketch = (...args) => w.semaphore.push(args);
+  return w;
+}
+const ketchBlockedWindow = () => ({ document: ketchDoc() });
+
+const TERMLY = snap("termly-state.json");
+const TERMLY_COOKIES = snap("termly-cookies.json");
+const TERMLY_HOSTS = snap("termly-hosts.json");
+const TERMLY_HOSTS_GPC = snap("termly-hosts-gpc.json"); // the same page, loaded with GPC on
+const TERMLY_SCRIPT = TERMLY.script;
+const TERMLY_COOKIES_URL = "https://app.termly.io/api/v1/snippets/websites/9598d17a-6c78-437c-83a3-52d50ae899fd/cookies?lang=en";
+const termlyDoc = () => doc([{ src: TERMLY_SCRIPT }]);
+function termlyWindow({ gpc = false } = {}) {
+  const s = gpc ? TERMLY.gpcOn : TERMLY.gpcOff;
+  return { document: termlyDoc(), Termly: { getConsentState: () => ({ ...s }) } };
+}
+const termlyBlockedWindow = () => ({ document: termlyDoc() });
+
+const CY = snap("cookieyes-state.json");
+const CY_STORE = snap("cookieyes-store.json");
+const CY_HOSTS = snap("cookieyes-hosts.json");
+const CY_HOSTS_GPC = snap("cookieyes-hosts-gpc.json"); // the same page, loaded with GPC on
+const CY_SCRIPT = CY.script;
+const cookieyesDoc = () => doc([{ src: CY_SCRIPT }]);
+function cookieyesWindow({ gpc = false, respectGPC } = {}) {
+  const s = gpc ? CY.gpcOn : CY.gpcOff;
+  return {
+    document: cookieyesDoc(),
+    getCkyConsent: () => JSON.parse(JSON.stringify(s.consent)),
+    cookieyes: {
+      _ckyStore: {
+        ...JSON.parse(JSON.stringify(CY_STORE)),
+        _categories: JSON.parse(JSON.stringify(CY_STORE.categories)),
+        _providersToBlock: JSON.parse(JSON.stringify(CY_STORE.providersToBlock)),
+        _gpcStatus: s.gpcStatus,
+        _bannerConfig: { respectGPC: respectGPC ?? s.respectGPC, activeLaw: s.activeLaw },
+      },
+    },
+  };
+}
+const cookieyesBlockedWindow = () => ({ document: cookieyesDoc() });
+
+const TR = snap("transcend-state.json");
+const TR_RULES = snap("transcend-rules.json");
+const TR_HOSTS = snap("transcend-hosts.json");
+const TR_HOSTS_GPC = snap("transcend-hosts-gpc.json"); // the same page, loaded with GPC on
+const TR_SCRIPT = TR.script;
+const TR_AIRGAP_URL = TR.script;
+// Stand-in for airgap.js: the real rule literals inside a minified-looking
+// bundle, after a decoy "cookies:" like the ones the real bundle has.
+const TR_AIRGAP_TEXT =
+  `!function(){var rd="cookies",x={cookies:r};` +
+  `var cfg={purposeMap:${JSON.stringify(TR_RULES.purposeMap)},regulatedPaths:${JSON.stringify(TR_RULES.regulatedPaths)},` +
+  `cookies:${JSON.stringify(TR_RULES.cookies)}};}();`;
+const transcendDoc = () => doc([{ src: TR_SCRIPT }]);
+function transcendWindow({ gpc = false } = {}) {
+  const s = gpc ? TR.gpcOn : TR.gpcOff;
+  return {
+    document: transcendDoc(),
+    airgap: {
+      getConsent: () => JSON.parse(JSON.stringify(s.consent)),
+      getPurposeTypes: () => JSON.parse(JSON.stringify(TR.purposeTypes)),
+      getPrivacySignals: () => new Set(s.privacySignals),
+      getRegimes: () => new Set(s.regimes),
+    },
+  };
+}
+const transcendBlockedWindow = () => ({ document: transcendDoc() });
+
+const IUB = snap("iubenda-state.json");
+const IUB_POLICY = snap("iubenda-cookie-policy.json");
+const IUB_HOSTS = snap("iubenda-hosts.json");
+const IUB_HOSTS_GPC = snap("iubenda-hosts-gpc.json"); // the same page, loaded with GPC on
+const IUB_SCRIPTS = IUB.scripts;
+const IUB_CS_SCRIPT = IUB.scripts.find((s) => /iubenda_cs\.js$/.test(s));
+const IUB_POLICY_URL = "https://www.iubenda.com/api/privacy-policy/252372/cookie-policy/no-markup";
+const iubendaDoc = () => doc(IUB_SCRIPTS.map((src) => ({ src })));
+function iubendaWindow({ gpc = false } = {}) {
+  const s = gpc ? IUB.gpcOn : IUB.gpcOff;
+  return {
+    document: iubendaDoc(),
+    _iub: {
+      csConfiguration: { ...IUB.csConfiguration },
+      cs: {
+        api: {
+          getPurposesState: () => ({ ...s.purposes }),
+          gdprApplies: () => s.gdprApplies,
+          ccpaApplies: () => s.ccpaApplies,
+          isCcpaOptedOut: () => s.ccpaOptedOut,
+          isPreferenceExpressed: () => s.preferenceExpressed,
+        },
+      },
+    },
+  };
+}
+const iubendaBlockedWindow = () => ({ document: iubendaDoc() });
+
 // Turn { host: count } or { host: { n, paths } } into the content script's aggregate shape.
 const agg = (hosts) =>
   Object.fromEntries(Object.entries(hosts).map(([h, v]) => {
@@ -115,10 +245,32 @@ const agg = (hosts) =>
 // { host: { n, paths } } -> { host: n }
 const hostCounts = (hosts) => Object.fromEntries(Object.entries(hosts).map(([h, v]) => [h, typeof v === "number" ? v : v.n]));
 
+// ---------------- GPC hidden from the page ----------------
+// The two rules uBlock Origin's logger showed for a real site (here www.example.com):
+//   www.example.com##+js(set-constant, navigator.globalPrivacyControl, false)
+//   www.example.com##+js(set-constant, Navigator.prototype.globalPrivacyControl, false)
+// set-constant installs a getter (and a no-op setter) on the owner object with
+// Object.defineProperty. Applied to a jsdom window before the page's scripts run.
+function uboHideGpc(w) {
+  for (const owner of [w.Navigator.prototype, w.navigator]) {
+    Object.defineProperty(owner, "globalPrivacyControl", { configurable: true, enumerable: true, get() { return false; }, set() {} });
+  }
+}
+// The browser's own value as an isolated-world content script sees it (Safari's
+// separate wrapper, Firefox's Xray): page redefinitions don't reach it. jsdom
+// has one world, so the integration tests give content.js this object as its
+// navigator.
+const isolatedNavigator = (gpc) => ({ globalPrivacyControl: gpc });
+
 module.exports = {
-  doc, agg, hostCounts,
+  doc, agg, hostCounts, uboHideGpc, isolatedNavigator,
   datagrailWindow, DG_METADATA, DG_METADATA_URL, DG_HOSTS, DG_SCRIPT,
   onetrustWindow, onetrustBlockedWindow, onetrustDomainData, OT_HOSTS, OT_STUB, OT_DOMAIN_SCRIPT,
   osanoWindow, osanoBlockedWindow, OSANO_DISCLOSURE, OSANO_DISCLOSURE_URL, OSANO_HOSTS, OSANO_SCRIPT,
   DETECTION_ONLY, detectionOnlyWindow,
+  KETCH, KETCH_CONFIG, KETCH_CONFIG_URL, KETCH_HOSTS, KETCH_HOSTS_GPC, KETCH_SCRIPT, ketchWindow, ketchStubWindow, ketchBlockedWindow,
+  TERMLY, TERMLY_COOKIES, TERMLY_COOKIES_URL, TERMLY_HOSTS, TERMLY_HOSTS_GPC, TERMLY_SCRIPT, termlyWindow, termlyBlockedWindow,
+  CY, CY_STORE, CY_HOSTS, CY_HOSTS_GPC, CY_SCRIPT, cookieyesWindow, cookieyesBlockedWindow,
+  TR, TR_RULES, TR_HOSTS, TR_HOSTS_GPC, TR_SCRIPT, TR_AIRGAP_URL, TR_AIRGAP_TEXT, transcendWindow, transcendBlockedWindow,
+  IUB, IUB_POLICY, IUB_POLICY_URL, IUB_HOSTS, IUB_HOSTS_GPC, IUB_SCRIPTS, IUB_CS_SCRIPT, iubendaWindow, iubendaBlockedWindow,
 };
