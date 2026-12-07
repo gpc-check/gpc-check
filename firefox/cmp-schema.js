@@ -5,6 +5,9 @@
 // readState(win)     -> { categories: [{ key, on, alwaysOn }], jurisdiction, model, gpcApplied, extra }
 // readInventory(win, fetchJson)
 //                    -> { source, unit, note, categories: [category()] }
+// hints(win)         -> optional: [evidence strings] that the page expects this
+//                       CMP even though detect() found nothing (its loader was
+//                       blocked, so no script tag was ever added)
 (function (root) {
   const BUCKETS = [
     { id: "necessary", label: "Strictly necessary" },

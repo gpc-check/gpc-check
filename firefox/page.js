@@ -125,10 +125,25 @@
     return { id, det };
   }
 
+  // No CMP ran and none has a tag, but the page refers to one (its loader,
+  // e.g. Google Tag Manager, was blocked before it could add the tag).
+  function expectedCmp() {
+    for (const v of VENDORS) {
+      const a = CMP.adapters[v];
+      if (!a || typeof a.hints !== "function") continue;
+      let h = [];
+      try {
+        h = a.hints(window) || [];
+      } catch {}
+      if (h.length) return { adapter: v, name: a.name, found: false, ready: false, expected: true, hints: h.slice(0, 4), via: null, scriptUrl: null, ids: {}, state: null, iab: null };
+    }
+    return null;
+  }
+
   async function readCmp() {
     if (!CMP) return null;
     const { id, det } = pickAdapter();
-    if (!id) return { adapter: null, found: false, ready: false };
+    if (!id) return expectedCmp() || { adapter: null, found: false, ready: false };
     const adapter = CMP.adapters[id];
     const d = det[id];
     const out = {

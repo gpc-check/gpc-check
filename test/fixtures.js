@@ -16,15 +16,20 @@ const path = require("path");
 const snap = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, "snapshots", f), "utf8"));
 
 // Minimal document: supports script[attr], script[attr*="x"], comma lists.
-function doc(scripts) {
-  const els = scripts.map((s) => ({ src: s.src || "", getAttribute: (n) => (s.attrs && s.attrs[n]) ?? (n === "src" ? s.src : null) }));
+// others: non-script elements, e.g. { tag: "link", attrs: { rel, href } }.
+function doc(scripts, others = []) {
+  const els = [
+    ...scripts.map((s) => ({ tag: "script", src: s.src || "", getAttribute: (n) => (s.attrs && s.attrs[n]) ?? (n === "src" ? s.src : null) })),
+    ...others.map((o) => ({ tag: o.tag, getAttribute: (n) => (o.attrs && o.attrs[n]) ?? null })),
+  ];
   const one = (sel) => {
-    const m = /^script(?:\[([\w-]+)(?:\*="([^"]*)")?\])?$/.exec(sel.trim());
-    if (!m) throw new Error(`unsupported selector ${sel}`);
+    const m = /^(script|link|a)?(?:\[([\w-]+)(?:\*="([^"]*)")?\])?$/.exec(sel.trim());
+    if (!m || (!m[1] && !m[2])) throw new Error(`unsupported selector ${sel}`);
     return els.filter((e) => {
-      if (!m[1]) return true;
-      const v = e.getAttribute(m[1]);
-      return v != null && v !== "" && (m[2] == null || String(v).includes(m[2]));
+      if (m[1] && e.tag !== m[1]) return false;
+      if (!m[2]) return true;
+      const v = e.getAttribute(m[2]);
+      return v != null && v !== "" && (m[3] == null || String(v).includes(m[3]));
     });
   };
   const all = (sel) => sel.split(",").flatMap(one);
@@ -46,6 +51,20 @@ function datagrailWindow() {
       getUSPrivacyString: () => DG.usPrivacyString,
       config: () => JSON.parse(JSON.stringify(DG.config)),
     },
+  };
+}
+
+// datagrail.io on a network that blocks Google Tag Manager, which is what adds
+// consent.js: no DataGrail tag, no DG_BANNER_API, only the dns-prefetch hint
+// and the footer link that calls DG_BANNER_API (captured 2026-12-07).
+const DG_GTM_BLOCKED = snap("datagrail-gtm-blocked.json");
+function datagrailGtmBlockedWindow() {
+  const c = DG_GTM_BLOCKED;
+  return {
+    document: doc(
+      c.scripts.map((src) => ({ src })),
+      [...c.links.map((l) => ({ tag: "link", attrs: { rel: l.rel, href: l.href } })), ...c.onclick.map((o) => ({ tag: o.tag, attrs: { id: o.id, onclick: o.onclick } }))]
+    ),
   };
 }
 
@@ -240,7 +259,9 @@ const iubendaBlockedWindow = () => ({ document: iubendaDoc() });
 const agg = (hosts) =>
   Object.fromEntries(Object.entries(hosts).map(([h, v]) => {
     const n = typeof v === "number" ? v : v.n;
-    return [h, { n, types: { script: n }, paths: typeof v === "number" ? ["/"] : v.paths }];
+    const row = { n, types: { script: n }, paths: typeof v === "number" ? ["/"] : v.paths };
+    if (typeof v === "object" && v.failed != null) row.failed = v.failed;
+    return [h, row];
   }));
 // { host: { n, paths } } -> { host: n }
 const hostCounts = (hosts) => Object.fromEntries(Object.entries(hosts).map(([h, v]) => [h, typeof v === "number" ? v : v.n]));
@@ -264,7 +285,7 @@ const isolatedNavigator = (gpc) => ({ globalPrivacyControl: gpc });
 
 module.exports = {
   doc, agg, hostCounts, uboHideGpc, isolatedNavigator,
-  datagrailWindow, DG_METADATA, DG_METADATA_URL, DG_HOSTS, DG_SCRIPT,
+  datagrailWindow, DG_METADATA, DG_METADATA_URL, DG_HOSTS, DG_SCRIPT, DG_GTM_BLOCKED, datagrailGtmBlockedWindow,
   onetrustWindow, onetrustBlockedWindow, onetrustDomainData, OT_HOSTS, OT_STUB, OT_DOMAIN_SCRIPT,
   osanoWindow, osanoBlockedWindow, OSANO_DISCLOSURE, OSANO_DISCLOSURE_URL, OSANO_HOSTS, OSANO_SCRIPT,
   DETECTION_ONLY, detectionOnlyWindow,
