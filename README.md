@@ -46,4 +46,4 @@ Bugs and questions: open an issue, or email gpc-check@proton.me.
 
 MIT, except the Global Privacy Control mark.
 
-The GPC mark used in the icons (`tools/icons/gpc-mark.svg` and the images built from it) belongs to the Global Privacy Control project and is used with its permission. It is not covered by the MIT license; don't reuse it without their permission. GPC Check is an independent project, not affiliated with or endorsed by the Global Privacy Control project.
+The GPC mark used in the icons (`tools/icons/gpc-mark.svg` and the images built from it) belongs to the Global Privacy Control project. It is not covered by the MIT license. GPC Check is an independent project, not affiliated with or endorsed by the Global Privacy Control project.
