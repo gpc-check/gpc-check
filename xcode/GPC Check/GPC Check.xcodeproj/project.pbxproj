@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1C3698AE92C6FDE967BDCE0A /* adapter-iubenda.js in Resources */ = {isa = PBXBuildFile; fileRef = 05343020EE53823BA6CECFEC /* adapter-iubenda.js */; };
+		4CDFA1BB8548876DCFBF613A /* adapter-cookieyes.js in Resources */ = {isa = PBXBuildFile; fileRef = 9DD647D1AF95D17624E83D66 /* adapter-cookieyes.js */; };
+		80BE0D43AC817145E7D19127 /* adapter-transcend.js in Resources */ = {isa = PBXBuildFile; fileRef = C5085285474074B1D595853F /* adapter-transcend.js */; };
 		9A58CBFF309CF46300954E22 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A58CBFE309CF46300954E22 /* AppDelegate.swift */; };
 		9A58CC03309CF46300954E22 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC01309CF46300954E22 /* Main.html */; };
 		9A58CC05309CF46300954E22 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC04309CF46300954E22 /* Icon.png */; };
@@ -26,11 +29,6 @@
 		9A58CC36309CF46400954E22 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC2E309CF46400954E22 /* manifest.json */; };
 		9A58CC37309CF46400954E22 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC2F309CF46400954E22 /* content.js */; };
 		9A94300D30AB434400C650D9 /* adapter-osano.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300930AB434400C650D9 /* adapter-osano.js */; };
-		AA91B16B05B2BA0BDDEE3941 /* adapter-ketch.js in Resources */ = {isa = PBXBuildFile; fileRef = 5335E742E873386048AF3013 /* adapter-ketch.js */; };
-		80BE0D43AC817145E7D19127 /* adapter-transcend.js in Resources */ = {isa = PBXBuildFile; fileRef = C5085285474074B1D595853F /* adapter-transcend.js */; };
-		EA4CBD5FEEFC23E7B2BB6E7C /* adapter-termly.js in Resources */ = {isa = PBXBuildFile; fileRef = 2E6065B7D4A49DAE4ED4B656 /* adapter-termly.js */; };
-		4CDFA1BB8548876DCFBF613A /* adapter-cookieyes.js in Resources */ = {isa = PBXBuildFile; fileRef = 9DD647D1AF95D17624E83D66 /* adapter-cookieyes.js */; };
-		1C3698AE92C6FDE967BDCE0A /* adapter-iubenda.js in Resources */ = {isa = PBXBuildFile; fileRef = 05343020EE53823BA6CECFEC /* adapter-iubenda.js */; };
 		9A94300E30AB434400C650D9 /* adapter-datagrail.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300C30AB434400C650D9 /* adapter-datagrail.js */; };
 		9A94300F30AB434400C650D9 /* cmp-schema.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300730AB434400C650D9 /* cmp-schema.js */; };
 		9A94301030AB434400C650D9 /* adapter-onetrust.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300A30AB434400C650D9 /* adapter-onetrust.js */; };
@@ -38,6 +36,8 @@
 		9A94301230AB434400C650D9 /* report.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300630AB434400C650D9 /* report.js */; };
 		9A94301330AB434400C650D9 /* adapter-iab.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300B30AB434400C650D9 /* adapter-iab.js */; };
 		9A94301430AB434400C650D9 /* analyze.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300830AB434400C650D9 /* analyze.js */; };
+		AA91B16B05B2BA0BDDEE3941 /* adapter-ketch.js in Resources */ = {isa = PBXBuildFile; fileRef = 5335E742E873386048AF3013 /* adapter-ketch.js */; };
+		EA4CBD5FEEFC23E7B2BB6E7C /* adapter-termly.js in Resources */ = {isa = PBXBuildFile; fileRef = 2E6065B7D4A49DAE4ED4B656 /* adapter-termly.js */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -63,6 +63,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		05343020EE53823BA6CECFEC /* adapter-iubenda.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-iubenda.js"; path = "Resources/adapter-iubenda.js"; sourceTree = "<group>"; };
+		2E6065B7D4A49DAE4ED4B656 /* adapter-termly.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-termly.js"; path = "Resources/adapter-termly.js"; sourceTree = "<group>"; };
+		5335E742E873386048AF3013 /* adapter-ketch.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-ketch.js"; path = "Resources/adapter-ketch.js"; sourceTree = "<group>"; };
 		9A58CBFB309CF46300954E22 /* GPC Check.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "GPC Check.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9A58CBFE309CF46300954E22 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		9A58CC02309CF46300954E22 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
@@ -89,14 +92,11 @@
 		9A94300730AB434400C650D9 /* cmp-schema.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "cmp-schema.js"; path = "Resources/cmp-schema.js"; sourceTree = "<group>"; };
 		9A94300830AB434400C650D9 /* analyze.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = analyze.js; path = Resources/analyze.js; sourceTree = "<group>"; };
 		9A94300930AB434400C650D9 /* adapter-osano.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-osano.js"; path = "Resources/adapter-osano.js"; sourceTree = "<group>"; };
-		5335E742E873386048AF3013 /* adapter-ketch.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-ketch.js"; path = "Resources/adapter-ketch.js"; sourceTree = "<group>"; };
-		C5085285474074B1D595853F /* adapter-transcend.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-transcend.js"; path = "Resources/adapter-transcend.js"; sourceTree = "<group>"; };
-		2E6065B7D4A49DAE4ED4B656 /* adapter-termly.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-termly.js"; path = "Resources/adapter-termly.js"; sourceTree = "<group>"; };
-		9DD647D1AF95D17624E83D66 /* adapter-cookieyes.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-cookieyes.js"; path = "Resources/adapter-cookieyes.js"; sourceTree = "<group>"; };
-		05343020EE53823BA6CECFEC /* adapter-iubenda.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-iubenda.js"; path = "Resources/adapter-iubenda.js"; sourceTree = "<group>"; };
 		9A94300A30AB434400C650D9 /* adapter-onetrust.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-onetrust.js"; path = "Resources/adapter-onetrust.js"; sourceTree = "<group>"; };
 		9A94300B30AB434400C650D9 /* adapter-iab.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-iab.js"; path = "Resources/adapter-iab.js"; sourceTree = "<group>"; };
 		9A94300C30AB434400C650D9 /* adapter-datagrail.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-datagrail.js"; path = "Resources/adapter-datagrail.js"; sourceTree = "<group>"; };
+		9DD647D1AF95D17624E83D66 /* adapter-cookieyes.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-cookieyes.js"; path = "Resources/adapter-cookieyes.js"; sourceTree = "<group>"; };
+		C5085285474074B1D595853F /* adapter-transcend.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-transcend.js"; path = "Resources/adapter-transcend.js"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -482,7 +482,7 @@
 			buildSettings = {
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 9N6Q6874XM;
 				ENABLE_APP_SANDBOX = YES;
@@ -497,8 +497,8 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.3;
+				MARKETING_VERSION = 1.1.0;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -519,7 +519,7 @@
 			buildSettings = {
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 9N6Q6874XM;
 				ENABLE_APP_SANDBOX = YES;
@@ -534,8 +534,8 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.3;
+				MARKETING_VERSION = 1.1.0;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -559,7 +559,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 9N6Q6874XM;
 				ENABLE_APP_SANDBOX = YES;
@@ -569,6 +569,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "GPC Check/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "GPC Check";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSMainStoryboardFile = Main;
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
@@ -577,7 +578,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.3;
+				MARKETING_VERSION = 1.1.0;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -593,6 +595,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Debug;
 		};
@@ -604,7 +607,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 9N6Q6874XM;
 				ENABLE_APP_SANDBOX = YES;
@@ -614,6 +617,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "GPC Check/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "GPC Check";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSMainStoryboardFile = Main;
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
@@ -622,7 +626,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 27.3;
+				MARKETING_VERSION = 1.1.0;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -638,6 +643,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 27.0;
 			};
 			name = Release;
 		};

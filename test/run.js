@@ -1182,5 +1182,90 @@ const bgSnap = (url, cmp = null) => ({
       assert.ok(fs.existsSync(path.join(root, p)), `missing ${p}`);
   });
 
+  // ---------------- GPC hidden from the page ----------------
+  // page.gpc: what page.js read; gpcIsolated: what content.js read in its own world.
+  const NATIVE = { proto: "native getter", own: "none" };
+  const UBO = { proto: "script getter", own: "script getter" }; // set-constant on both owners
+  const gpcSnap = (pageGpc, iso, descriptor = NATIVE, cmp = null) => {
+    const s = bgSnap("https://www.example.com/", cmp);
+    s.page = { ...s.page, gpc: pageGpc, gpcDescriptor: descriptor };
+    // Opt-out signals that must not be judged while GPC is hidden.
+    s.cookies = { usprivacy: "1YNN" };
+    if (iso !== undefined) s.gpcIsolated = iso;
+    return s;
+  };
+
+  await test("GPC hidden: browser true, page false (uBO set-constant) -> 'hidden', CMP not judged, gpcSent true", () => {
+    const rec = B.buildRecord(gpcSnap(false, { present: true, value: true }, UBO), { status: 404, gpc: null }, null, null);
+    assert.equal(rec.result.status, "hidden");
+    assert.equal(rec.gpcStatus, "hidden");
+    assert.equal(rec.result.label, "GPC hidden from page");
+    assert.equal(rec.result.summary, B.STATUS.hidden.summary);
+    assert.ok(/another extension or script replaced the page's navigator\.globalPrivacyControl/.test(rec.result.summary));
+    assert.ok(/Sec-GPC/.test(rec.result.summary), "summary says the header can't be checked");
+    assert.equal(rec.gpcSent, true, "the browser did send GPC");
+    assert.equal(rec.gpcPage, false);
+    const ev = Object.fromEntries(rec.result.evidence.map((e) => [e.source, e.value]));
+    assert.equal(ev["navigator.globalPrivacyControl (page)"], "false");
+    assert.equal(ev["navigator.globalPrivacyControl (browser)"], "true");
+    assert.ok(/script/.test(ev["Page property definition"]));
+    assert.equal(ev["Sec-GPC request header"], "not checked");
+    assert.ok(!rec.result.evidence.some((e) => /US Privacy/.test(e.source)), "consent signals not evaluated");
+    assert.equal(rec.findings[0].code, "gpc_hidden");
+    assert.equal(B.ICON_STATE.hidden, "unknown");
+    // Quoted cells can hold commas (the finding's text).
+    const cells = (line) => [...line.matchAll(/("(?:[^"]|"")*"|[^,]*)(,|$)/g)].map((m) => m[1]).slice(0, A.CSV_COLS.length);
+    const csv = A.toCsv(rec).split("\r\n");
+    const cols = csv[0].split(",");
+    assert.equal(cols.indexOf("gpc_page"), cols.indexOf("gpc_sent") + 1);
+    const row = cells(csv[1]);
+    assert.equal(row[cols.indexOf("row_type")], "finding");
+    assert.equal(row[cols.indexOf("gpc_sent")], "yes");
+    assert.equal(row[cols.indexOf("gpc_status")], "hidden");
+    assert.equal(row[cols.indexOf("gpc_page")], "no");
+  });
+
+  await test("GPC hidden: page undefined counts too; a blocked CMP doesn't override 'hidden'", () => {
+    const r = B.evaluate(gpcSnap(null, { present: true, value: true }, { proto: "native getter", own: "value" }), null);
+    assert.equal(r.status, "hidden");
+    assert.equal(A.overallStatus("hidden", "blocked"), "hidden");
+    assert.equal(A.overallStatus("hidden", "none_trackers"), "hidden");
+  });
+
+  await test("GPC hidden fallback: no isolated value, page property replaced -> 'hidden', unconfirmed, gpcSent unknown", () => {
+    const rec = B.buildRecord(gpcSnap(false, { present: false, value: null }, UBO), null, null, null);
+    assert.equal(rec.result.status, "hidden");
+    assert.equal(rec.gpcSent, null);
+    assert.ok(/couldn't read the browser's own GPC setting/.test(rec.result.summary), rec.result.summary);
+    assert.equal(rec.result.evidence.find((e) => e.source === "navigator.globalPrivacyControl (browser)").value, "not readable");
+    // Older snapshots (no gpcIsolated) behave the same way.
+    assert.equal(B.evaluate(gpcSnap(false, undefined, UBO), null).status, "hidden");
+  });
+
+  await test("GPC normal cases unchanged: on, off, off with built-in getter, and page-only GPC from another extension", () => {
+    const on = B.buildRecord(gpcSnap(true, { present: true, value: true }), null, null, null);
+    assert.notEqual(on.gpcStatus, "hidden");
+    assert.equal(on.gpcStatus, "not_recorded", "1YNN still judged when GPC is visible");
+    assert.equal(on.gpcSent, true);
+    assert.deepEqual(on.result.evidence[0], { source: "navigator.globalPrivacyControl", value: "true", meaning: "Sent" });
+    const off = B.buildRecord(gpcSnap(false, { present: true, value: false }), null, null, null);
+    assert.equal(off.result.status, "off");
+    assert.equal(off.gpcSent, false);
+    assert.deepEqual(off.result.evidence[0], { source: "navigator.globalPrivacyControl", value: "false", meaning: "Not sent" });
+    // Browser without the property in either world, nothing replaced.
+    const none = B.buildRecord(gpcSnap(null, { present: false, value: null }, { proto: "none", own: "none" }), null, null, null);
+    assert.equal(none.result.status, "off");
+    assert.equal(none.gpcSent, null);
+    // A GPC extension that sets it in the page (and sends the header itself) while the browser setting is off.
+    const pageOnly = B.buildRecord(gpcSnap(true, { present: true, value: false }, { proto: "native getter", own: "value" }), null, null, null);
+    assert.equal(pageOnly.gpcStatus, "not_recorded");
+    assert.equal(pageOnly.gpcSent, true);
+    // Snapshots from before this change: no gpcIsolated, no descriptor.
+    const old = bgSnap("https://www.example.com/");
+    assert.equal(B.buildRecord(old, null, null, null).gpcSent, true);
+    old.page.gpc = false;
+    assert.equal(B.buildRecord(old, null, null, null).result.status, "off");
+  });
+
   console.log(`\n${n} passed${todos ? `, ${todos} known bugs (todo)` : ""}${process.exitCode ? ", some FAILED" : ""}`);
 })();

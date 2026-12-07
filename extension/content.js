@@ -323,8 +323,26 @@
     }
   }
 
+  // ---------------- the browser's own GPC value ----------------
+  // This script's navigator is not the page's: Safari gives the isolated world
+  // its own wrappers and prototypes, Firefox an Xray view. A page script or a
+  // content blocker's page-world rule that redefines globalPrivacyControl
+  // (on navigator or Navigator.prototype) doesn't change what this reads.
+  // present: false when the property doesn't exist in this world; the
+  // background then falls back to page.js's descriptor check.
+  function isolatedGpc() {
+    try {
+      if (!("globalPrivacyControl" in navigator)) return { present: false, value: null };
+      const v = navigator.globalPrivacyControl;
+      return { present: true, value: v === true ? true : v === false ? false : null };
+    } catch (e) {
+      return { present: false, value: null, error: String(e).slice(0, 200) };
+    }
+  }
+
   async function snapshot(elapsed, final) {
     const [page, gpcJsonPage] = await Promise.all([askPage(), fetchGpcJson()]);
+    const gpcIsolated = isolatedGpc();
     const cmp = page && page.cmp;
     if (cmp && cmp.found && !cmp.ready && cmp.scriptUrl && elapsed >= PROBE_AFTER) await probe(cmp.scriptUrl);
     return {
@@ -335,6 +353,7 @@
       elapsed,
       final,
       page,
+      gpcIsolated,
       gpcJsonPage,
       probes,
       resources: hosts,

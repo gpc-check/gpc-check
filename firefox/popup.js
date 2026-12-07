@@ -139,6 +139,12 @@ function render(record, tab) {
         "Turn it on in Firefox Settings > Privacy & Security > \"Tell websites not to sell or share my data\" (under Additional protections in Firefox 152 and later, Website Privacy Preferences before that), then reload this page. Private windows send GPC by default; normal windows don't.")
     );
   }
+  if (r.status === "hidden") {
+    main.append(
+      el("div", { class: "howto" },
+        "Usually a content blocker's rule for this site. Turn your blockers off for this site (or remove the rule that sets globalPrivacyControl), then reload. The site's consent manager couldn't see GPC, so this check doesn't judge whether it recorded an opt-out.")
+    );
+  }
 
   if (record.cmp) {
     main.append(el("h2", {}, "Consent categories"));
@@ -146,7 +152,7 @@ function render(record, tab) {
     else main.append(el("p", { class: "empty" }, noInventoryText(record)));
   }
 
-  const notable = (record.findings || []).filter((f) => f.level !== "info" && f.code !== "cmp_blocked");
+  const notable = (record.findings || []).filter((f) => f.level !== "info" && f.code !== "cmp_blocked" && f.code !== "gpc_hidden");
   if (notable.length) {
     main.append(el("h2", {}, "Findings"));
     const ul = el("ul", { class: "findings" });

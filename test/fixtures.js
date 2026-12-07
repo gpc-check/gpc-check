@@ -245,8 +245,25 @@ const agg = (hosts) =>
 // { host: { n, paths } } -> { host: n }
 const hostCounts = (hosts) => Object.fromEntries(Object.entries(hosts).map(([h, v]) => [h, typeof v === "number" ? v : v.n]));
 
+// ---------------- GPC hidden from the page ----------------
+// The two rules uBlock Origin's logger showed for a real site (here www.example.com):
+//   www.example.com##+js(set-constant, navigator.globalPrivacyControl, false)
+//   www.example.com##+js(set-constant, Navigator.prototype.globalPrivacyControl, false)
+// set-constant installs a getter (and a no-op setter) on the owner object with
+// Object.defineProperty. Applied to a jsdom window before the page's scripts run.
+function uboHideGpc(w) {
+  for (const owner of [w.Navigator.prototype, w.navigator]) {
+    Object.defineProperty(owner, "globalPrivacyControl", { configurable: true, enumerable: true, get() { return false; }, set() {} });
+  }
+}
+// The browser's own value as an isolated-world content script sees it (Safari's
+// separate wrapper, Firefox's Xray): page redefinitions don't reach it. jsdom
+// has one world, so the integration tests give content.js this object as its
+// navigator.
+const isolatedNavigator = (gpc) => ({ globalPrivacyControl: gpc });
+
 module.exports = {
-  doc, agg, hostCounts,
+  doc, agg, hostCounts, uboHideGpc, isolatedNavigator,
   datagrailWindow, DG_METADATA, DG_METADATA_URL, DG_HOSTS, DG_SCRIPT,
   onetrustWindow, onetrustBlockedWindow, onetrustDomainData, OT_HOSTS, OT_STUB, OT_DOMAIN_SCRIPT,
   osanoWindow, osanoBlockedWindow, OSANO_DISCLOSURE, OSANO_DISCLOSURE_URL, OSANO_HOSTS, OSANO_SCRIPT,

@@ -459,6 +459,8 @@
   // Toolbar status: a blocked CMP makes every consent reading meaningless, so it
   // wins. "No CMP" only replaces the "no response" status.
   function overallStatus(gpcStatus, cmpSt) {
+    // The site can't see GPC at all; what its CMP did next doesn't change that.
+    if (gpcStatus === "hidden") return "hidden";
     if (cmpSt === "blocked") return "cmp_blocked";
     if (cmpSt === "none_trackers" && gpcStatus === "no_signal") return "no_cmp";
     return gpcStatus;
@@ -634,7 +636,7 @@
 
   // ---------------- CSV ----------------
   const CSV_COLS = [
-    "url", "timestamp", "gpc_sent", "gpc_status", "cmp", "cmp_via", "cmp_status", "row_type", "bucket", "site_label",
+    "url", "timestamp", "gpc_sent", "gpc_page", "gpc_status", "cmp", "cmp_via", "cmp_status", "row_type", "bucket", "site_label",
     "category_key", "state", "declared", "loaded_hosts", "host", "requests", "matched_by", "flags", "detail", "cookie",
   ];
   const cell = (v) => {
@@ -653,6 +655,8 @@
       timestamp: new Date(report.ts).toISOString(),
       gpc_sent: report.gpcSent === true ? "yes" : report.gpcSent === false ? "no" : "unknown",
       gpc_status: report.gpcStatus,
+      // What the page's scripts saw; differs from gpc_sent when GPC is hidden from the page.
+      gpc_page: "gpcPage" in report ? (report.gpcPage === true ? "yes" : report.gpcPage === false ? "no" : "unknown") : "",
       cmp: report.cmp ? report.cmp.label : "",
       cmp_via: report.cmp ? report.cmp.via || "" : "",
       cmp_status: report.cmp ? report.cmp.status : "",

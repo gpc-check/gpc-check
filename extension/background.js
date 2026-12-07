@@ -592,6 +592,8 @@ const VERSION = "1.1.0";
   // Toolbar status: a blocked CMP makes every consent reading meaningless, so it
   // wins. "No CMP" only replaces the "no response" status.
   function overallStatus(gpcStatus, cmpSt) {
+    // The site can't see GPC at all; what its CMP did next doesn't change that.
+    if (gpcStatus === "hidden") return "hidden";
     if (cmpSt === "blocked") return "cmp_blocked";
     if (cmpSt === "none_trackers" && gpcStatus === "no_signal") return "no_cmp";
     return gpcStatus;
@@ -767,7 +769,7 @@ const VERSION = "1.1.0";
 
   // ---------------- CSV ----------------
   const CSV_COLS = [
-    "url", "timestamp", "gpc_sent", "gpc_status", "cmp", "cmp_via", "cmp_status", "row_type", "bucket", "site_label",
+    "url", "timestamp", "gpc_sent", "gpc_page", "gpc_status", "cmp", "cmp_via", "cmp_status", "row_type", "bucket", "site_label",
     "category_key", "state", "declared", "loaded_hosts", "host", "requests", "matched_by", "flags", "detail", "cookie",
   ];
   const cell = (v) => {
@@ -786,6 +788,8 @@ const VERSION = "1.1.0";
       timestamp: new Date(report.ts).toISOString(),
       gpc_sent: report.gpcSent === true ? "yes" : report.gpcSent === false ? "no" : "unknown",
       gpc_status: report.gpcStatus,
+      // What the page's scripts saw; differs from gpc_sent when GPC is hidden from the page.
+      gpc_page: "gpcPage" in report ? (report.gpcPage === true ? "yes" : report.gpcPage === false ? "no" : "unknown") : "",
       cmp: report.cmp ? report.cmp.label : "",
       cmp_via: report.cmp ? report.cmp.via || "" : "",
       cmp_status: report.cmp ? report.cmp.status : "",
@@ -858,6 +862,13 @@ const STATUS = {
     color: "#6E6E73",
     summary: "This browser isn't sending Global Privacy Control to this site.",
   },
+  hidden: {
+    label: "GPC hidden from page",
+    badge: "HID",
+    color: "#AD1457",
+    summary:
+      "Your browser is sending GPC, but another extension or script replaced the page's navigator.globalPrivacyControl, so the site's scripts (including its consent manager) can't see it. GPC Check doesn't read request headers, so it can't confirm the Sec-GPC header itself; browsers normally still send it.",
+  },
   recorded: {
     label: "Opt-out recorded",
     badge: "✓",
@@ -917,6 +928,10 @@ const BLOCKED_EARLIER = {
 };
 const BLOCKED_THIS_LOAD = "The site's consent manager script was blocked on this load, so it couldn't record anything now.";
 const SAVED_NOTE = " (saved on an earlier visit)";
+// "hidden" without the browser's own value (the isolated world couldn't read it):
+// only the page's replaced property points to it.
+const HIDDEN_UNCONFIRMED =
+  "Another extension or script replaced the page's navigator.globalPrivacyControl, so the site's scripts (including its consent manager) can't see GPC. GPC Check couldn't read the browser's own GPC setting here, and it doesn't read request headers, so it can't tell whether the browser is sending GPC.";
 
 const OPT = { 1: "Opted out", 2: "Not opted out" };
 
@@ -1048,6 +1063,51 @@ function describeGpcJson(g) {
   return { value: "unreachable", meaning: "Request failed; couldn't check" };
 }
 
+// What the browser sends vs. what the page's scripts see.
+//   page.gpc          navigator.globalPrivacyControl in the page (page.js)
+//   page.gpcDescriptor how the page's property is defined (page.js)
+//   snap.gpcIsolated  the browser's own value, read in content.js's isolated world
+// hidden: the page doesn't see true, but the browser has GPC on (isolated value
+// true), or, when the isolated value can't be read, the page's property was
+// replaced by a script (unconfirmed). sent: what record.gpcSent reports.
+function gpcSignal(snap, page) {
+  const pageGpc = page.gpc;
+  const iso = snap && snap.gpcIsolated && snap.gpcIsolated.present ? snap.gpcIsolated : null;
+  const d = page.gpcDescriptor && !page.gpcDescriptor.error ? page.gpcDescriptor : null;
+  const replaced = !!d && (d.own !== "none" || d.proto === "script getter" || d.proto === "value");
+  let hidden = false;
+  let confirmed = false;
+  if (pageGpc !== true) {
+    if (iso) hidden = confirmed = iso.value === true;
+    else hidden = replaced;
+  }
+  const sent = pageGpc === true || (iso && iso.value === true) ? true : hidden ? null : iso && iso.value === false ? false : pageGpc;
+  return { pageGpc, iso, descriptor: d, replaced, hidden, confirmed, sent };
+}
+
+const DESCRIPTOR_TEXT = { "native getter": "browser's built-in getter", "script getter": "getter defined by a script", value: "fixed value", none: "none" };
+
+function hiddenEvidence(sig) {
+  const ev = [
+    { source: "navigator.globalPrivacyControl (page)", value: String(sig.pageGpc), meaning: "What the site's scripts, including its consent manager, see" },
+    sig.iso
+      ? { source: "navigator.globalPrivacyControl (browser)", value: String(sig.iso.value), meaning: "Read from GPC Check's isolated content script, which page scripts can't change. GPC is on in this browser" }
+      : { source: "navigator.globalPrivacyControl (browser)", value: "not readable", meaning: "Not available to GPC Check's content script in this browser; judged from the page's property definition only" },
+  ];
+  if (sig.descriptor) {
+    const d = sig.descriptor;
+    ev.push({
+      source: "Page property definition",
+      value: `Navigator.prototype: ${DESCRIPTOR_TEXT[d.proto] || d.proto}; navigator own property: ${DESCRIPTOR_TEXT[d.own] || d.own}`,
+      meaning: sig.replaced
+        ? "Replaced in the page, as a content blocker's site rule (e.g. set-constant) does. Supporting signal only: a script can disguise its getter"
+        : "Looks like the browser's own; the value was changed some other way",
+    });
+  }
+  ev.push({ source: "Sec-GPC request header", value: "not checked", meaning: "GPC Check doesn't read network headers" });
+  return ev;
+}
+
 function evaluate(snap, gpcJson) {
   const evidence = [];
   let pos = 0;
@@ -1058,14 +1118,24 @@ function evaluate(snap, gpcJson) {
   const page = snap && snap.page;
   if (!page || page.error) return { status: "unknown", evidence };
 
+  const sig = gpcSignal(snap, page);
   const gpc = page.gpc;
+  const gj = describeGpcJson(gpcJson);
+
+  // The site's scripts can't see GPC, so whatever its consent manager recorded
+  // says nothing about whether it honors GPC. Stop here.
+  if (sig.hidden) {
+    evidence.push(...hiddenEvidence(sig));
+    if (gj) evidence.push({ source: "/.well-known/gpc.json", ...gj });
+    return { status: "hidden", evidence, savedOnly: false, gpcSent: sig.sent, hiddenConfirmed: sig.confirmed };
+  }
+
   evidence.push({
     source: "navigator.globalPrivacyControl",
     value: String(gpc),
     meaning: gpc === true ? "Sent" : "Not sent",
   });
 
-  const gj = describeGpcJson(gpcJson);
   if (gj) evidence.push({ source: "/.well-known/gpc.json", ...gj });
 
   const cmp = page.cmp || null;
@@ -1206,7 +1276,7 @@ function evaluate(snap, gpcJson) {
   else if (gpcJson && gpcJson.gpc === true) status = "declared";
   else status = "no_signal";
 
-  return { status, evidence, savedOnly: pos + neg > 0 && live === 0 };
+  return { status, evidence, savedOnly: pos + neg > 0 && live === 0, gpcSent: sig.sent };
 }
 
 // ---------------- /.well-known/gpc.json ----------------
@@ -1255,6 +1325,7 @@ const ICON_STATE = {
   mixed: "not-honored",
   no_cmp: "not-honored",
   off: "off",
+  hidden: "unknown",
   declared: "unknown",
   no_signal: "unknown",
   cmp_blocked: "unknown",
@@ -1594,12 +1665,16 @@ function buildRecord(snap, gpcJson, inv, iabNames) {
     host: snap.host || hostOf(snap.url),
     ts: snap.ts,
     final: !!snap.final,
-    gpcSent: page ? page.gpc : null,
+    // Whether the browser sent GPC, not only what the page saw: a page whose
+    // property was replaced still had GPC sent ("hidden").
+    gpcSent: page ? gpcResult.gpcSent : null,
+    // What the site's own scripts saw (navigator.globalPrivacyControl in the page).
+    gpcPage: page ? page.gpc : null,
     gpcStatus: gpcResult.status,
     result: {
       status,
       label: s.label,
-      summary: earlier ? `${BLOCKED_THIS_LOAD} ${earlier}` : s.summary,
+      summary: earlier ? `${BLOCKED_THIS_LOAD} ${earlier}` : status === "hidden" && !gpcResult.hiddenConfirmed ? HIDDEN_UNCONFIRMED : s.summary,
       color: s.color,
       gpcStatus: gpcResult.status,
       gpcLabel: STATUS[gpcResult.status].label + (earlier ? " on an earlier visit" : ""),
@@ -1612,7 +1687,11 @@ function buildRecord(snap, gpcJson, inv, iabNames) {
     loaded: match,
     cookies,
     offLoaded,
-    findings: A.findings({ inventory, match, cookies, cmp: cmpInfo, cmpSt, offLoaded }),
+    // Hidden GPC leads the findings, so the report and the CSV say it too.
+    findings: [
+      ...(status === "hidden" ? [{ level: "warn", code: "gpc_hidden", text: STATUS.hidden.label + ". " + (gpcResult.hiddenConfirmed ? STATUS.hidden.summary : HIDDEN_UNCONFIRMED) }] : []),
+      ...A.findings({ inventory, match, cookies, cmp: cmpInfo, cmpSt, offLoaded }),
+    ],
     raw: snap,
   };
 }
