@@ -1,0 +1,54 @@
+{
+ "script": "https://global.ketchcdn.com/web/v3/config/switchbitcorp/switchbit/boot.js",
+ "gpcOff": {
+  "consent": {
+   "purposes": {
+    "bizsiteanalytics": true,
+    "persads": true,
+    "coreprodserv": true,
+    "personzation": true
+   },
+   "protocols": {
+    "usps": "1---"
+   },
+   "vendorConsents": {
+    "tcf": {},
+    "google": {}
+   },
+   "source": {
+    "bizsiteanalytics": "legalBasisDefault",
+    "persads": "legalBasisDefault",
+    "coreprodserv": "legalBasisDefault",
+    "personzation": "legalBasisDefault"
+   }
+  },
+  "jurisdiction": "default",
+  "usp": "1---"
+ },
+ "gpcOn": {
+  "consent": {
+   "purposes": {
+    "bizsiteanalytics": false,
+    "persads": false,
+    "personzation": false,
+    "coreprodserv": true
+   },
+   "protocols": {
+    "usps": "1---"
+   },
+   "vendorConsents": {
+    "tcf": {},
+    "google": {}
+   },
+   "isGpcEnabled": true,
+   "source": {
+    "bizsiteanalytics": "plugins.gpc",
+    "persads": "plugins.gpc",
+    "personzation": "plugins.gpc",
+    "coreprodserv": "plugins.gpc"
+   }
+  },
+  "jurisdiction": "default",
+  "usp": "1---"
+ }
+}

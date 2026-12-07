@@ -253,7 +253,7 @@ async function renderPage(file, script, tabId, search = "", tabUrl) {
   check("Firefox manifest: event page, MAIN-world entry, gecko id, no injection", () => {
     assert.deepEqual(MANIFEST.background, { scripts: ["background.js"] });
     assert.equal(MANIFEST.web_accessible_resources, undefined);
-    assert.deepEqual(MAIN_WORLD, ["cmp-schema.js", "adapter-onetrust.js", "adapter-datagrail.js", "adapter-osano.js", "adapter-iab.js", "page.js"]);
+    assert.deepEqual(MAIN_WORLD, ["cmp-schema.js", "adapter-onetrust.js", "adapter-datagrail.js", "adapter-osano.js", "adapter-ketch.js", "adapter-transcend.js", "adapter-termly.js", "adapter-cookieyes.js", "adapter-iubenda.js", "adapter-iab.js", "page.js"]);
     assert.equal(MANIFEST.browser_specific_settings.gecko.id, "gpc-check@gpc-check");
     assert.equal(extRequests.length, 0, `content.js requested extension files: ${extRequests.join(", ")}`);
     assert.ok(!/createElement\("script"\)/.test(read("content.js")));

@@ -1,0 +1,27 @@
+{
+ "termly.io": {
+  "n": 46,
+  "paths": [
+   "/wp-content/uploads/termly_solutions_showcase_with_badges.webp",
+   "/wp-content/themes/genesis-tly-v4/v2/img/termly-logo.svg",
+   "/4nyj/",
+   "/wp-content/uploads/world-map-background.webp"
+  ]
+ },
+ "app.termly.io": {
+  "n": 5,
+  "paths": [
+   "/images/badge.png",
+   "/resource-blocker/9598d17a-6c78-437c-83a3-52d50ae899fd",
+   "/api/v1/snippets/websites/9598d17a-6c78-437c-83a3-52d50ae899fd/cookies",
+   "/api/v1/snippets/websites/9598d17a-6c78-437c-83a3-52d50ae899fd/statistics"
+  ]
+ },
+ "www.googletagmanager.com": {
+  "n": 2,
+  "paths": [
+   "/gtm.js",
+   "/gtm.js"
+  ]
+ }
+}

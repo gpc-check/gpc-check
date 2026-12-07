@@ -42,6 +42,11 @@
         "adapter-onetrust.js",
         "adapter-datagrail.js",
         "adapter-osano.js",
+        "adapter-ketch.js",
+        "adapter-transcend.js",
+        "adapter-termly.js",
+        "adapter-cookieyes.js",
+        "adapter-iubenda.js",
         "adapter-iab.js",
         "page.js"
       ],

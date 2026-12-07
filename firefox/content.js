@@ -11,9 +11,10 @@
   const RES = "__gpcCheckResponse";
   const FETCH = "__gpcCheckFetch";
   const FETCH_RES = "__gpcCheckFetchResponse";
-  const PAGE_SCRIPTS = ["cmp-schema.js", "adapter-onetrust.js", "adapter-datagrail.js", "adapter-osano.js", "adapter-iab.js", "page.js"];
+  const PAGE_SCRIPTS = ["cmp-schema.js", "adapter-onetrust.js", "adapter-datagrail.js", "adapter-osano.js", "adapter-ketch.js", "adapter-transcend.js", "adapter-termly.js", "adapter-cookieyes.js", "adapter-iubenda.js", "adapter-iab.js", "page.js"];
   const PASS_AT = [0, 1500, 3000, 5000, 8000, 11000, 15000]; // ms after DOM ready
   const PROBE_AFTER = 4000;
+  const INVENTORY_WITHOUT_SDK = new Set(["osano", "termly"]);
 
   const pending = new Map();
   let ready = false;
@@ -367,8 +368,9 @@
   };
   async function maybeInventory(cmp) {
     if (!cmp || !cmp.adapter || cmp.adapter === "iab") return;
-    // Osano's inventory only needs the ids in the script path, so it works even when the script is blocked.
-    if (!cmp.ready && cmp.adapter !== "osano") return;
+    // Osano's and Termly's inventories only need the ids in the script path, so
+    // they work even when the script is blocked.
+    if (!cmp.ready && !INVENTORY_WITHOUT_SDK.has(cmp.adapter)) return;
     const key = { site: location.hostname, adapter: cmp.adapter, ids: cmp.ids || {} };
     const id = JSON.stringify(key);
     if (id !== invFor) {

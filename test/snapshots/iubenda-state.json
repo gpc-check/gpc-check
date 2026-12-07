@@ -1,0 +1,48 @@
+{
+ "scripts": [
+  "https://cs.iubenda.com/cookie-solution/confs/js/252372.js",
+  "https://cdn.iubenda.com/cs/gpp/beta/stub.js",
+  "https://cdn.iubenda.com/cs/beta/iubenda_cs.js",
+  "https://cdn.iubenda.com/cs/floatable-hubspot-live-chat/versions/latest/floatable-hubspot-live-chat.iife.js"
+ ],
+ "csConfiguration": {
+  "cookiePolicyId": 252372,
+  "siteId": 1,
+  "enableUspr": true,
+  "perPurposeConsent": true
+ },
+ "gpcOff": {
+  "purposes": {
+   "1": true,
+   "2": false,
+   "3": false,
+   "4": false,
+   "5": false,
+   "s": true,
+   "sh": true,
+   "adv": true
+  },
+  "ccpaApplies": true,
+  "ccpaOptedOut": false,
+  "gdprApplies": true,
+  "preferenceExpressed": false,
+  "usp": "1YN-"
+ },
+ "gpcOn": {
+  "purposes": {
+   "1": true,
+   "2": false,
+   "3": false,
+   "4": false,
+   "5": false,
+   "s": false,
+   "sh": false,
+   "adv": false
+  },
+  "ccpaApplies": true,
+  "ccpaOptedOut": false,
+  "gdprApplies": true,
+  "preferenceExpressed": false,
+  "usp": "1YN-"
+ }
+}

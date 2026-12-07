@@ -3,7 +3,7 @@ const assert = require("assert");
 const path = require("path");
 const ext = (f) => require(path.join(__dirname, "..", "extension", f));
 const S = ext("cmp-schema.js");
-["adapter-onetrust.js", "adapter-datagrail.js", "adapter-osano.js", "adapter-iab.js"].forEach(ext);
+["adapter-onetrust.js", "adapter-datagrail.js", "adapter-osano.js", "adapter-ketch.js", "adapter-transcend.js", "adapter-termly.js", "adapter-cookieyes.js", "adapter-iubenda.js", "adapter-iab.js"].forEach(ext);
 const A = ext("analyze.js");
 const B = ext("background.js");
 const F = require("./fixtures.js");
@@ -33,7 +33,7 @@ const todo = async (name, fn) => {
 };
 
 // Same selection order as page.js readCmp().
-const VENDORS = ["onetrust", "datagrail", "osano"];
+const VENDORS = ["onetrust", "datagrail", "osano", "ketch", "transcend", "termly", "cookieyes", "iubenda"];
 async function pageCmp(win) {
   const det = Object.fromEntries([...VENDORS, "iab"].map((id) => [id, S.adapters[id].detect(win)]));
   const id = VENDORS.find((v) => det[v].ready) || VENDORS.find((v) => det[v].found) || (det.iab.found ? "iab" : null);
@@ -55,7 +55,7 @@ async function record({ win, url, hosts, fetchMap = {}, probes = {}, final = tru
   const cmp = await pageCmp(win);
   const host = new URL(url).hostname;
   let inv = null;
-  if (withInventory && cmp.adapter && cmp.adapter !== "iab" && (cmp.ready || cmp.adapter === "osano")) {
+  if (withInventory && cmp.adapter && cmp.adapter !== "iab" && (cmp.ready || cmp.adapter === "osano" || cmp.adapter === "termly")) {
     const inventory = await S.adapters[cmp.adapter].readInventory(win, fetcher(fetchMap));
     if (inventory) inv = { ts: Date.now(), adapter: cmp.adapter, ids: cmp.ids, inventory: JSON.parse(JSON.stringify(inventory)) };
   }
@@ -314,6 +314,217 @@ const bgSnap = (url, cmp = null) => ({
     const end = await record({ win: F.onetrustBlockedWindow(), url: OT_URL, hosts: F.OT_HOSTS, probes: { [F.OT_STUB]: { page: "ok", ext: "ok" } } });
     assert.equal(end.cmp.status, "not_initialized");
     assert.notEqual(end.result.status, "cmp_blocked");
+  });
+
+  // ---- ketch.com, termly.io, cookieyes.com, transcend.io, iubenda.com (captured with GPC off and on) ----
+  const evOf = (rec, src) => rec.result.evidence.find((e) => e.source === src);
+  const KE_URL = "https://www.ketch.com/";
+  const keFetch = { [F.KETCH_CONFIG_URL]: F.KETCH_CONFIG };
+
+  await test("ketch.com, GPC off: Ketch via SDK, 31/28/0/14 cookies, nothing recorded", async () => {
+    const rec = await record({ win: F.ketchWindow(), url: KE_URL, hosts: F.KETCH_HOSTS, fetchMap: keFetch, usp: { uspString: "1---" } });
+    assert.equal(rec.cmp.label, "Ketch · via SDK");
+    assert.equal(rec.cmp.jurisdiction, "default");
+    assert.deepEqual(counts(rec), { necessary: 31, performance: 28, functional: 0, targeting: 14, social: 0 });
+    assert.ok(cat(rec, "coreprodserv").alwaysOn, "disclosure purpose is always on");
+    assert.equal(cat(rec, "persads").on, true);
+    assert.equal(rec.result.gpcStatus, "off");
+    assert.ok(!evOf(rec, "Ketch GPC"));
+  });
+
+  await test("ketch.com, GPC on: Ketch's own record (source plugins.gpc) counts as recorded", async () => {
+    const rec = await record({ win: F.ketchWindow({ gpc: true }), url: KE_URL, hosts: F.KETCH_HOSTS_GPC, fetchMap: keFetch, gpc: true, usp: { uspString: "1---" } });
+    assert.equal(rec.result.gpcStatus, "recorded");
+    assert.equal(evOf(rec, "Ketch GPC").meaning, "Ketch recorded the opt-out from GPC");
+    for (const k of ["persads", "bizsiteanalytics", "personzation"]) assert.equal(cat(rec, k).on, false, k);
+    assert.equal(cat(rec, "coreprodserv").on, true);
+    const st = await S.adapters.ketch.readState(F.ketchWindow({ gpc: true }));
+    assert.equal(st.extra.isGpcEnabled, true);
+    assert.equal(st.gpcApplied, true);
+    assert.equal((await S.adapters.ketch.readState(F.ketchWindow())).gpcApplied, null);
+  });
+
+  await test("Ketch: config URL from the script path, the SDK's environment and jurisdiction; only plain codes", async () => {
+    const urls = [];
+    const grab = async (u) => (urls.push(u), F.KETCH_CONFIG);
+    await S.adapters.ketch.readInventory(F.ketchWindow(), grab);
+    await S.adapters.ketch.readInventory(F.ketchWindow({ environment: { code: "staging" } }), grab);
+    assert.deepEqual(urls, [F.KETCH_CONFIG_URL, F.KETCH_CONFIG_URL.replace("/production/", "/staging/")]);
+    assert.ok(urls.every((u) => B.INVENTORY_URLS.some((re) => re.test(u))));
+    assert.equal(S.adapters.ketch.inventoryUrl({ org: "a", property: "b", environment: "production", jurisdiction: "../x" }), null);
+    const bad = await S.adapters.ketch.readInventory(F.ketchWindow(), async () => ({ nope: 1 }));
+    assert.ok(bad.incomplete, "a config without purposes isn't cached");
+  });
+
+  await test("Ketch: boot.js stub without the SDK is not running; blocked script is 'CMP blocked'", async () => {
+    const d = S.adapters.ketch.detect(F.ketchStubWindow());
+    assert.equal(d.found, true);
+    assert.equal(d.ready, false);
+    assert.equal(await S.adapters.ketch.readState(F.ketchStubWindow()), null);
+    const rec = await record({ win: F.ketchBlockedWindow(), url: KE_URL, hosts: F.KETCH_HOSTS, probes: { [F.KETCH_SCRIPT]: { page: "fail", ext: "fail" } }, gpc: true });
+    assert.equal(rec.cmp.label, "Ketch · blocked");
+    assert.equal(rec.result.status, "cmp_blocked");
+  });
+
+  const TE_URL = "https://termly.io/";
+  const teFetch = { [F.TERMLY_COOKIES_URL]: F.TERMLY_COOKIES };
+
+  await test("termly.io, GPC off: Termly via SDK, 64 cookies, '#' wildcards become globs", async () => {
+    const rec = await record({ win: F.termlyWindow(), url: TE_URL, hosts: F.TERMLY_HOSTS, fetchMap: teFetch });
+    assert.equal(rec.cmp.label, "Termly · via SDK");
+    assert.deepEqual(counts(rec), { necessary: 10, performance: 46, functional: 0, targeting: 6, social: 0, other: 2 });
+    assert.ok(cat(rec, "essential").alwaysOn);
+    assert.equal(cat(rec, "advertising").on, true, "opt-out model: on until the visitor says no");
+    const inv = await S.adapters.termly.readInventory(F.termlyWindow(), fetcher(teFetch));
+    const ga = inv.categories.flatMap((c) => c.cookies).find((c) => c.name === "_ga_#");
+    assert.equal(ga.rule, "_ga_*");
+    assert.ok(!inv.categories.some((c) => c.key === "prefix"), "the empty 'prefix' list is not a category");
+  });
+
+  await test("termly.io, GPC on: categories off, no CMP record of GPC (do_not_sell stays false)", async () => {
+    const rec = await record({ win: F.termlyWindow({ gpc: true }), url: TE_URL, hosts: F.TERMLY_HOSTS_GPC, fetchMap: teFetch, gpc: true });
+    assert.equal(rec.result.gpcStatus, "no_signal");
+    for (const k of ["advertising", "analytics", "performance", "social_networking"]) assert.equal(cat(rec, k).on, false, k);
+    assert.ok(!rec.findings.some((f) => f.code === "loaded_while_off"), "with GPC on, termly.io loaded nothing from the off categories");
+    const st = await S.adapters.termly.readState(F.termlyWindow({ gpc: true }));
+    assert.equal(st.extra.doNotSell, false);
+    assert.ok(!st.categories.some((c) => c.key === "do_not_sell"));
+  });
+
+  await test("Termly blocked: 'CMP blocked', and the cookie list still loads from the UUID in the script path", async () => {
+    const rec = await record({ win: F.termlyBlockedWindow(), url: TE_URL, hosts: F.TERMLY_HOSTS, fetchMap: teFetch, probes: { [F.TERMLY_SCRIPT]: { page: "fail", ext: "fail" } } });
+    assert.equal(rec.cmp.label, "Termly · blocked");
+    assert.equal(rec.result.status, "cmp_blocked");
+    assert.deepEqual(counts(rec), { necessary: 10, performance: 46, functional: 0, targeting: 6, social: 0, other: 2 });
+    assert.equal(cat(rec, "advertising").on, null);
+  });
+
+  const CY_URL = "https://www.cookieyes.com/";
+
+  await test("cookieyes.com: CookieYes via SDK, categories and blocked-provider hosts from the running script", async () => {
+    const rec = await record({ win: F.cookieyesWindow(), url: CY_URL, hosts: F.CY_HOSTS });
+    assert.equal(rec.cmp.label, "CookieYes · via SDK");
+    assert.equal(rec.cmp.model, "GDPR");
+    assert.deepEqual(counts(rec), { necessary: 8, performance: 33, functional: 14, targeting: 13, social: 0 });
+    assert.equal(cat(rec, "analytics").declared.text, "25 items (18 cookies, 7 hosts)");
+    const inv = await S.adapters.cookieyes.readInventory(F.cookieyesWindow());
+    const hostsOf = (k) => inv.categories.find((c) => c.key === k).hosts.map((h) => h.host);
+    assert.ok(hostsOf("analytics").includes("hotjar.com"));
+    assert.ok(hostsOf("functional").includes("intercom.io") && hostsOf("functional").includes("widget.intercom.io"), "'host/path|host' alternatives split into hosts");
+    assert.ok(hostsOf("functional").includes("linkedin.com"), "leading dot dropped");
+    assert.ok(!host(rec, "cdn-cookieyes.com").undeclared, "the CMP's own host is never undeclared");
+  });
+
+  await test("cookieyes.com, GPC on: GPC seen but not followed (respectGPC off on their own site)", async () => {
+    const rec = await record({ win: F.cookieyesWindow({ gpc: true }), url: CY_URL, hosts: F.CY_HOSTS_GPC, gpc: true });
+    assert.equal(rec.result.gpcStatus, "no_signal");
+    const st = await S.adapters.cookieyes.readState(F.cookieyesWindow({ gpc: true }));
+    assert.equal(st.extra.gpcSeen, true);
+    assert.equal(st.extra.respectGPC, false);
+    assert.equal(st.gpcApplied, null);
+    const blocked = await record({ win: F.cookieyesBlockedWindow(), url: CY_URL, hosts: F.CY_HOSTS, probes: { [F.CY_SCRIPT]: { page: "fail", ext: "fail" } } });
+    assert.equal(blocked.cmp.label, "CookieYes · blocked");
+    assert.equal(blocked.result.status, "cmp_blocked");
+  });
+
+  const TR_URL = "https://transcend.io/";
+  const trFetch = { [F.TR_AIRGAP_URL]: F.TR_AIRGAP_TEXT };
+
+  await test("transcend.io, GPC off: Transcend via SDK, rules read from airgap.js text", async () => {
+    const rec = await record({ win: F.transcendWindow(), url: TR_URL, hosts: F.TR_HOSTS, fetchMap: trFetch });
+    assert.equal(rec.cmp.label, "Transcend · via SDK");
+    assert.deepEqual(counts(rec), { necessary: 87, performance: 98, functional: 21, targeting: 126, social: 0 });
+    assert.equal(cat(rec, "SaleOfInfo").siteLabel, "Sale of personal information");
+    assert.equal(cat(rec, "Advertising").on, true, "'Auto' (no choice made) shows as on");
+    assert.equal(host(rec, "connect.facebook.net").matchedBy, "host");
+    assert.ok(!evOf(rec, "Transcend GPC"));
+  });
+
+  await test("transcend.io, GPC on: privacy signal GPC with SaleOfInfo off is Transcend's own record", async () => {
+    const rec = await record({ win: F.transcendWindow({ gpc: true }), url: TR_URL, hosts: F.TR_HOSTS_GPC, fetchMap: trFetch, gpc: true });
+    assert.equal(rec.result.gpcStatus, "recorded");
+    assert.equal(evOf(rec, "Transcend GPC").value, "applied");
+    assert.equal(cat(rec, "SaleOfInfo").on, false);
+    assert.equal(cat(rec, "Advertising").on, true, "only purposes set to opt out on GPC change");
+    const st = await S.adapters.transcend.readState(F.transcendWindow({ gpc: true }));
+    assert.equal(st.extra.privacySignals, "GPC");
+    assert.equal(st.extra.gpcPurposes, "SaleOfInfo");
+    const w = F.transcendWindow({ gpc: true });
+    w.airgap.getConsent = () => ({ purposes: { SaleOfInfo: "Auto" } });
+    assert.equal((await S.adapters.transcend.readState(w)).gpcApplied, null, "signal seen but nothing switched off is not a record");
+  });
+
+  await test("Transcend: rule extraction skips decoy 'cookies:', fails cleanly on other text", async () => {
+    const r = S.adapters.transcend.rulesFrom(F.TR_AIRGAP_TEXT);
+    assert.equal(r.cookies.length, F.TR_RULES.cookies.length);
+    assert.equal(Object.keys(r.purposeMap).length, Object.keys(F.TR_RULES.purposeMap).length);
+    assert.equal(S.adapters.transcend.rulesFrom("var a={purposeMap:{\"x\":[1,}"), null);
+    assert.equal(S.adapters.transcend.rulesFrom(null), null);
+    const inv = await S.adapters.transcend.readInventory(F.transcendWindow(), async () => "no rules here");
+    assert.ok(inv.incomplete);
+    const blocked = await record({ win: F.transcendBlockedWindow(), url: TR_URL, hosts: F.TR_HOSTS, probes: { [F.TR_SCRIPT]: { page: "fail", ext: "fail" } } });
+    assert.equal(blocked.cmp.label, "Transcend · blocked");
+  });
+
+  const IU_URL = "https://www.iubenda.com/en/";
+  const iuFetch = { [F.IUB_POLICY_URL]: F.IUB_POLICY };
+
+  await test("iubenda.com, GPC off: iubenda via SDK, cookie policy parsed into purposes, services and cookies", async () => {
+    const rec = await record({ win: F.iubendaWindow(), url: IU_URL, hosts: F.IUB_HOSTS, fetchMap: iuFetch, usp: { uspString: "1YN-" } });
+    assert.equal(rec.cmp.label, "iubenda · via SDK");
+    assert.equal(rec.cmp.jurisdiction, "GDPR, US");
+    assert.deepEqual(counts(rec), { necessary: 39, performance: 17, functional: 6, targeting: 116, social: 0 });
+    assert.equal(cat(rec, "4").siteLabel, "Measurement");
+    const inv = await S.adapters.iubenda.readInventory(F.iubendaWindow(), fetcher(iuFetch));
+    const m = inv.categories.find((c) => c.key === "4");
+    assert.ok(m.services.some((s) => s.name === "Google Analytics 4" && s.vendor === "Google Ireland Limited"));
+    assert.deepEqual(m.cookies.filter((c) => c.name.startsWith("_ga")).map((c) => [c.name, c.rule]), [["_ga", null], ["_ga_*", "_ga_*"]]);
+    assert.ok(inv.categories.find((c) => c.key === "1").cookies.some((c) => c.name === "_iubenda_session"), "technical trackers list");
+  });
+
+  await test("iubenda.com, GPC on: US opt-outs off but the US Privacy string still says not opted out", async () => {
+    const rec = await record({ win: F.iubendaWindow({ gpc: true }), url: IU_URL, hosts: F.IUB_HOSTS_GPC, fetchMap: iuFetch, gpc: true, usp: { uspString: "1YN-" } });
+    assert.equal(rec.result.gpcStatus, "not_recorded");
+    const st = await S.adapters.iubenda.readState(F.iubendaWindow({ gpc: true }));
+    for (const k of ["s", "sh", "adv"]) assert.equal(st.categories.find((c) => c.key === k).on, false, k);
+    assert.equal(st.gpcApplied, null);
+    const off = await S.adapters.iubenda.readState(F.iubendaWindow());
+    for (const k of ["s", "sh", "adv"]) assert.equal(off.categories.find((c) => c.key === k).on, true, k);
+    const blocked = await record({ win: F.iubendaBlockedWindow(), url: IU_URL, hosts: F.IUB_HOSTS, probes: { [F.IUB_CS_SCRIPT]: { page: "fail", ext: "fail" } } });
+    assert.equal(blocked.cmp.label, "iubenda · blocked");
+    assert.equal(blocked.result.status, "cmp_blocked");
+    assert.equal(S.adapters.iubenda.parsePolicy("<h2>No trackers section</h2>"), null);
+  });
+
+  await test("background allow-list: the five new inventory sources, and nothing near them", () => {
+    const ok = (u) => B.INVENTORY_URLS.some((re) => re.test(u));
+    for (const u of [F.KETCH_CONFIG_URL, F.TERMLY_COOKIES_URL, F.TR_AIRGAP_URL, F.IUB_POLICY_URL]) assert.ok(ok(u), u);
+    assert.ok(!ok("https://global.ketchcdn.com/web/v3/config/a/b/c/d/e/config.json?x=1"));
+    assert.ok(!ok("https://global.ketchcdn.com/web/v3/config/a/b/c/d/config.json"));
+    assert.ok(!ok("https://global.ketchcdn.com.evil.com/web/v3/config/a/b/c/d/e/config.json"));
+    assert.ok(!ok("https://app.termly.io/api/v1/snippets/websites/not-a-uuid/cookies?lang=en"));
+    assert.ok(!ok("https://transcend-cdn.com/cm/9a1b/airgap.js"));
+    assert.ok(!ok("https://transcend-cdn.com/cm/e0d8c73f-0369-4ab4-b9ee-fa9922f76842/ui.js"));
+    assert.ok(!ok("https://www.iubenda.com/api/privacy-policy/252372/no-markup"));
+    assert.ok(!ok("https://www.iubenda.com/api/privacy-policy/1/../../x/cookie-policy/no-markup"));
+  });
+
+  await test("background fetch: airgap.js comes back as capped text, JSON sources as JSON", async () => {
+    const body = "var a={purposeMap:{}};";
+    const bg = loadBackground({
+      fetch: async (url) => ({ ok: true, status: 200, url, headers: { get: () => null }, text: async () => body, json: async () => ({ purposes: [] }) }),
+    });
+    const r = (u) => bg.B.route({ type: "fetchJson", url: u }, { tab: { id: 1, url: "https://transcend.io/" } });
+    assert.deepEqual(await r(F.TR_AIRGAP_URL), { ok: true, data: body });
+    assert.deepEqual((await r(F.KETCH_CONFIG_URL)).data, { purposes: [] });
+    const big = loadBackground({ fetch: async (url) => ({ ok: true, status: 200, url, headers: { get: () => "9000000" }, text: async () => body }) });
+    const res = await big.B.route({ type: "fetchJson", url: F.TR_AIRGAP_URL }, { tab: { id: 1, url: "https://transcend.io/" } });
+    assert.equal(res.ok, false);
+  });
+
+  await test("IAB fallback names iubenda (123) and Ketch (340), the cmpIds their GPP stubs reported", () => {
+    assert.equal(A.IAB_CMP_FALLBACK[123], "iubenda");
+    assert.equal(A.IAB_CMP_FALLBACK[340], "Ketch");
   });
 
   // ---- TrustArc, Cookiebot, Usercentrics, Didomi (detection only) ----

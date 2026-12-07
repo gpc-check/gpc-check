@@ -1,0 +1,21 @@
+{
+ "script": "https://app.termly.io/resource-blocker/9598d17a-6c78-437c-83a3-52d50ae899fd?autoBlock=off",
+ "gpcOff": {
+  "essential": true,
+  "advertising": true,
+  "analytics": true,
+  "performance": true,
+  "social_networking": true,
+  "unclassified": true,
+  "do_not_sell": false
+ },
+ "gpcOn": {
+  "essential": true,
+  "advertising": false,
+  "analytics": false,
+  "performance": false,
+  "social_networking": false,
+  "unclassified": false,
+  "do_not_sell": false
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "www.ketch.com": {
+  "n": 93,
+  "paths": [
+   "/_next/static/immutable/media/07a39a8a4660cc7c-s.p.1v5bejj26fx9h.woff2",
+   "/_next/static/immutable/media/605ce01b664af129-s.p.0zr6hhvz-h9nw.woff2",
+   "/fonts/SharpSansDisplayNo.2-ExtraBold.woff2",
+   "/fonts/GeistPixel-Square.woff2"
+  ]
+ },
+ "global.ketchcdn.com": {
+  "n": 9,
+  "paths": [
+   "/web/v3/config/switchbitcorp/switchbit/block_script.js",
+   "/web/v3/config/switchbitcorp/switchbit/boot.js",
+   "/web/v3/ip",
+   "/locker/v1/stats/2026-12-06/signals.json"
+  ]
+ },
+ "cdn.ketchjs.com": {
+  "n": 1,
+  "paths": [
+   "/ketchtag/stable/v2.12/ketch-sdk.js"
+  ]
+ },
+ "www.googletagmanager.com": {
+  "n": 1,
+  "paths": [
+   "/gtm.js"
+  ]
+ },
+ "www.google-analytics.com": {
+  "n": 1,
+  "paths": [
+   "/g/s/collect"
+  ]
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "script": "https://transcend-cdn.com/cm/e0d8c73f-0369-4ab4-b9ee-fa9922f76842/airgap.js",
+ "purposeTypes": {
+  "BetaFeatureUpdates": {
+   "name": "BetaFeatureUpdates",
+   "essential": false,
+   "showInConsentManager": true,
+   "optOutSignals": [],
+   "defaultConsent": "Auto"
+  },
+  "Sales": {
+   "name": "Sales",
+   "essential": false,
+   "showInConsentManager": false,
+   "optOutSignals": [],
+   "defaultConsent": "Auto"
+  },
+  "SaleOfInfo": {
+   "name": "SaleOfInfo",
+   "essential": false,
+   "showInConsentManager": true,
+   "optOutSignals": [
+    "DNT",
+    "GPC"
+   ],
+   "defaultConsent": "Auto"
+  },
+  "ProductUpdates": {
+   "name": "ProductUpdates",
+   "essential": false,
+   "showInConsentManager": false,
+   "optOutSignals": [],
+   "defaultConsent": "Auto"
+  },
+  "Advertising": {
+   "name": "Advertising",
+   "essential": false,
+   "showInConsentManager": true,
+   "optOutSignals": [],
+   "defaultConsent": "Auto"
+  },
+  "Analytics": {
+   "name": "Analytics",
+   "essential": false,
+   "showInConsentManager": true,
+   "optOutSignals": [],
+   "defaultConsent": "Auto"
+  },
+  "Functional": {
+   "name": "Functional",
+   "essential": false,
+   "showInConsentManager": true,
+   "optOutSignals": [],
+   "defaultConsent": "Auto"
+  },
+  "Marketing": {
+   "name": "Marketing",
+   "essential": false,
+   "showInConsentManager": false,
+   "optOutSignals": [],
+   "defaultConsent": "Auto"
+  },
+  "Essential": {
+   "name": "Essential",
+   "essential": true,
+   "showInConsentManager": null,
+   "optOutSignals": null,
+   "defaultConsent": true
+  },
+  "Unknown": {
+   "name": "Unknown",
+   "essential": false,
+   "showInConsentManager": null,
+   "optOutSignals": null,
+   "defaultConsent": false
+  }
+ },
+ "gpcOff": {
+  "consent": {
+   "purposes": {
+    "BetaFeatureUpdates": "Auto",
+    "Sales": "Auto",
+    "SaleOfInfo": "Auto",
+    "ProductUpdates": "Auto",
+    "Advertising": "Auto",
+    "Analytics": "Auto",
+    "Functional": "Auto",
+    "Marketing": "Auto"
+   },
+   "confirmed": false
+  },
+  "privacySignals": [],
+  "regimes": [
+   "Unknown"
+  ]
+ },
+ "gpcOn": {
+  "consent": {
+   "purposes": {
+    "BetaFeatureUpdates": "Auto",
+    "Sales": "Auto",
+    "SaleOfInfo": false,
+    "ProductUpdates": "Auto",
+    "Advertising": "Auto",
+    "Analytics": "Auto",
+    "Functional": "Auto",
+    "Marketing": "Auto"
+   },
+   "confirmed": false
+  },
+  "privacySignals": [
+   "GPC"
+  ],
+  "regimes": [
+   "Unknown"
+  ]
+ }
+}

@@ -4,7 +4,7 @@ A browser extension for Safari and Firefox that shows whether [Global Privacy Co
 
 It only reads. It never sends GPC itself (Safari's own setting or another extension does that), and nothing it observes leaves your browser.
 
-Current version: 1.0.0. Supported consent managers: OneTrust, DataGrail, Osano, plus an IAB TCF/GPP catch-all.
+Current version: 1.0.0. Supported consent managers: OneTrust, DataGrail, Osano, Ketch, Transcend, Termly, CookieYes, iubenda, plus an IAB TCF/GPP catch-all.
 
 ## Layout
 

@@ -61,12 +61,64 @@ const VERSION = "1.0.0";
 
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
+  // CMP callbacks can be sync or async, and some never fire. Resolves with the
+  // first value passed to done(), or null after ms (or if fn throws).
+  const withTimeout = (fn, ms = 1500) =>
+    new Promise((resolve) => {
+      let done = false;
+      const finish = (v) => {
+        if (!done) {
+          done = true;
+          resolve(v === undefined ? null : v);
+        }
+      };
+      setTimeout(() => finish(null), ms);
+      try {
+        fn(finish);
+      } catch {
+        finish(null);
+      }
+    });
+
+  // Calls fn and returns its value, or fallback if it throws or returns undefined.
+  const safe = (fn, fallback = null) => {
+    try {
+      const v = fn();
+      return v === undefined ? fallback : v;
+    } catch {
+      return fallback;
+    }
+  };
+
+  // A declared cookie name with a wildcard (CookieYes, Ketch and iubenda use
+  // "*", Termly "#") becomes a glob rule; a plain name needs none.
+  const cookieRow = (name, extra = {}) => {
+    const n = String(name).trim();
+    const glob = /[*#]/.test(n) ? n.replace(/#/g, "*") : null;
+    return { name: n, rule: glob, host: null, vendor: null, ...extra };
+  };
+
+  const countText = (cat, unit = "cookie") => {
+    const n = cat.cookies.length + cat.hosts.length + cat.scripts.length + cat.storage.length;
+    const parts = [];
+    if (cat.cookies.length) parts.push(plural(cat.cookies.length, "cookie"));
+    if (cat.hosts.length) parts.push(plural(cat.hosts.length, "host"));
+    if (cat.scripts.length) parts.push(plural(cat.scripts.length, "script"));
+    if (cat.storage.length) parts.push(`${cat.storage.length} localStorage`);
+    cat.declared = { count: n, text: parts.length > 1 ? `${plural(n, "item")} (${parts.join(", ")})` : parts[0] || plural(0, unit) };
+    return cat;
+  };
+
   const api = {
     BUCKETS,
     bucketFromLabel,
     category,
     clip,
     plural,
+    withTimeout,
+    safe,
+    cookieRow,
+    countText,
     adapters: {},
     register(adapter) {
       api.adapters[adapter.id] = adapter;
@@ -157,7 +209,8 @@ const VERSION = "1.0.0";
   );
   const CMP_DOMAINS = set(
     "cookielaw.org onetrust.com cookiepro.com osano.com datagrail.io trustarc.com truste.com cookiebot.com " +
-      "cookiebot.eu usercentrics.eu privacy-center.org consensu.org"
+      "cookiebot.eu usercentrics.eu privacy-center.org consensu.org iubenda.com cookieyes.com cdn-cookieyes.com " +
+      "termly.io ketch.com ketchcdn.com ketchjs.com transcend.io transcend-cdn.com"
   );
 
   // Domains that host many unrelated services. A declaration for one host
@@ -175,8 +228,10 @@ const VERSION = "1.0.0";
     21: "TrustArc",
     28: "OneTrust",
     31: "consentmanager",
+    123: "iubenda",
     134: "Cookiebot",
     300: "Google",
+    340: "Ketch",
   };
 
   // ---------------- page-supplied rules ----------------
@@ -1277,9 +1332,17 @@ const sameIds = (a, b) => JSON.stringify(a || {}) === JSON.stringify(b || {});
 
 // The only URLs the background will fetch on a page's behalf. Pages can reach
 // the bridge in content.js, so this must stay a tight allow-list.
+// Inventory sources that are scripts, not JSON: returned to the adapter as
+// text (capped) for it to read the rules out of. Transcend's airgap.js.
+const INVENTORY_TEXT_URLS = [/^https:\/\/transcend-cdn\.com\/cm(?:-test)?\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/airgap\.js$/];
+const MAX_TEXT_INVENTORY = 3_000_000;
 const INVENTORY_URLS = [
   /^https:\/\/api\.consentjs\.datagrail\.io\/[\w-]+(?:\/[\w-]+)?\/service-metadata\.json$/, // <customer>[/<container>]
   /^https:\/\/disclosure\.api\.osano\.com\/customer\/[\w-]+\/config\/[\w-]+\?language=en$/,
+  /^https:\/\/global\.ketchcdn\.com\/web\/v3\/config(?:\/[\w-]{1,64}){5}\/config\.json$/, // <org>/<property>/<environment>/<jurisdiction>/<language>
+  /^https:\/\/app\.termly\.io\/api\/v1\/snippets\/websites\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/cookies\?lang=en$/,
+  /^https:\/\/www\.iubenda\.com\/api\/privacy-policy\/\d{1,12}\/cookie-policy\/no-markup$/,
+  ...INVENTORY_TEXT_URLS,
 ];
 
 async function getInventory(site, adapter) {
@@ -1410,6 +1473,10 @@ async function fetchJsonOnce(url) {
     // A redirect must land on an allowed URL too.
     if (res.url && res.url !== url && !INVENTORY_URLS.some((re) => re.test(res.url))) return { ok: false, error: "redirected outside the allow-list" };
     if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
+    if (INVENTORY_TEXT_URLS.some((re) => re.test(url))) {
+      const text = await readCapped(res, MAX_TEXT_INVENTORY);
+      return text == null ? { ok: false, error: "larger than 3 MB, not read" } : { ok: true, data: text };
+    }
     return { ok: true, data: await res.json() };
   } catch (e) {
     return { ok: false, error: String(e) };

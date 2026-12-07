@@ -26,6 +26,11 @@
 		9A58CC36309CF46400954E22 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC2E309CF46400954E22 /* manifest.json */; };
 		9A58CC37309CF46400954E22 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A58CC2F309CF46400954E22 /* content.js */; };
 		9A94300D30AB434400C650D9 /* adapter-osano.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300930AB434400C650D9 /* adapter-osano.js */; };
+		AA91B16B05B2BA0BDDEE3941 /* adapter-ketch.js in Resources */ = {isa = PBXBuildFile; fileRef = 5335E742E873386048AF3013 /* adapter-ketch.js */; };
+		80BE0D43AC817145E7D19127 /* adapter-transcend.js in Resources */ = {isa = PBXBuildFile; fileRef = C5085285474074B1D595853F /* adapter-transcend.js */; };
+		EA4CBD5FEEFC23E7B2BB6E7C /* adapter-termly.js in Resources */ = {isa = PBXBuildFile; fileRef = 2E6065B7D4A49DAE4ED4B656 /* adapter-termly.js */; };
+		4CDFA1BB8548876DCFBF613A /* adapter-cookieyes.js in Resources */ = {isa = PBXBuildFile; fileRef = 9DD647D1AF95D17624E83D66 /* adapter-cookieyes.js */; };
+		1C3698AE92C6FDE967BDCE0A /* adapter-iubenda.js in Resources */ = {isa = PBXBuildFile; fileRef = 05343020EE53823BA6CECFEC /* adapter-iubenda.js */; };
 		9A94300E30AB434400C650D9 /* adapter-datagrail.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300C30AB434400C650D9 /* adapter-datagrail.js */; };
 		9A94300F30AB434400C650D9 /* cmp-schema.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300730AB434400C650D9 /* cmp-schema.js */; };
 		9A94301030AB434400C650D9 /* adapter-onetrust.js in Resources */ = {isa = PBXBuildFile; fileRef = 9A94300A30AB434400C650D9 /* adapter-onetrust.js */; };
@@ -84,6 +89,11 @@
 		9A94300730AB434400C650D9 /* cmp-schema.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "cmp-schema.js"; path = "Resources/cmp-schema.js"; sourceTree = "<group>"; };
 		9A94300830AB434400C650D9 /* analyze.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = analyze.js; path = Resources/analyze.js; sourceTree = "<group>"; };
 		9A94300930AB434400C650D9 /* adapter-osano.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-osano.js"; path = "Resources/adapter-osano.js"; sourceTree = "<group>"; };
+		5335E742E873386048AF3013 /* adapter-ketch.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-ketch.js"; path = "Resources/adapter-ketch.js"; sourceTree = "<group>"; };
+		C5085285474074B1D595853F /* adapter-transcend.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-transcend.js"; path = "Resources/adapter-transcend.js"; sourceTree = "<group>"; };
+		2E6065B7D4A49DAE4ED4B656 /* adapter-termly.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-termly.js"; path = "Resources/adapter-termly.js"; sourceTree = "<group>"; };
+		9DD647D1AF95D17624E83D66 /* adapter-cookieyes.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-cookieyes.js"; path = "Resources/adapter-cookieyes.js"; sourceTree = "<group>"; };
+		05343020EE53823BA6CECFEC /* adapter-iubenda.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-iubenda.js"; path = "Resources/adapter-iubenda.js"; sourceTree = "<group>"; };
 		9A94300A30AB434400C650D9 /* adapter-onetrust.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-onetrust.js"; path = "Resources/adapter-onetrust.js"; sourceTree = "<group>"; };
 		9A94300B30AB434400C650D9 /* adapter-iab.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-iab.js"; path = "Resources/adapter-iab.js"; sourceTree = "<group>"; };
 		9A94300C30AB434400C650D9 /* adapter-datagrail.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "adapter-datagrail.js"; path = "Resources/adapter-datagrail.js"; sourceTree = "<group>"; };
@@ -163,6 +173,11 @@
 				9A94300730AB434400C650D9 /* cmp-schema.js */,
 				9A94300830AB434400C650D9 /* analyze.js */,
 				9A94300930AB434400C650D9 /* adapter-osano.js */,
+				5335E742E873386048AF3013 /* adapter-ketch.js */,
+				C5085285474074B1D595853F /* adapter-transcend.js */,
+				2E6065B7D4A49DAE4ED4B656 /* adapter-termly.js */,
+				9DD647D1AF95D17624E83D66 /* adapter-cookieyes.js */,
+				05343020EE53823BA6CECFEC /* adapter-iubenda.js */,
 				9A94300A30AB434400C650D9 /* adapter-onetrust.js */,
 				9A94300B30AB434400C650D9 /* adapter-iab.js */,
 				9A94300C30AB434400C650D9 /* adapter-datagrail.js */,
@@ -276,6 +291,11 @@
 				9A58CC34309CF46400954E22 /* README.md in Resources */,
 				9A58CC35309CF46400954E22 /* icons in Resources */,
 				9A94300D30AB434400C650D9 /* adapter-osano.js in Resources */,
+				AA91B16B05B2BA0BDDEE3941 /* adapter-ketch.js in Resources */,
+				80BE0D43AC817145E7D19127 /* adapter-transcend.js in Resources */,
+				EA4CBD5FEEFC23E7B2BB6E7C /* adapter-termly.js in Resources */,
+				4CDFA1BB8548876DCFBF613A /* adapter-cookieyes.js in Resources */,
+				1C3698AE92C6FDE967BDCE0A /* adapter-iubenda.js in Resources */,
 				9A94300E30AB434400C650D9 /* adapter-datagrail.js in Resources */,
 				9A94300F30AB434400C650D9 /* cmp-schema.js in Resources */,
 				9A94301030AB434400C650D9 /* adapter-onetrust.js in Resources */,

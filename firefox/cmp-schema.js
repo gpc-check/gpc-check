@@ -52,12 +52,64 @@
 
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
+  // CMP callbacks can be sync or async, and some never fire. Resolves with the
+  // first value passed to done(), or null after ms (or if fn throws).
+  const withTimeout = (fn, ms = 1500) =>
+    new Promise((resolve) => {
+      let done = false;
+      const finish = (v) => {
+        if (!done) {
+          done = true;
+          resolve(v === undefined ? null : v);
+        }
+      };
+      setTimeout(() => finish(null), ms);
+      try {
+        fn(finish);
+      } catch {
+        finish(null);
+      }
+    });
+
+  // Calls fn and returns its value, or fallback if it throws or returns undefined.
+  const safe = (fn, fallback = null) => {
+    try {
+      const v = fn();
+      return v === undefined ? fallback : v;
+    } catch {
+      return fallback;
+    }
+  };
+
+  // A declared cookie name with a wildcard (CookieYes, Ketch and iubenda use
+  // "*", Termly "#") becomes a glob rule; a plain name needs none.
+  const cookieRow = (name, extra = {}) => {
+    const n = String(name).trim();
+    const glob = /[*#]/.test(n) ? n.replace(/#/g, "*") : null;
+    return { name: n, rule: glob, host: null, vendor: null, ...extra };
+  };
+
+  const countText = (cat, unit = "cookie") => {
+    const n = cat.cookies.length + cat.hosts.length + cat.scripts.length + cat.storage.length;
+    const parts = [];
+    if (cat.cookies.length) parts.push(plural(cat.cookies.length, "cookie"));
+    if (cat.hosts.length) parts.push(plural(cat.hosts.length, "host"));
+    if (cat.scripts.length) parts.push(plural(cat.scripts.length, "script"));
+    if (cat.storage.length) parts.push(`${cat.storage.length} localStorage`);
+    cat.declared = { count: n, text: parts.length > 1 ? `${plural(n, "item")} (${parts.join(", ")})` : parts[0] || plural(0, unit) };
+    return cat;
+  };
+
   const api = {
     BUCKETS,
     bucketFromLabel,
     category,
     clip,
     plural,
+    withTimeout,
+    safe,
+    cookieRow,
+    countText,
     adapters: {},
     register(adapter) {
       api.adapters[adapter.id] = adapter;

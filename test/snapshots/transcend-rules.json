@@ -1,0 +1,1204 @@
+{
+ "purposeMap": {
+  "algolianet.com": [
+   "Essential"
+  ],
+  "vercel.live": [
+   "Essential"
+  ],
+  "algolia.net": [
+   "Essential"
+  ],
+  "transcend.io": [
+   "Essential"
+  ],
+  "transcend-cdn.com": [
+   "Essential"
+  ],
+  "recaptcha.net": [
+   "Essential"
+  ],
+  "mux.com": [
+   "Essential"
+  ],
+  "cloudfront.net": [
+   "Essential"
+  ],
+  "vimeo.com": [
+   "Essential"
+  ],
+  "reader.internal": [
+   "Essential"
+  ],
+  "vercel.com": [
+   "Essential"
+  ],
+  "fonts.ninja": [
+   "Essential"
+  ],
+  "-.-": [
+   "Essential"
+  ],
+  "cdn.sanity.io": [
+   "Essential"
+  ],
+  "translate.google.com": [
+   "Essential"
+  ],
+  "storage.googleapis.com": [
+   "Essential"
+  ],
+  "fonts.googleapis.com": [
+   "Essential"
+  ],
+  "boards-api.greenhouse.io": [
+   "Essential"
+  ],
+  "lwfiles.mycourse.app": [
+   "Essential"
+  ],
+  "jpg8j4at9p-2.algolianet.com": [
+   "Essential"
+  ],
+  "jpg8j4at9p-3.algolianet.com": [
+   "Essential"
+  ],
+  "jpg8j4at9p-1.algolianet.com": [
+   "Essential"
+  ],
+  "602z1fi1u0-dsn.algolia.net": [
+   "Essential"
+  ],
+  "www.gstatic.cn": [
+   "Essential"
+  ],
+  "transcend.chilipiper.com": [
+   "Essential"
+  ],
+  "cdn.mycourse.app": [
+   "Essential"
+  ],
+  "status.transcend.io": [
+   "Essential"
+  ],
+  "jpg8j4at9p-dsn.algolia.net": [
+   "Essential"
+  ],
+  "images.ctfassets.net": [
+   "Essential"
+  ],
+  "www.recaptcha.net": [
+   "Essential"
+  ],
+  "cdn.segment.com": [
+   "Essential"
+  ],
+  "image.mux.com": [
+   "Essential"
+  ],
+  "js.intercomcdn.com": [
+   "Essential"
+  ],
+  "stream.mux.com": [
+   "Essential"
+  ],
+  "www.gstatic.com": [
+   "Essential"
+  ],
+  "events.navattic.com": [
+   "Essential"
+  ],
+  "clientstream.launchdarkly.com": [
+   "Essential"
+  ],
+  "ssl.gstatic.com": [
+   "Essential"
+  ],
+  "use.typekit.net": [
+   "Essential"
+  ],
+  "fonts.gstatic.com": [
+   "Essential"
+  ],
+  "i.vimeocdn.com": [
+   "Essential"
+  ],
+  "www.youtube-nocookie.com": [
+   "Essential"
+  ],
+  "app.launchdarkly.com": [
+   "Essential"
+  ],
+  "f.vimeocdn.com": [
+   "Essential"
+  ],
+  "app.transcend.io": [
+   "Essential"
+  ],
+  "api.chilipiper.com": [
+   "Essential"
+  ],
+  "cdn.readme.io": [
+   "Essential"
+  ],
+  "files.readme.io": [
+   "Essential"
+  ],
+  "cdn.transcend.io": [
+   "Essential"
+  ],
+  "cdn.amplitude.com": [
+   "Essential"
+  ],
+  "privacy.transcend.io": [
+   "Essential"
+  ],
+  "api.fillr.com": [
+   "Essential"
+  ],
+  "api.transcend.io": [
+   "Essential"
+  ],
+  "player.vimeo.com": [
+   "Essential"
+  ],
+  "s3.amazonaws.com": [
+   "Essential"
+  ],
+  "cdn.segment.io": [
+   "Essential"
+  ],
+  "api.rippling.com": [
+   "Essential"
+  ],
+  "extensions.aitopia.ai": [
+   "Essential"
+  ],
+  "api.vimeo.com": [
+   "Essential"
+  ],
+  "cdn.skypack.dev": [
+   "Essential"
+  ],
+  "1ievmmav.api.sanity.io": [
+   "Essential"
+  ],
+  "chunk-oci-us-phoenix-1-vop1.cfcdn.mux.com": [
+   "Essential"
+  ],
+  "api.us-e1.learnworlds.com": [
+   "Essential"
+  ],
+  "transcend-testing-assets.s3-us-west-1.amazonaws.com": [
+   "Essential"
+  ],
+  "prod-backend-company-uploads-transcend-io.s3.amazonaws.com": [
+   "Essential"
+  ],
+  "manifest-oci-us-phoenix-1-vop1.edgemv.mux.com": [
+   "Essential"
+  ],
+  "misc-assets-transcend-io.s3.amazonaws.com": [
+   "Essential"
+  ],
+  "manifest-oci-us-phoenix-1-vop1.fastly.mux.com": [
+   "Essential"
+  ],
+  "chunk-oci-us-phoenix-1-vop1.edgemv.mux.com": [
+   "Essential"
+  ],
+  "chunk-oci-us-phoenix-1-vop1.fastly.mux.com": [
+   "Essential"
+  ],
+  "chunk-oci-us-ashburn-1-vop1.cfcdn.mux.com": [
+   "Essential"
+  ],
+  "manifest-oci-us-ashburn-1-vop1.fastly.mux.com": [
+   "Essential"
+  ],
+  "chunk-oci-us-ashburn-1-vop1.edgemv.mux.com": [
+   "Essential"
+  ],
+  "chunk-oci-us-ashburn-1-vop1.fastly.mux.com": [
+   "Essential"
+  ],
+  "manifest-oci-us-ashburn-1-vop1.edgemv.mux.com": [
+   "Essential"
+  ],
+  "mixpanel.com": [
+   "Analytics"
+  ],
+  "googleadservices.com": [
+   "Advertising"
+  ],
+  "google-analytics.com": [
+   "Marketing"
+  ],
+  "browser-intake-datadoghq.com": [
+   "Functional"
+  ],
+  "alocdn.com": [
+   "Analytics"
+  ],
+  "googletagmanager.com": [
+   "Marketing"
+  ],
+  "facebook.net": [
+   "Marketing"
+  ],
+  "facebook.com": [
+   "Marketing"
+  ],
+  "linkedin.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "segment.com": [
+   "Advertising",
+   "Analytics",
+   "SaleOfInfo"
+  ],
+  "doubleclick.net": [
+   "Advertising"
+  ],
+  "rlcdn.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "twitter.com": [
+   "Advertising"
+  ],
+  "t.co": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "youtube.com": [
+   "Advertising"
+  ],
+  "api.segment.io": [
+   "Analytics"
+  ],
+  "app.glean.com": [
+   "Advertising"
+  ],
+  "api.mixpanel.com": [
+   "Analytics"
+  ],
+  "apis.google.com": [
+   "Advertising",
+   "Analytics"
+  ],
+  "segments.company-target.com": [
+   "Advertising",
+   "Analytics",
+   "Functional",
+   "SaleOfInfo"
+  ],
+  "www.googleadservices.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "app.navattic.com": [
+   "Analytics"
+  ],
+  "rp.liadm.com": [
+   "Advertising",
+   "Analytics",
+   "SaleOfInfo"
+  ],
+  "www.google-analytics.com": [
+   "Analytics"
+  ],
+  "b-code.liadm.com": [
+   "Advertising",
+   "Analytics",
+   "SaleOfInfo"
+  ],
+  "insights.algolia.io": [
+   "Analytics"
+  ],
+  "idx.liadm.com": [
+   "Advertising",
+   "Analytics",
+   "SaleOfInfo"
+  ],
+  "a.usbrowserspeed.com": [
+   "Advertising"
+  ],
+  "api-iam.intercom.io": [
+   "Functional"
+  ],
+  "pro.ip-api.com": [
+   "Advertising",
+   "Analytics"
+  ],
+  "js-na2.hs-scripts.com": [
+   "Analytics",
+   "Marketing"
+  ],
+  "www.googletagmanager.com": [
+   "Analytics"
+  ],
+  "connect.facebook.net": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "paapi2959.d41.co": [
+   "Advertising",
+   "Analytics",
+   "SaleOfInfo"
+  ],
+  "www.facebook.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "analytics.google.com": [
+   "Analytics"
+  ],
+  "track-na2.hubspot.com": [
+   "Analytics",
+   "Marketing"
+  ],
+  "ad.doubleclick.net": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "snap.licdn.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "widget.intercom.io": [
+   "Functional"
+  ],
+  "js-na2.hs-analytics.net": [
+   "Analytics",
+   "Marketing"
+  ],
+  "tag-logger.demandbase.com": [
+   "Advertising",
+   "Analytics",
+   "Functional",
+   "SaleOfInfo"
+  ],
+  "tag.demandbase.com": [
+   "Advertising",
+   "Analytics",
+   "Functional",
+   "SaleOfInfo"
+  ],
+  "js-na2.hs-banner.com": [
+   "Analytics",
+   "Marketing"
+  ],
+  "ddwl4m2hdecbv.cloudfront.net": [
+   "Advertising"
+  ],
+  "js.navattic.com": [
+   "Analytics"
+  ],
+  "cdn-0.d41.co": [
+   "Advertising",
+   "Analytics",
+   "SaleOfInfo"
+  ],
+  "api.company-target.com": [
+   "Advertising",
+   "Analytics",
+   "Functional",
+   "SaleOfInfo"
+  ],
+  "s.company-target.com": [
+   "Advertising",
+   "Analytics",
+   "Functional",
+   "SaleOfInfo"
+  ],
+  "cdn.mxpnl.com": [
+   "Analytics"
+  ],
+  "ads.linkedin.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "www.youtube.com": [
+   "Functional"
+  ],
+  "forms-na2.hscollectedforms.net": [
+   "Analytics",
+   "Marketing"
+  ],
+  "events.launchdarkly.com": [
+   "Analytics"
+  ],
+  "static.ads-twitter.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "pagead2.googlesyndication.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "js-na2.hscollectedforms.net": [
+   "Analytics",
+   "Marketing"
+  ],
+  "tpc.googlesyndication.com": [
+   "Advertising"
+  ],
+  "safeframe.googlesyndication.com": [
+   "Advertising"
+  ],
+  "adservice.google.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "analytics.twitter.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "policies.google.com": [
+   "Advertising",
+   "Analytics"
+  ],
+  "www.linkedin.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "apps.rokt.com": [
+   "Advertising"
+  ],
+  "transcend.mutiny-sites.com": [
+   "Analytics"
+  ],
+  "td.doubleclick.net": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "api.amplitude.com": [
+   "Analytics"
+  ],
+  "region1.google-analytics.com": [
+   "Analytics"
+  ],
+  "forms-na2.hsforms.com": [
+   "Analytics",
+   "Marketing"
+  ],
+  "logs.browser-intake-datadoghq.com": [
+   "Analytics"
+  ],
+  "fresnel.vimeocdn.com": [
+   "Analytics"
+  ],
+  "tracking.chilipiper.com": [
+   "Analytics"
+  ],
+  "marketer.monetate.net": [
+   "Analytics",
+   "Functional"
+  ],
+  "ssl.google-analytics.com": [
+   "Analytics"
+  ],
+  "tags.srv.stackadapt.com": [
+   "Advertising",
+   "Analytics"
+  ],
+  "stats.g.doubleclick.net": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "px.ads.linkedin.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "browser-http-intake.logs.datadoghq.com": [
+   "Analytics"
+  ],
+  "feedback-pa.clients6.google.com": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "bid.g.doubleclick.net": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "rum-http-intake.logs.datadoghq.com": [
+   "Analytics"
+  ],
+  "googleads.g.doubleclick.net": [
+   "Advertising"
+  ],
+  "cdn.linkedin.oribi.io": [
+   "Advertising",
+   "SaleOfInfo"
+  ],
+  "9xgnrndqve.execute-api.us-west-2.amazonaws.com": [
+   "Analytics"
+  ]
+ },
+ "regulatedPaths": [
+  {
+   "matcher": "//cdn.jsdelivr.net/npm/search-insights",
+   "purposes": [
+    "Essential"
+   ],
+   "regex": false
+  },
+  {
+   "matcher": "//googleads.g.doubleclick.net/pagead/viewthroughconversion/",
+   "purposes": [
+    "Advertising",
+    "Analytics"
+   ],
+   "regex": false
+  },
+  {
+   "matcher": "//www.google.com/recaptcha/",
+   "purposes": [
+    "Essential"
+   ],
+   "regex": false
+  },
+  {
+   "matcher": "//www.google.com/recaptcha/api.js",
+   "purposes": [
+    "Essential"
+   ],
+   "regex": false
+  },
+  {
+   "matcher": "^[\\w-]+:\\/*(?:[^/]+\\.)*www\\.google\\.(?:(?:(?:com?)(?:\\.[a-z]{2})?)|(?:[a-z]{2}))/",
+   "purposes": [
+    "Advertising",
+    "Analytics"
+   ],
+   "regex": true
+  }
+ ],
+ "cookies": [
+  {
+   "cookie": "^cf_cc_.+$",
+   "purposes": [
+    "Essential"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^cf_chl_.+$",
+   "purposes": [
+    "Essential"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^cf_chl_cc_.+$",
+   "purposes": [
+    "Essential"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^cf_chl_seq_.+$",
+   "purposes": [
+    "Essential"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^intercom-device-id-.*",
+   "purposes": [
+    "Essential"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^intercom-session-.*",
+   "purposes": [
+    "Essential"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^tcm",
+   "purposes": [
+    "Essential"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "datadog-synthetics-public-id",
+   "purposes": [
+    "Essential"
+   ]
+  },
+  {
+   "cookie": "datadog-synthetics-result-id",
+   "purposes": [
+    "Essential"
+   ]
+  },
+  {
+   "cookie": "showAnnouncementBanner",
+   "purposes": [
+    "Essential"
+   ]
+  },
+  {
+   "cookie": "tcm",
+   "purposes": [
+    "Essential"
+   ]
+  },
+  {
+   "cookie": "usprivacy",
+   "purposes": [
+    "Essential"
+   ]
+  },
+  {
+   "cookie": "__tld__",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "__tld_test__",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "__utma",
+   "purposes": [
+    "Advertising",
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "__utmb",
+   "purposes": [
+    "Advertising",
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "__utmc",
+   "purposes": [
+    "Advertising",
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "__utmt",
+   "purposes": [
+    "Functional"
+   ]
+  },
+  {
+   "cookie": "__utmz",
+   "purposes": [
+    "Advertising",
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_ALGOLIA",
+   "purposes": [
+    "Functional"
+   ]
+  },
+  {
+   "cookie": "_dd_s",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_fbc",
+   "purposes": [
+    "Advertising",
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_fbp",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "_ga",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_ga_HB3Q40CBPP",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_ga_Y61M7LSS57",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_gac_gb_UA-98816685-6",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_gac_UA-98816685-6",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_gali",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_gat",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_gat_codelabAccount",
+   "purposes": [
+    "Functional"
+   ]
+  },
+  {
+   "cookie": "_gcl_au",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_gcl_aw",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_gcl_gb",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_gid",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "_lc2_fpi",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "_li_dcdm_c",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "_reb2bfxf",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "_reb2bgeo",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "_reb2bli",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "_reb2bloaded",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "_reb2bref",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "_reb2bsessionID",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "_reb2bsha",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "_reb2btd",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "_reb2buid",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "_tldtest_.*",
+   "purposes": [
+    "Marketing"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "_tldtest_HwwIMKaBBgtnw45p8rHi8O",
+   "purposes": [
+    "Marketing"
+   ]
+  },
+  {
+   "cookie": "^_dc_gtm_",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^_dd_s=lock$",
+   "purposes": [
+    "Functional"
+   ]
+  },
+  {
+   "cookie": "^_ga_.+",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^_ga.*",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^_gac_.*",
+   "purposes": [
+    "Advertising",
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^_gac_.+",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^_gat_.+",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^_gat_UA-",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^_gcl",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^_gcl.*",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^_gd",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^_gd.*",
+   "purposes": [
+    "Functional"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^_tldtest_.*",
+   "purposes": [
+    "Functional"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^a.*$",
+   "purposes": [
+    "Marketing"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^ajs_anonymous_id.*",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^amp_.*",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^amp_cookie_test_.+",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^AMP_TEST*",
+   "purposes": [
+    "Advertising",
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^AMP_TLDTEST*",
+   "purposes": [
+    "Advertising",
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^amplitude_.*",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^amplitude_id.*",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^dd_cookie_test_.*",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^dd_site_test_.*",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^fblo_.*",
+   "purposes": [
+    "Functional"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^GA1",
+   "purposes": [
+    "Analytics"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "^intercom-id-.*",
+   "purposes": [
+    "Functional"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "ajs_anonymous_id",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "ajs_group_id",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "ajs_user_id",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "AMP_d17bb76d02",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "AMP_MKTG_d17bb76d02",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "AMP_TLDTEST",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "amplitude_cookie_test",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "amplitude_idundefineddeploy-preview-699--transcend-staging.netlify.app",
+   "purposes": [
+    "Advertising",
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "amplitude_testtranscend.io",
+   "purposes": [
+    "Advertising"
+   ]
+  },
+  {
+   "cookie": "cookietest",
+   "purposes": [
+    "Marketing"
+   ]
+  },
+  {
+   "cookie": "CT\\w+",
+   "purposes": [
+    "Advertising",
+    "Analytics",
+    "Functional"
+   ],
+   "regex": true
+  },
+  {
+   "cookie": "hubspotutk",
+   "purposes": [
+    "Analytics",
+    "Marketing"
+   ]
+  },
+  {
+   "cookie": "IDE",
+   "purposes": [
+    "Advertising",
+    "SaleOfInfo"
+   ]
+  },
+  {
+   "cookie": "ko_e",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "li_adsId",
+   "purposes": [
+    "Advertising",
+    "SaleOfInfo"
+   ]
+  },
+  {
+   "cookie": "li_fat_id",
+   "purposes": [
+    "Advertising",
+    "Analytics",
+    "Functional"
+   ]
+  },
+  {
+   "cookie": "li_giant",
+   "purposes": [
+    "Advertising",
+    "SaleOfInfo"
+   ]
+  },
+  {
+   "cookie": "muxData",
+   "purposes": [
+    "Functional"
+   ]
+  },
+  {
+   "cookie": "ssm_au_c",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "ssm_au_d",
+   "purposes": [
+    "Analytics"
+   ]
+  },
+  {
+   "cookie": "trscnd_attr",
+   "purposes": [
+    "Advertising",
+    "Analytics",
+    "SaleOfInfo"
+   ]
+  }
+ ]
+}

@@ -16,7 +16,7 @@
 </head>
 <body>
 <h1>GPC Check Privacy Policy</h1>
-<p class="meta">Effective December 1, 2026. Applies to GPC Check for Safari and Firefox.</p>
+<p class="meta">Effective December 7, 2026. Applies to GPC Check for Safari and Firefox.</p>
 
 <h2>Summary</h2>
 <p>GPC Check does not collect, store on any server, sell or share any personal data. The developer receives nothing from the extension: no analytics, no crash reports, no usage statistics, no identifiers.</p>
@@ -26,7 +26,7 @@
 <ul>
   <li>Whether your browser is sending the GPC signal.</li>
   <li>Consent signals the site sets, such as the US Privacy string, GPP strings and consent manager cookies on that site's own domain.</li>
-  <li>The state of the site's consent manager (for example OneTrust, DataGrail or Osano).</li>
+  <li>The state of the site's consent manager (for example OneTrust, DataGrail, Osano, Ketch, Transcend, Termly, CookieYes or iubenda).</li>
   <li>The hostnames of resources the page loads, counted per host, so it can compare what the consent manager declares with what actually loads.</li>
 </ul>
 <p>It does not read form contents, passwords, page text or your browsing history.</p>
@@ -39,7 +39,7 @@
 <p>GPC Check makes a small number of requests itself. None of them go to the developer and none send cookies. They go to the site you are viewing, to that site's consent manager, or to the IAB:</p>
 <ul>
   <li><code>/.well-known/gpc.json</code> on the site you are viewing, to see whether the site declares GPC support. It is requested from the page, without a referrer, and again by the extension if that first answer isn't clear.</li>
-  <li>The public cookie disclosure file of the site's consent manager, when the site uses DataGrail (<code>api.consentjs.datagrail.io</code>) or Osano (<code>disclosure.api.osano.com</code>). The page you are viewing already loads that consent manager. The file's address contains the site's account identifiers for that consent manager, the same ones in the page's own requests.</li>
+  <li>The public cookie disclosure file of the site's consent manager, when the site uses DataGrail (<code>api.consentjs.datagrail.io</code>), Osano (<code>disclosure.api.osano.com</code>), Ketch (<code>global.ketchcdn.com</code>), Termly (<code>app.termly.io</code>) or iubenda (<code>www.iubenda.com</code>, the site's published cookie policy). For Transcend it is the consent manager's own script (<code>transcend-cdn.com</code>), which lists the site's rules; it is read as text and never run. The page you are viewing already loads that consent manager. The file's address contains the site's account identifiers for that consent manager, the same ones in the page's own requests.</li>
   <li>A consent manager script the page tried and failed to load, requested again at the same address to check whether it is blocked: once from the page and once by the extension, both without cookies or a referrer.</li>
   <li>The IAB's public list of consent managers (<code>cmplist.consensu.org</code>), at most once every 7 days, to name the consent manager a site uses.</li>
 </ul>

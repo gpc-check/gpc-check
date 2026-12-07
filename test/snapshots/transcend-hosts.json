@@ -1,0 +1,224 @@
+{
+ "transcend.io": {
+  "n": 83,
+  "paths": [
+   "/_next/static/immutable/chunks/0xsqzwvxj0c_n.css",
+   "/_next/static/immutable/media/GT_Planar_VF-s.p.3vtqomrdg40nm.woff2",
+   "/_next/static/immutable/chunks/3qbmpbtcqw7pw.css",
+   "/_next/static/immutable/chunks/3tt7m1_7i6076.css"
+  ]
+ },
+ "cdn.sanity.io": {
+  "n": 29,
+  "paths": [
+   "/images/ztw74qc4/production/c85b6e23daf2f3f7015ad8d50fcd0bcbc806d51d-853x244.png",
+   "/images/ztw74qc4/production/39268c284734f3005540d640f07884880463668d-635x222.png",
+   "/images/ztw74qc4/production/634d4b5d159818e1ef616e208b7767edcfb406e3-75x37.svg",
+   "/images/ztw74qc4/production/09c008678382bc2ecd6477341cdf0cf92eace989-138x25.png"
+  ]
+ },
+ "transcend-cdn.com": {
+  "n": 4,
+  "paths": [
+   "/cm/e0d8c73f-0369-4ab4-b9ee-fa9922f76842/airgap.js",
+   "/cm/e0d8c73f-0369-4ab4-b9ee-fa9922f76842/ui.js",
+   "/cm/e0d8c73f-0369-4ab4-b9ee-fa9922f76842/translations/en.json",
+   "/cm/e0d8c73f-0369-4ab4-b9ee-fa9922f76842/cm.css"
+  ]
+ },
+ "tr-sync.transcend.io": {
+  "n": 1,
+  "paths": [
+   "/consent-manager/e0d8c73f-0369-4ab4-b9ee-fa9922f76842"
+  ]
+ },
+ "widget.intercom.io": {
+  "n": 1,
+  "paths": [
+   "/widget/f7yqnv3x"
+  ]
+ },
+ "tag.demandbase.com": {
+  "n": 1,
+  "paths": [
+   "/6ca09ff78067db02.min.js"
+  ]
+ },
+ "s.company-target.com": {
+  "n": 1,
+  "paths": [
+   "/s/sync"
+  ]
+ },
+ "api.company-target.com": {
+  "n": 1,
+  "paths": [
+   "/api/v3/ip.json"
+  ]
+ },
+ "id.rlcdn.com": {
+  "n": 1,
+  "paths": [
+   "/464526.gif"
+  ]
+ },
+ "tag-logger.demandbase.com": {
+  "n": 1,
+  "paths": [
+   "/bg9s"
+  ]
+ },
+ "cdn.segment.com": {
+  "n": 8,
+  "paths": [
+   "/v1/projects/Nza31zEGSr0gZAOpCTZ6Xcr7LW6F6nrV/settings",
+   "/next-integrations/actions/hubspot-web/2d7ac172c2469481acdb.js",
+   "/next-integrations/actions/google-analytics-4-web/1499a729b622c27a38e2.js",
+   "/next-integrations/actions/4596/98c634b6302314f5278d.js"
+  ]
+ },
+ "www.googletagmanager.com": {
+  "n": 2,
+  "paths": [
+   "/gtag/js",
+   "/gtag/js"
+  ]
+ },
+ "js.hs-scripts.com": {
+  "n": 1,
+  "paths": [
+   "/245967136.js"
+  ]
+ },
+ "snap.licdn.com": {
+  "n": 1,
+  "paths": [
+   "/li.lms-analytics/insight.min.js"
+  ]
+ },
+ "js-na2.hs-banner.com": {
+  "n": 1,
+  "paths": [
+   "/v2/245967136/banner.js"
+  ]
+ },
+ "js-na2.hs-analytics.net": {
+  "n": 1,
+  "paths": [
+   "/analytics/1796570400000/245967136.js"
+  ]
+ },
+ "connect.facebook.net": {
+  "n": 2,
+  "paths": [
+   "/en_US/fbevents.js",
+   "/signals/config/1516798610154861"
+  ]
+ },
+ "stats.g.doubleclick.net": {
+  "n": 1,
+  "paths": [
+   "/g/collect"
+  ]
+ },
+ "analytics.google.com": {
+  "n": 1,
+  "paths": [
+   "/g/collect"
+  ]
+ },
+ "api.segment.io": {
+  "n": 3,
+  "paths": [
+   "/v1/p",
+   "/v1/i",
+   "/v1/t"
+  ]
+ },
+ "googleads.g.doubleclick.net": {
+  "n": 1,
+  "paths": [
+   "/pagead/viewthroughconversion/803277969/"
+  ]
+ },
+ "www.google.com": {
+  "n": 3,
+  "paths": [
+   "/ccm/collect",
+   "/rmkt/collect/803277969/",
+   "/pagead/1p-user-list/803277969/"
+  ]
+ },
+ "ad.doubleclick.net": {
+  "n": 1,
+  "paths": [
+   "/ccm/s/collect"
+  ]
+ },
+ "px.ads.linkedin.com": {
+  "n": 2,
+  "paths": [
+   "/collect",
+   "/wa/"
+  ]
+ },
+ "track-na2.hubspot.com": {
+  "n": 2,
+  "paths": [
+   "/__ptq.gif",
+   "/__ptq.gif"
+  ]
+ },
+ "ddwl4m2hdecbv.cloudfront.net": {
+  "n": 1,
+  "paths": [
+   "/b/Z6PVLHQJGY6R/Z6PVLHQJGY6R.js.gz"
+  ]
+ },
+ "www.facebook.com": {
+  "n": 2,
+  "paths": [
+   "/tr/",
+   "/tr/"
+  ]
+ },
+ "bzrcdn.openai.com": {
+  "n": 2,
+  "paths": [
+   "/sdk/oaiq.min.js",
+   "/pixel-config/v1/LsmrUdqWkdmAXbGo4J7cPp.json"
+  ]
+ },
+ "js.navattic.com": {
+  "n": 1,
+  "paths": [
+   "/sdk.js"
+  ]
+ },
+ "events.navattic.com": {
+  "n": 2,
+  "paths": [
+   "/api/visitors/config",
+   "/api/visitors/config/page"
+  ]
+ },
+ "paapi2959.d41.co": {
+  "n": 2,
+  "paths": [
+   "/sync/",
+   "/api"
+  ]
+ },
+ "cdn-0.d41.co": {
+  "n": 1,
+  "paths": [
+   "/tags/dnb_coretag_v6.min.js"
+  ]
+ },
+ "bzr.openai.com": {
+  "n": 1,
+  "paths": [
+   "/v1/sdk/events"
+  ]
+ }
+}

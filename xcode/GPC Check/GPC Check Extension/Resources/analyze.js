@@ -76,7 +76,8 @@
   );
   const CMP_DOMAINS = set(
     "cookielaw.org onetrust.com cookiepro.com osano.com datagrail.io trustarc.com truste.com cookiebot.com " +
-      "cookiebot.eu usercentrics.eu privacy-center.org consensu.org"
+      "cookiebot.eu usercentrics.eu privacy-center.org consensu.org iubenda.com cookieyes.com cdn-cookieyes.com " +
+      "termly.io ketch.com ketchcdn.com ketchjs.com transcend.io transcend-cdn.com"
   );
 
   // Domains that host many unrelated services. A declaration for one host
@@ -94,8 +95,10 @@
     21: "TrustArc",
     28: "OneTrust",
     31: "consentmanager",
+    123: "iubenda",
     134: "Cookiebot",
     300: "Google",
+    340: "Ketch",
   };
 
   // ---------------- page-supplied rules ----------------

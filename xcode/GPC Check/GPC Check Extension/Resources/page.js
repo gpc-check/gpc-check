@@ -12,7 +12,7 @@
   const FETCH = "__gpcCheckFetch";
   const FETCH_RES = "__gpcCheckFetchResponse";
   const CMP = window.GPCCMP || null;
-  const VENDORS = ["onetrust", "datagrail", "osano"];
+  const VENDORS = ["onetrust", "datagrail", "osano", "ketch", "transcend", "termly", "cookieyes", "iubenda"];
 
   // CMP callbacks can be sync or async, and some never fire. Cap every call.
   const withTimeout = (fn, ms = 1500) =>

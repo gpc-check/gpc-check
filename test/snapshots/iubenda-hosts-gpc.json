@@ -1,0 +1,77 @@
+{
+ "cs.iubenda.com": {
+  "n": 2,
+  "paths": [
+   "/sync/1.js",
+   "/cookie-solution/confs/js/252372.js"
+  ]
+ },
+ "www.iubenda.com": {
+  "n": 38,
+  "paths": [
+   "/wp-includes/blocks/navigation/style.min.css",
+   "/wp-content/themes/iubenda-fse/assets/fonts/Poppins-Regular.woff2",
+   "/wp-content/uploads/2025/12/privacy-policy.png",
+   "/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/legacy-post-translations/style.min.css"
+  ]
+ },
+ "cdn.iubenda.com": {
+  "n": 6,
+  "paths": [
+   "/cs/gpp/beta/stub.js",
+   "/cs/beta/iubenda_cs.js",
+   "/cookie_solution/iubenda_cs/1.111.1/core-en.js",
+   "/ui-v2/versions/latest/ui-v2.iife.js"
+  ]
+ },
+ "data.iubenda.com": {
+  "n": 3,
+  "paths": [
+   "/sdk.js",
+   "/site-config",
+   "/collect"
+  ]
+ },
+ "cdn.rudderlabs.com": {
+  "n": 1,
+  "paths": [
+   "/v3/modern/rsa.min.js"
+  ]
+ },
+ "cdn.hub-prod.team.blue": {
+  "n": 2,
+  "paths": [
+   "/loader/widget-loader.js",
+   "/widget/index.html"
+  ]
+ },
+ "widget.trustpilot.com": {
+  "n": 2,
+  "paths": [
+   "/bootstrap/v5/tp.widget.bootstrap.min.js",
+   "/trustboxes/53aa8807dec7e10d38f59f32/index.html"
+  ]
+ },
+ "idb.iubenda.com": {
+  "n": 2,
+  "paths": [
+   "/csdata",
+   "/csdata"
+  ]
+ },
+ "embeds.acswapp.com": {
+  "n": 7,
+  "paths": [
+   "/accessibility/app.js",
+   "/accessibility/check",
+   "/accessibility/widget.js",
+   "/accessibility/config.json"
+  ]
+ },
+ "www.g2.com": {
+  "n": 1,
+  "paths": [
+   "/products/iubenda/rating_schema.json"
+  ]
+ }
+}
