@@ -10,7 +10,7 @@ Safari + Firefox MV3 extension that reports whether Global Privacy Control is se
 | `xcode/GPC Check/GPC Check Extension/Resources/` | The copy Safari actually loads. Must match `extension/` byte for byte |
 | `xcode/GPC Check/` | Xcode project (app + extension targets) |
 | `firefox/` | Generated from `extension/` by `tools/build-firefox.js`. Firefox-only overrides live in `tools/firefox/` |
-| `tools/` | `bundle-background.js`, `build-firefox.js`, `icons/build.py` (icons from the GPC mark, used with permission) |
+| `tools/` | `bundle-background.js`, `build-firefox.js`, `icons/build.py` (icons from the GPC mark) |
 | `test/` | `run.js` (unit, no deps), `integration*.js` (jsdom), `fixtures.js`, `snapshots/` |
 | `docs/` | Privacy policy, served by GitHub Pages from `main` /docs |
 
