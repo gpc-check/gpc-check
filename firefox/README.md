@@ -2,7 +2,7 @@
 
 The Firefox build of GPC Check (Manifest V3). It shows whether Global Privacy Control is being sent to the current site, whether the site's consent tooling recorded the opt-out, and what the site's consent manager (CMP) declares versus what the page loads. It is read-only: it never sends GPC itself. Firefox's own setting, or another extension, does the sending.
 
-Version 1.0.0, same features and statuses as the Safari build. Generated from `extension/` by `node tools/build-firefox.js`; don't edit files here by hand, edit `extension/` or `tools/firefox/` and rebuild.
+Version 1.1.0, same features and statuses as the Safari build. Generated from `extension/` by `node tools/build-firefox.js`; don't edit files here by hand, edit `extension/` or `tools/firefox/` and rebuild.
 
 Requires Firefox 140 or later (desktop). MAIN-world content scripts need 128; `data_collection_permissions`, which addons.mozilla.org now requires, needs 140.
 
