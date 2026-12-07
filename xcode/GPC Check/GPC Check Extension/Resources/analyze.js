@@ -250,11 +250,19 @@
     const bucketOf = new Map(((inventory && inventory.categories) || []).map((c) => [c.key, c.bucket]));
     const perCategory = Object.create(null); // keys are page-supplied
     const hosts = [];
+    const failed = [];
     for (const [rawHost, agg] of Object.entries(hostsAgg || {})) {
       const host = normHost(rawHost);
       if (!host) continue;
       const reg = registrable(host);
       const firstParty = reg === idx.pageReg;
+      // Every request to this host failed (blocked or errored): it didn't load.
+      const n = agg.n || 0;
+      const nFailed = Math.min(Number(agg.failed) || 0, n);
+      if (n > 0 && nFailed >= n) {
+        failed.push({ host, domain: reg, requests: n, firstParty, tracker: !firstParty && isTracker(host, reg) });
+        continue;
+      }
       let keys = new Set();
       let matchedBy = null;
       let rule = null;
@@ -295,7 +303,8 @@
       const row = {
         host,
         domain: reg,
-        requests: agg.n || 0,
+        requests: n - nFailed,
+        failed: nFailed,
         types: agg.types || {},
         firstParty,
         cmp,
@@ -320,8 +329,10 @@
       canMatch: idx.canMatch,
       rulesStopped: budget.stopped || budget.capped,
       hosts,
+      failed: failed.sort((a, b) => b.requests - a.requests || a.host.localeCompare(b.host)),
       perCategory,
       totals: {
+        failed: failed.length,
         hosts: hosts.length,
         requests: hosts.reduce((a, h) => a + h.requests, 0),
         thirdParty: hosts.filter((h) => !h.firstParty).length,
@@ -435,9 +446,17 @@
   }
 
   // ---------------- CMP status ----------------
-  // cmp: page-side detection { found, ready, scriptUrl }. probes: { [url]: { page: "ok"|"fail", ext: "ok"|"fail"|null } }
-  function cmpStatus(cmp, probes, totals, final) {
+  // cmp: page-side detection { found, ready, scriptUrl, expected }. probes: { [url]: { page: "ok"|"fail", ext: "ok"|"fail"|null } }
+  // failedScripts: script URLs on the page whose load failed.
+  function cmpStatus(cmp, probes, totals, final, failedScripts) {
     if (cmp && cmp.ready) return "detected";
+    // The page refers to a CMP that never got a script tag. Its loader (often
+    // Google Tag Manager) failing is the likely reason; without a failure it's
+    // only "never loaded". Never "No CMP".
+    if (cmp && cmp.expected && !cmp.found) {
+      if (!final) return "pending";
+      return failedScripts && failedScripts.length ? "blocked" : "not_loaded";
+    }
     if (cmp && cmp.found) {
       const p = cmp.scriptUrl && probes ? probes[cmp.scriptUrl] : null;
       if (p && p.page === "fail") return "blocked";
@@ -452,6 +471,7 @@
     blocked: "blocked",
     pending: "checking…",
     not_initialized: "script loaded, never started",
+    not_loaded: "expected, never loaded",
     none_trackers: "No CMP",
     none: "No CMP found",
   };
@@ -467,6 +487,7 @@
   }
 
   function cmpBadge(cmp, cmpSt, iabName) {
+    if (cmp && cmp.expected && !cmp.found && cmpSt !== "pending") return `${cmp.name || "CMP"} · ${CMP_STATUS_TEXT[cmpSt] || cmpSt}`;
     if (!cmp || !cmp.found) return cmpSt === "pending" ? "Looking for a CMP…" : CMP_STATUS_TEXT[cmpSt] || "No CMP found";
     const name = cmp.name === "IAB CMP" && iabName ? iabName : cmp.name || "CMP";
     if (cmpSt === "blocked") return `${name} · blocked`;
@@ -542,6 +563,14 @@
     return names;
   }
 
+  const hostOfUrl = (u) => {
+    try {
+      return new URL(u).hostname;
+    } catch {
+      return "";
+    }
+  };
+
   function findings(ctx) {
     const { inventory, match, cmp, cmpSt } = ctx;
     const out = [];
@@ -552,12 +581,25 @@
       out.push({ level: "info", code: "rules_stopped", text: `${name}'s rule list was too large or too slow to finish matching; some hosts or cookies may be shown as undeclared or unmatched.` });
     }
 
-    if (cmpSt === "blocked") {
+    const expected = !!(cmp && cmp.expected);
+    const hintText = expected && cmp.hints && cmp.hints.length ? ` (${cmp.hints.join("; ")})` : "";
+    const failedScripts = (ctx.failedScripts || []).map((u) => hostOfUrl(u)).filter(Boolean);
+    const failedHosts = [...new Set(failedScripts)];
+    if (cmpSt === "blocked" && expected) {
+      out.push({
+        level: "warn",
+        code: "cmp_blocked",
+        text: `The page refers to ${name}${hintText}, but its script never loaded. ${failedScripts.length} script${failedScripts.length === 1 ? "" : "s"} on the page failed to load (${failedHosts.slice(0, 5).join(", ")}), most likely including the one that adds ${name}. Consent state can't be read. Pause the blocker (Pi-hole, content blocker) and reload.`,
+      });
+    } else if (cmpSt === "blocked") {
       out.push({
         level: "warn",
         code: "cmp_blocked",
         text: `${name} script tag is on the page but the script was blocked (the same URL fails to load). Consent state can't be read. Pause the blocker (Pi-hole, content blocker) and reload.`,
       });
+    }
+    if (cmpSt === "not_loaded") {
+      out.push({ level: "info", code: "cmp_not_loaded", text: `The page refers to ${name}${hintText}, but its script never loaded and no script on the page was seen failing.` });
     }
     if (cmpSt === "not_initialized") {
       out.push({ level: "info", code: "cmp_not_initialized", text: `${name} script tag is present and its URL loads, but the CMP never started on this page.` });
@@ -567,6 +609,15 @@
         level: "bad",
         code: "no_cmp",
         text: `No CMP found, and ${match.totals.trackers} tracker host${match.totals.trackers === 1 ? "" : "s"} loaded (${match.hosts.filter((h) => h.tracker).slice(0, 5).map((h) => h.host).join(", ")}).`,
+      });
+    }
+
+    if (match && match.failed && match.failed.length) {
+      const f = match.failed;
+      out.push({
+        level: "info",
+        code: "hosts_failed",
+        text: `${f.length} host${f.length === 1 ? "" : "s"} never loaded (every request blocked or failed), so ${f.length === 1 ? "it isn't" : "they aren't"} counted as loaded: ${f.slice(0, 5).map((h) => h.host).join(", ")}${f.length > 5 ? ", …" : ""}.`,
       });
     }
 

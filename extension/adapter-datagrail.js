@@ -30,6 +30,25 @@
     };
   }
 
+  // datagrail.io adds consent.js from Google Tag Manager, so when GTM is
+  // blocked there is no DataGrail tag and no DG_BANNER_API at all. A resource
+  // hint for the consent host, or markup that calls DG_BANNER_API, still says
+  // the page expects DataGrail.
+  function hints(win) {
+    const d = win.document;
+    const out = [];
+    const link = d.querySelector('link[href*="consentjs.datagrail.io"]');
+    if (link) {
+      let host = "consentjs.datagrail.io";
+      try {
+        host = new URL(link.getAttribute("href"), "https://x.invalid/").hostname;
+      } catch {}
+      out.push(`a ${link.getAttribute("rel") || "link"} hint for ${host}`);
+    }
+    if (d.querySelector('[onclick*="DG_BANNER_API"]')) out.push("a link that calls DG_BANNER_API");
+    return out;
+  }
+
   const bucketOf = (c) => {
     const k = String(c.primitive || c.gtm_key || "").replace(/^dg-category-/, "");
     return KEY_BUCKET[k] || S.bucketFromLabel(labelOf(c));
@@ -134,6 +153,6 @@
     return inv;
   }
 
-  const adapter = S.register({ id: "datagrail", name: "DataGrail", detect, readState, readInventory });
+  const adapter = S.register({ id: "datagrail", name: "DataGrail", detect, hints, readState, readInventory });
   if (typeof module !== "undefined") module.exports = adapter;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -2,7 +2,7 @@
 
 A Safari Web Extension (Manifest V3) that shows whether Global Privacy Control is being sent to the current site, whether the site's consent tooling recorded the opt-out, and what the site's consent manager (CMP) declares versus what the page loads. It is read-only: it never sends GPC itself. Safari's own setting, or another extension, does the sending.
 
-Version 1.1.0.
+Version 1.1.1.
 
 ## Statuses
 

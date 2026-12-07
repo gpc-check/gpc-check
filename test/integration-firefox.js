@@ -90,8 +90,9 @@ const resources = (etp) => ({
   ],
 });
 
-function openTab(tabId, { url, scripts, hosts, blocked, etp, pageFirst, setup, isolatedGpc }) {
-  const html = `<!doctype html><html><head>${scripts.map((s) => `<script src="${s.src}"${s.attr || ""}></script>`).join("")}</head><body></body></html>`;
+// head/body: extra markup; entries: exact resource-timing URLs on top of hosts.
+function openTab(tabId, { url, scripts, hosts, blocked, etp, pageFirst, head = "", body = "", entries: exact = [], setup, isolatedGpc }) {
+  const html = `<!doctype html><html><head>${head}${scripts.map((s) => `<script src="${s.src}"${s.attr || ""}></script>`).join("")}</head><body>${body}</body></html>`;
   const dom = new JSDOM(html, { url, runScripts: "dangerously", resources: resources(etp), pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
   const w = dom.window;
   // jsdom delivers window.postMessage with event.source === null; browsers set it to the window.
@@ -110,7 +111,7 @@ function openTab(tabId, { url, scripts, hosts, blocked, etp, pageFirst, setup, i
   };
   const entries = Object.entries(F.hostCounts(hosts)).flatMap(([h, n]) =>
     Array.from({ length: n }, (_, i) => ({ name: `https://${h}/asset-${i % 3}.js?x=${i}`, initiatorType: i % 2 ? "script" : "img" }))
-  );
+  ).concat(exact.map((name) => ({ name, initiatorType: "script" })));
   w.PerformanceObserver = class {
     constructor(cb) { this.cb = cb; }
     observe() { this.cb({ getEntries: () => entries }); }
@@ -172,6 +173,21 @@ tabs[9] = { url: OT, scripts: onetrustScripts, hosts: F.OT_HOSTS, isolatedGpc: t
     later(1000, () => Object.assign(w, { OneTrust: F.onetrustWindow().OneTrust, OnetrustActiveGroups: ",1,2,3,4," }));
   } };
 // Normal on and off with the isolated read in place: both worlds agree.
+// datagrail.io on a network that blocks Google Tag Manager, which adds DataGrail's consent.js.
+{
+  const D = F.DG_GTM_BLOCKED;
+  const { "www.googletagmanager.com": gtm, ...rest } = D.hosts;
+  tabs[12] = {
+    url: D.url,
+    scripts: D.scripts.map((src) => ({ src })),
+    hosts: rest,
+    entries: D.scripts.filter((u) => /googletagmanager/.test(u)),
+    etp: /googletagmanager\.com|matomo\.cloud/,
+    head: D.links.map((l) => `<link rel="${l.rel}" href="${l.href}">`).join(""),
+    body: D.onclick.map((o) => `<${o.tag} id="${o.id}" href="#" onclick="${o.onclick}">My Privacy Choices</${o.tag}>`).join(""),
+    setup: (w) => Object.defineProperty(w.navigator, "globalPrivacyControl", { value: true }),
+  };
+}
 tabs[10] = { url: "https://www.example.com/", scripts: [], hosts: { "www.example.com": 3 }, isolatedGpc: true,
   setup: (w) => Object.defineProperty(w.Navigator.prototype, "globalPrivacyControl", { configurable: true, get: () => true }) };
 tabs[11] = { url: "https://www.example.com/", scripts: [], hosts: { "www.example.com": 3 }, isolatedGpc: false,
@@ -227,6 +243,14 @@ async function renderPage(file, script, tabId, search = "", tabUrl) {
     assert.equal(mid["tab:2"].cmp.status, "pending");
     assert.notEqual(mid["tab:2"].result.status, "cmp_blocked");
     assert.equal(mid["tab:6"].cmp.status, "pending");
+  });
+  check("datagrail.io with GTM blocked (Firefox): 'DataGrail · blocked', GTM not a loaded host", () => {
+    const r = rec(12);
+    assert.equal(r.cmp.label, "DataGrail · blocked");
+    assert.equal(r.result.status, "cmp_blocked");
+    assert.ok(!r.loaded.hosts.some((h) => h.host === "www.googletagmanager.com"));
+    assert.deepEqual(r.loaded.failed.map((h) => h.host), ["www.googletagmanager.com"]);
+    assert.ok(!r.findings.some((f) => f.code === "no_cmp"));
   });
   check("datagrail.io end to end: DataGrail via SDK, 10/117/27/312/82, inventory fetched by the background", () => {
     assert.equal(rec(1).cmp.label, "DataGrail · via SDK");

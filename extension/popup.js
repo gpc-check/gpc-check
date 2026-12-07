@@ -62,7 +62,9 @@ function bucketTable(buckets) {
 
 function noInventoryText(record) {
   const st = record.cmp.status;
+  if (st === "blocked" && record.cmp.expected) return `${record.cmp.name}'s script never loaded (a script that adds it was blocked), so there are no categories to show. Pause the blocker (Pi-hole or a content blocker) and reload.`;
   if (st === "blocked") return "The CMP script was blocked, so there are no categories to show. Pause the blocker (Pi-hole or a content blocker) and reload.";
+  if (st === "not_loaded") return `The page refers to ${record.cmp.name}, but its script never loaded.`;
   if (st === "none" || st === "none_trackers") return "No consent manager found on this page.";
   if (st === "pending" || !record.final) return "Looking for the CMP and its inventory…";
   if (st === "not_initialized") return "The CMP script loaded but never started on this page.";

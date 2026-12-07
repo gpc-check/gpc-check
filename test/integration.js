@@ -73,17 +73,21 @@ require(path.join(EXT, "background.js"));
 // Extension files are served from disk; site scripts come back empty (the
 // scenario sets the CMP globals itself).
 const js = (body) => new Response(body, { headers: { "Content-Type": "application/javascript" } });
-const resources = () => ({
+// fail: site script URLs whose load fails (the tag's error event fires).
+const resources = (fail) => ({
   interceptors: [
-    requestInterceptor((request) =>
-      request.url.startsWith("https://gpc-check.extension/") ? js(read(request.url.split("/").pop())) : js("")
-    ),
+    requestInterceptor((request) => {
+      if (request.url.startsWith("https://gpc-check.extension/")) return js(read(request.url.split("/").pop()));
+      if (fail && (typeof fail === "function" ? fail(request.url) : fail.test(request.url))) return new Response("", { status: 404 });
+      return js("");
+    }),
   ],
 });
 
-function openTab(tabId, { url, scripts, hosts, blocked, setup, isolatedGpc }) {
-  const html = `<!doctype html><html><head>${scripts.map((s) => `<script src="${s.src}"${s.attr || ""}></script>`).join("")}</head><body></body></html>`;
-  const dom = new JSDOM(html, { url, runScripts: "dangerously", resources: resources(), pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
+// head/body: extra markup; entries: exact resource-timing URLs on top of hosts.
+function openTab(tabId, { url, scripts, hosts, blocked, fail, head = "", body = "", entries: exact = [], setup, isolatedGpc }) {
+  const html = `<!doctype html><html><head>${head}${scripts.map((s) => `<script src="${s.src}"${s.attr || ""}></script>`).join("")}</head><body>${body}</body></html>`;
+  const dom = new JSDOM(html, { url, runScripts: "dangerously", resources: resources(fail), pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
   const w = dom.window;
   // jsdom delivers window.postMessage with event.source === null; browsers set it to the window.
   w.postMessage = (data) => setTimeout(() => w.dispatchEvent(new w.MessageEvent("message", { data: clone(data), source: w })), 0);
@@ -101,7 +105,7 @@ function openTab(tabId, { url, scripts, hosts, blocked, setup, isolatedGpc }) {
   };
   const entries = Object.entries(F.hostCounts(hosts)).flatMap(([h, n]) =>
     Array.from({ length: n }, (_, i) => ({ name: `https://${h}/asset-${i % 3}.js?x=${i}`, initiatorType: i % 2 ? "script" : "img" }))
-  );
+  ).concat(exact.map((name) => ({ name, initiatorType: "script" })));
   w.PerformanceObserver = class {
     constructor(cb) { this.cb = cb; }
     observe() { this.cb({ getEntries: () => entries }); }
@@ -150,6 +154,38 @@ const tabs = {
          });
        } },
 };
+
+// datagrail.io on a network that blocks Google Tag Manager (and Matomo): GTM is
+// what adds DataGrail's consent.js, so there is never a DataGrail tag.
+const DGB = F.DG_GTM_BLOCKED;
+const dgbTab = () => {
+  const { "www.googletagmanager.com": gtm, ...rest } = DGB.hosts;
+  return {
+    url: DGB.url,
+    scripts: DGB.scripts.map((src) => ({ src })),
+    hosts: rest,
+    entries: DGB.scripts.filter((u) => /googletagmanager/.test(u)), // a failed request still gets an entry
+    fail: /googletagmanager\.com|matomo\.cloud/,
+    head: DGB.links.map((l) => `<link rel="${l.rel}" href="${l.href}">`).join(""),
+    body: DGB.onclick.map((o) => `<${o.tag} id="${o.id}" href="#" onclick="${o.onclick}">My Privacy Choices</${o.tag}>`).join(""),
+    setup: (w) => Object.defineProperty(w.navigator, "globalPrivacyControl", { value: true }),
+  };
+};
+tabs[12] = dgbTab();
+// The same tracker script requested twice: the first load fails, the retry loads.
+// One failure doesn't make the host "never loaded".
+{
+  const PIXEL = "https://connect.facebook.net/en_US/fbevents.js";
+  let first = true;
+  tabs[13] = {
+    url: "https://www.example.com/",
+    scripts: [{ src: PIXEL }, { src: PIXEL }],
+    hosts: { "www.example.com": 3 },
+    entries: [PIXEL, PIXEL],
+    fail: (u) => u === PIXEL && first && !(first = false),
+    setup: (w) => Object.defineProperty(w.navigator, "globalPrivacyControl", { value: true }),
+  };
+}
 
 // A site in Firefox with a uBlock Origin set-constant rule: GPC on in the browser, hidden
 // from the page by set-constant. OneTrust loads and reports it saw no GPC.
@@ -216,6 +252,27 @@ async function renderPage(file, script, tabId, search = "", tabUrl) {
     assert.ok(rec(1).findings.some((f) => /Bing Ads: 2 declared items filed under Functional/.test(f.text)));
     assert.equal(bgFetchLog.filter((u) => u === F.DG_METADATA_URL).length, 1);
   });
+  check("datagrail.io with GTM blocked end to end: 'DataGrail · blocked', GTM not a loaded host", () => {
+    const r = rec(12);
+    assert.equal(r.cmp.label, "DataGrail · blocked");
+    assert.equal(r.result.status, "cmp_blocked");
+    assert.deepEqual(r.raw.failedScripts, ["https://www.googletagmanager.com/gtm.js", "https://cdn.matomo.cloud/datagrail.matomo.cloud/matomo.js"]);
+    assert.ok(!r.loaded.hosts.some((h) => h.host === "www.googletagmanager.com"));
+    assert.deepEqual(r.loaded.failed.map((h) => h.host), ["www.googletagmanager.com"]);
+    assert.ok(!r.findings.some((f) => f.code === "no_cmp"));
+    assert.ok(r.findings.some((f) => f.code === "cmp_blocked" && /dns-prefetch hint for api\.consentjs\.datagrail\.io/.test(f.text)));
+  });
+  check("a failed request followed by a successful retry still counts as loaded", () => {
+    const r = rec(13);
+    assert.deepEqual(r.raw.resources["connect.facebook.net"].failed, 1);
+    const h = r.loaded.hosts.find((x) => x.host === "connect.facebook.net");
+    assert.ok(h, JSON.stringify(r.loaded.failed));
+    assert.equal(h.requests, 1);
+    assert.equal(r.loaded.failed.length, 0);
+  });
+  check("mid-run (4 s): datagrail.io with GTM blocked is 'pending', not 'No CMP'", () => {
+    assert.equal(mid["tab:12"].cmp.status, "pending");
+  });
   check("onetrust.com end to end: OneTrust found on a later pass, Targeting 27 cookies · 9 hosts, LinkedIn undeclared", () => {
     assert.equal(rec(2).cmp.label, "OneTrust · via SDK");
     const c4 = rec(2).buckets.find((b) => b.bucket === "targeting").categories.find((c) => c.key === "4");
@@ -279,6 +336,13 @@ async function renderPage(file, script, tabId, search = "", tabUrl) {
     const rows = [...popupT.querySelectorAll("main > table tr")].map((tr) => [...tr.children].map((td) => td.textContent).join(" | "));
     assert.ok(rows.includes("Social media | not a category on this CMP"), rows.join("\n"));
     assert.ok(rows.includes("Functional | Functional | On | 27 | n/a"), rows.join("\n"));
+  });
+  const popupG = await renderPage("popup.html", "popup.js", 12);
+  check("popup: datagrail.io with GTM blocked shows DataGrail blocked, not 'No CMP'", () => {
+    assert.equal(popupG.getElementById("cmp").textContent, "DataGrail · blocked");
+    assert.equal(popupG.getElementById("label").textContent, "CMP blocked");
+    assert.ok(/DataGrail's script never loaded/.test(popupG.body.textContent), popupG.body.textContent);
+    assert.ok(!/No consent manager/.test(popupG.body.textContent));
   });
   const popupB = await renderPage("popup.html", "popup.js", 4);
   check("popup blocked state", () => {

@@ -37,7 +37,13 @@ const VENDORS = ["onetrust", "datagrail", "osano", "ketch", "transcend", "termly
 async function pageCmp(win) {
   const det = Object.fromEntries([...VENDORS, "iab"].map((id) => [id, S.adapters[id].detect(win)]));
   const id = VENDORS.find((v) => det[v].ready) || VENDORS.find((v) => det[v].found) || (det.iab.found ? "iab" : null);
-  if (!id) return { adapter: null, found: false, ready: false };
+  if (!id) {
+    for (const v of VENDORS) {
+      const h = S.adapters[v].hints ? S.adapters[v].hints(win) : [];
+      if (h.length) return { adapter: v, name: S.adapters[v].name, found: false, ready: false, expected: true, hints: h.slice(0, 4), via: null, scriptUrl: null, ids: {}, state: null, iab: null };
+    }
+    return { adapter: null, found: false, ready: false };
+  }
   const d = det[id];
   const out = { adapter: id, name: (d.ids && d.ids.vendorName) || S.adapters[id].name, found: d.found, ready: d.ready, via: d.via, scriptUrl: d.scriptUrl, ids: d.ids, state: null, iab: null };
   if (d.ready) out.state = await S.adapters[id].readState(win);
@@ -51,7 +57,7 @@ const fetcher = (map) => async (url) => {
   if (!(url in map)) throw new Error(`unexpected fetch ${url}`);
   return JSON.parse(JSON.stringify(map[url]));
 };
-async function record({ win, url, hosts, fetchMap = {}, probes = {}, final = true, gpc = false, usp = null, withInventory = true, jar, cookies = {} }) {
+async function record({ win, url, hosts, fetchMap = {}, probes = {}, final = true, gpc = false, usp = null, withInventory = true, jar, cookies = {}, failedScripts }) {
   const cmp = await pageCmp(win);
   const host = new URL(url).hostname;
   let inv = null;
@@ -59,7 +65,7 @@ async function record({ win, url, hosts, fetchMap = {}, probes = {}, final = tru
     const inventory = await S.adapters[cmp.adapter].readInventory(win, fetcher(fetchMap));
     if (inventory) inv = { ts: Date.now(), adapter: cmp.adapter, ids: cmp.ids, inventory: JSON.parse(JSON.stringify(inventory)) };
   }
-  const snap = { url, origin: new URL(url).origin, host, ts: Date.now(), elapsed: 15000, final, page: { gpc, usp, gpp: null, cmp }, probes, resources: F.agg(hosts), jar, cookies };
+  const snap = { url, origin: new URL(url).origin, host, ts: Date.now(), elapsed: 15000, final, page: { gpc, usp, gpp: null, cmp }, probes, failedScripts, resources: F.agg(hosts), jar, cookies };
   return B.buildRecord(snap, { status: 404, gpc: null }, inv, null);
 }
 const counts = (rec) => Object.fromEntries(rec.buckets.map((b) => [b.bucket, b.categories.reduce((a, c) => a + c.declared.count, 0)]));
@@ -556,6 +562,76 @@ const bgSnap = (url, cmp = null) => ({
     assert.equal(cb.uspString, "1---");
     assert.notEqual(cbRec.result.status, "not_recorded", "'-' means not applicable, not a refusal");
     assert.notEqual(cbRec.result.status, "recorded");
+  });
+
+  // ---- datagrail.io with Google Tag Manager blocked (real capture, 2026-12-07) ----
+  // GTM adds DataGrail's consent.js, so a blocked GTM leaves no DataGrail tag.
+  const DGB = F.DG_GTM_BLOCKED;
+  const dgbHosts = () => {
+    const h = { ...DGB.hosts };
+    h["www.googletagmanager.com"] = { n: h["www.googletagmanager.com"], paths: ["/gtm.js"], failed: 1 };
+    return h;
+  };
+  await test("datagrail.io, GTM blocked: hints name DataGrail, nothing detects it", () => {
+    const w = F.datagrailGtmBlockedWindow();
+    assert.equal(S.adapters.datagrail.detect(w).found, false);
+    assert.deepEqual(S.adapters.datagrail.hints(w), ["a dns-prefetch hint for api.consentjs.datagrail.io", "a link that calls DG_BANNER_API"]);
+    assert.deepEqual(S.adapters.datagrail.hints({ document: F.doc([{ src: "https://www.googletagmanager.com/gtm.js" }]) }), []);
+  });
+  await test("datagrail.io, GTM blocked: 'DataGrail · blocked', never 'No CMP'", async () => {
+    const rec = await record({ win: F.datagrailGtmBlockedWindow(), url: DGB.url, hosts: dgbHosts(), gpc: true, failedScripts: DGB.failedScripts });
+    assert.equal(rec.cmp.status, "blocked");
+    assert.equal(rec.cmp.label, "DataGrail · blocked");
+    assert.equal(rec.cmp.name, "DataGrail");
+    assert.equal(rec.cmp.expected, true);
+    assert.equal(rec.result.status, "cmp_blocked");
+    assert.ok(!rec.findings.some((f) => f.code === "no_cmp"), JSON.stringify(rec.findings));
+    const f = rec.findings.find((x) => x.code === "cmp_blocked");
+    assert.ok(/refers to DataGrail \(a dns-prefetch hint for api\.consentjs\.datagrail\.io; a link that calls DG_BANNER_API\)/.test(f.text), f.text);
+    assert.ok(/2 scripts on the page failed to load \(www\.googletagmanager\.com, cdn\.matomo\.cloud\)/.test(f.text), f.text);
+  });
+  await test("datagrail.io, GTM blocked: GTM's failed request isn't a loaded tracker host", async () => {
+    const rec = await record({ win: F.datagrailGtmBlockedWindow(), url: DGB.url, hosts: dgbHosts(), gpc: true, failedScripts: DGB.failedScripts });
+    assert.equal(host(rec, "www.googletagmanager.com"), undefined);
+    assert.deepEqual(rec.loaded.failed.map((h) => h.host), ["www.googletagmanager.com"]);
+    assert.equal(rec.loaded.failed[0].tracker, true);
+    assert.equal(rec.loaded.totals.trackers, 0);
+    assert.equal(rec.loaded.totals.failed, 1);
+    assert.ok(rec.findings.some((x) => x.code === "hosts_failed" && /1 host never loaded .*: www\.googletagmanager\.com\./.test(x.text)), JSON.stringify(rec.findings));
+  });
+  await test("datagrail.io, GTM blocked: 'checking…' until the last pass", async () => {
+    const rec = await record({ win: F.datagrailGtmBlockedWindow(), url: DGB.url, hosts: dgbHosts(), gpc: true, failedScripts: DGB.failedScripts, final: false });
+    assert.equal(rec.cmp.status, "pending");
+    assert.equal(rec.cmp.label, "Looking for a CMP…");
+  });
+  await test("hints but no failed script: 'expected, never loaded', not 'No CMP'", async () => {
+    const hosts = { ...DGB.hosts, "connect.facebook.net": 1 };
+    const rec = await record({ win: F.datagrailGtmBlockedWindow(), url: DGB.url, hosts, gpc: true, failedScripts: [] });
+    assert.equal(rec.cmp.status, "not_loaded");
+    assert.equal(rec.cmp.label, "DataGrail · expected, never loaded");
+    assert.notEqual(rec.result.status, "no_cmp");
+    assert.notEqual(rec.result.status, "cmp_blocked");
+    assert.ok(rec.findings.some((x) => x.code === "cmp_not_loaded"));
+  });
+  await test("DataGrail running: hints don't change anything", async () => {
+    const rec = await record({ win: F.datagrailWindow(), url: "https://www.datagrail.io/", hosts: F.DG_HOSTS, fetchMap: { [F.DG_METADATA_URL]: F.DG_METADATA } });
+    assert.equal(rec.cmp.label, "DataGrail · via SDK");
+    assert.equal(rec.cmp.expected, false);
+  });
+  await test("failed requests: a host is dropped only when every request failed", () => {
+    const m = A.matchLoaded(null, F.agg({ "www.example.com": 5, "www.googletagmanager.com": { n: 3, paths: ["/gtm.js"], failed: 1 }, "connect.facebook.net": { n: 2, paths: ["/x"], failed: 2 } }), "www.example.com");
+    assert.equal(m.hosts.find((h) => h.host === "www.googletagmanager.com").requests, 2);
+    assert.equal(m.hosts.find((h) => h.host === "connect.facebook.net"), undefined);
+    assert.deepEqual(m.failed.map((h) => h.host), ["connect.facebook.net"]);
+    assert.equal(m.totals.trackers, 1);
+    assert.equal(m.totals.requests, 7);
+  });
+  await test("No CMP: a tracker whose only request failed doesn't count", async () => {
+    const bare = { document: F.doc([{ src: "https://www.googletagmanager.com/gtm.js" }]) };
+    const hosts = { "www.example.com": 20, "www.googletagmanager.com": { n: 1, paths: ["/gtm.js"], failed: 1 } };
+    const rec = await record({ win: bare, url: "https://www.example.com/", hosts, gpc: true, failedScripts: ["https://www.googletagmanager.com/gtm.js"] });
+    assert.equal(rec.cmp.status, "none");
+    assert.notEqual(rec.result.status, "no_cmp");
   });
 
   await test("No CMP: only after 15 s, only with trackers, only replaces 'no response'", async () => {

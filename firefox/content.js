@@ -77,6 +77,13 @@
   // rules that include a path can still match.
   const hosts = Object.create(null);
   let hostCount = 0;
+  // Resource timing also lists requests that failed (a DNS sinkhole, a content
+  // blocker), and a cross-origin failure looks the same as a success there.
+  // An element's error event is the signal. Entries and errors are counted per
+  // URL, so a failure followed by a successful retry still counts as loaded.
+  const perUrl = new Map(); // url -> { host, n }
+  const failedUrls = new Map(); // url -> error events
+  const urlKey = (s) => String(s).split("#")[0];
   function noteResource(entry) {
     let u;
     try {
@@ -92,6 +99,10 @@
       hostCount++;
     }
     a.n++;
+    const k = urlKey(entry.name);
+    const seen = perUrl.get(k);
+    if (seen) seen.n++;
+    else if (perUrl.size < 5000) perUrl.set(k, { host: u.hostname, n: 1 });
     const t = entry.initiatorType || "other";
     a.types[t] = (a.types[t] || 0) + 1;
     const p = u.pathname.slice(0, 120);
@@ -299,6 +310,13 @@
     "error",
     (e) => {
       const t = e.target;
+      // Scripts and stylesheets only: an <img> also errors when a response that
+      // did reach the server can't be decoded (a tracking pixel's empty body).
+      const src = t && (t.tagName === "LINK" ? t.href : t.src);
+      if (src && /^(SCRIPT|LINK)$/.test(t.tagName) && failedUrls.size < 5000) {
+        const k = urlKey(src);
+        failedUrls.set(k, (failedUrls.get(k) || 0) + 1);
+      }
       if (t && t.tagName === "SCRIPT" && t.src) {
         failedScripts.add(t.src);
         // The error can arrive after the repeat fetch already succeeded.
@@ -344,11 +362,31 @@
     }
   }
 
+  // Hosts get a failed count; scripts that failed are listed without their
+  // query strings (tokens stay out of the record).
+  function markFailed() {
+    for (const a of Object.values(hosts)) a.failed = 0;
+    for (const [url, errors] of failedUrls) {
+      const seen = perUrl.get(url);
+      if (seen && hosts[seen.host]) hosts[seen.host].failed += Math.min(errors, seen.n);
+    }
+  }
+  const scriptsFailed = () =>
+    [...failedScripts].slice(0, 20).map((s) => {
+      try {
+        const u = new URL(s);
+        return `${u.protocol}//${u.hostname}${u.pathname.slice(0, 120)}`;
+      } catch {
+        return "";
+      }
+    }).filter(Boolean);
+
   async function snapshot(elapsed, final) {
     const [page, gpcJsonPage] = await Promise.all([askPage(), fetchGpcJson()]);
     const gpcIsolated = isolatedGpc();
     const cmp = page && page.cmp;
     if (cmp && cmp.found && !cmp.ready && cmp.scriptUrl && elapsed >= PROBE_AFTER) await probe(cmp.scriptUrl);
+    markFailed();
     return {
       url: location.href,
       origin: location.origin,
@@ -360,6 +398,7 @@
       gpcIsolated,
       gpcJsonPage,
       probes,
+      failedScripts: scriptsFailed(),
       resources: hosts,
       jar: jarNow(),
       cookies: {

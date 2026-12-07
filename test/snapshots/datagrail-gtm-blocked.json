@@ -1,0 +1,33 @@
+{
+  "_capture": "www.datagrail.io, 2026-12-07, on a network whose DNS sinkhole answers 0.0.0.0 for www.googletagmanager.com and cdn.matomo.cloud. The page HTML has no DataGrail script tag; Google Tag Manager adds consent.js, so with GTM blocked there is no DataGrail tag and no DG_BANNER_API. hosts: resource timing entries per host (failed requests included; GTM's failed request has an entry, Matomo's has none). failedScripts: script tags whose load failed.",
+  "url": "https://www.datagrail.io/",
+  "links": [{ "rel": "dns-prefetch", "href": "https://api.consentjs.datagrail.io" }],
+  "onclick": [{ "tag": "a", "id": "bannerLink", "onclick": "window.DG_BANNER_API.showLayer('new-layer-2');" }],
+  "scripts": [
+    "https://www.googletagmanager.com/gtm.js?id=GTM-K4JV5F7",
+    "https://cdn.matomo.cloud/datagrail.matomo.cloud/matomo.js",
+    "https://www.datagrail.io/wp-content/themes/datagrail/assets/js/attribution.js?ver=1796223393",
+    "https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js?ver=2.2.4",
+    "https://js.hsforms.net/forms/v2.js",
+    "https://www.datagrail.io/wp-content/themes/datagrail/assets/js/blazy.min.js",
+    "https://www.datagrail.io/wp-content/themes/datagrail/assets/js/slick.min.js",
+    "https://www.datagrail.io/wp-content/themes/datagrail/assets/js/stickybits.min.js",
+    "https://www.datagrail.io/wp-content/themes/datagrail/assets/js/marquee.js",
+    "https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js",
+    "https://www.datagrail.io/wp-content/themes/datagrail/assets/js/bundle.min.js?ver=1796223440",
+    "https://www.datagrail.io/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"
+  ],
+  "failedScripts": [
+    "https://www.googletagmanager.com/gtm.js?id=GTM-K4JV5F7",
+    "https://cdn.matomo.cloud/datagrail.matomo.cloud/matomo.js"
+  ],
+  "hosts": {
+    "www.datagrail.io": 33,
+    "ajax.googleapis.com": 1,
+    "js.hsforms.net": 1,
+    "cdn.jsdelivr.net": 1,
+    "www.googletagmanager.com": 1,
+    "forms.hsforms.com": 1,
+    "forms-na2.hsforms.com": 2
+  }
+}

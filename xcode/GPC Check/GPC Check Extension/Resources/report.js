@@ -215,7 +215,9 @@ function renderCategories() {
     const st = record.cmp.status;
     root.append(
       el("p", { class: "muted" },
-        st === "blocked" ? "The CMP script was blocked, so its categories couldn't be read. Pause the blocker and reload the page."
+        st === "blocked" && record.cmp.expected ? `${record.cmp.name}'s script never loaded (a script that adds it was blocked), so its categories couldn't be read. Pause the blocker and reload the page.`
+          : st === "blocked" ? "The CMP script was blocked, so its categories couldn't be read. Pause the blocker and reload the page."
+          : st === "not_loaded" ? `The page refers to ${record.cmp.name}, but its script never loaded.`
           : st === "none" || st === "none_trackers" ? "No consent manager was found on this page."
           : "No inventory is available for this CMP.")
     );
