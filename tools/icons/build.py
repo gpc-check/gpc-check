@@ -1,7 +1,7 @@
 """Build GPC Check's icons from the Global Privacy Control mark.
 
-The mark (gpc-mark.svg) belongs to the Global Privacy Control project and is
-used with its permission. It is not covered by this repository's MIT license.
+The mark (gpc-mark.svg) belongs to the Global Privacy Control project. It is
+not covered by this repository's MIT license.
 The mark is drawn as-is: white on GPC green, never recolored, cropped or
 covered. The status dot sits in the tile's corner with a gap around it, and the
 build fails if the dot would touch the mark.
