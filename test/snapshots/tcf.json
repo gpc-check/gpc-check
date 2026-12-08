@@ -1,0 +1,243 @@
+{
+  "_note": "IAB TCF v2.2 data on CMP vendors' own sites, captured 2026-12-08 from France (VPN) in headless Firefox 161, fresh profile, no consent choice made, 12 s after load, GPC on and off. ping: the __tcfapi ping answer. event: the first addEventListener answer, trimmed: purpose / special-feature flags as given, vendor consent and legitimate-interest ids that are true, and the TC string's length only (the string itself was not kept). events: answers within 4 s. removed: the removeEventListener answer.",
+  "noTcfApi": [
+    "axeptio",
+    "commandersact",
+    "consentmanager",
+    "cookiebot",
+    "cookieyes",
+    "didomi",
+    "getadmiral",
+    "inmobi",
+    "iubenda",
+    "liveramp",
+    "onetrust",
+    "quantcast",
+    "trustarc",
+    "usercentrics"
+  ],
+  "sites": {
+    "sourcepoint": {
+      "url": "https://sourcepoint.com/",
+      "gpcOff": {
+        "gpc": false,
+        "ping": {
+          "gdprApplies": true,
+          "cmpLoaded": true,
+          "cmpStatus": "loaded",
+          "displayStatus": "visible",
+          "apiVersion": "2",
+          "cmpVersion": 1,
+          "cmpId": 6,
+          "gvlVersion": 188,
+          "tcfPolicyVersion": 5
+        },
+        "pingOk": true,
+        "event": {
+          "ok": true,
+          "eventStatus": "cmpuishown",
+          "cmpStatus": "loaded",
+          "gdprApplies": true,
+          "cmpId": 6,
+          "cmpVersion": 1,
+          "tcfPolicyVersion": 5,
+          "listenerId": 1,
+          "tcStringLength": 70,
+          "isServiceSpecific": true,
+          "useNonStandardTexts": false,
+          "publisherCC": "FR",
+          "purposeOneTreatment": false,
+          "purpose": {
+            "consents": {},
+            "legitimateInterests": {}
+          },
+          "specialFeatureOptins": {},
+          "vendorConsentIds": [],
+          "vendorLIIds": []
+        },
+        "events": 1,
+        "syncCallback": true,
+        "removed": true
+      },
+      "gpcOn": {
+        "gpc": true,
+        "ping": {
+          "gdprApplies": true,
+          "cmpLoaded": true,
+          "cmpStatus": "loaded",
+          "displayStatus": "visible",
+          "apiVersion": "2",
+          "cmpVersion": 1,
+          "cmpId": 6,
+          "gvlVersion": 188,
+          "tcfPolicyVersion": 5
+        },
+        "pingOk": true,
+        "event": {
+          "ok": true,
+          "eventStatus": "cmpuishown",
+          "cmpStatus": "loaded",
+          "gdprApplies": true,
+          "cmpId": 6,
+          "cmpVersion": 1,
+          "tcfPolicyVersion": 5,
+          "listenerId": 1,
+          "tcStringLength": 70,
+          "isServiceSpecific": true,
+          "useNonStandardTexts": false,
+          "publisherCC": "FR",
+          "purposeOneTreatment": false,
+          "purpose": {
+            "consents": {},
+            "legitimateInterests": {}
+          },
+          "specialFeatureOptins": {},
+          "vendorConsentIds": [],
+          "vendorLIIds": []
+        },
+        "events": 1,
+        "syncCallback": true,
+        "removed": true
+      }
+    },
+    "sirdata": {
+      "url": "https://www.sirdata.io/",
+      "gpcOff": {
+        "gpc": false,
+        "ping": {
+          "gdprApplies": true,
+          "cmpLoaded": true,
+          "cmpStatus": "loaded",
+          "displayStatus": "visible",
+          "apiVersion": "2.0",
+          "cmpVersion": 20,
+          "cmpId": 92,
+          "gvlVersion": 188,
+          "tcfPolicyVersion": 5
+        },
+        "pingOk": true,
+        "event": {
+          "ok": true,
+          "eventStatus": "cmpuishown",
+          "cmpStatus": "loaded",
+          "gdprApplies": true,
+          "cmpId": 92,
+          "cmpVersion": 20,
+          "tcfPolicyVersion": 5,
+          "listenerId": 6,
+          "tcStringLength": 72,
+          "isServiceSpecific": true,
+          "useNonStandardTexts": false,
+          "publisherCC": "FR",
+          "purposeOneTreatment": false,
+          "purpose": {
+            "consents": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false,
+              "10": false,
+              "11": false
+            },
+            "legitimateInterests": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": true,
+              "8": true,
+              "9": true,
+              "10": true,
+              "11": true
+            }
+          },
+          "specialFeatureOptins": {},
+          "vendorConsentIds": [],
+          "vendorLIIds": [
+            53,
+            755,
+            1126
+          ]
+        },
+        "events": 1,
+        "syncCallback": true,
+        "removed": true
+      },
+      "gpcOn": {
+        "gpc": true,
+        "ping": {
+          "gdprApplies": true,
+          "cmpLoaded": true,
+          "cmpStatus": "loaded",
+          "displayStatus": "visible",
+          "apiVersion": "2.0",
+          "cmpVersion": 20,
+          "cmpId": 92,
+          "gvlVersion": 188,
+          "tcfPolicyVersion": 5
+        },
+        "pingOk": true,
+        "event": {
+          "ok": true,
+          "eventStatus": "cmpuishown",
+          "cmpStatus": "loaded",
+          "gdprApplies": true,
+          "cmpId": 92,
+          "cmpVersion": 20,
+          "tcfPolicyVersion": 5,
+          "listenerId": 6,
+          "tcStringLength": 72,
+          "isServiceSpecific": true,
+          "useNonStandardTexts": false,
+          "publisherCC": "FR",
+          "purposeOneTreatment": false,
+          "purpose": {
+            "consents": {
+              "1": false,
+              "2": false,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": false,
+              "8": false,
+              "9": false,
+              "10": false,
+              "11": false
+            },
+            "legitimateInterests": {
+              "1": false,
+              "2": true,
+              "3": false,
+              "4": false,
+              "5": false,
+              "6": false,
+              "7": true,
+              "8": true,
+              "9": true,
+              "10": true,
+              "11": true
+            }
+          },
+          "specialFeatureOptins": {},
+          "vendorConsentIds": [],
+          "vendorLIIds": [
+            53,
+            755,
+            1126
+          ]
+        },
+        "events": 1,
+        "syncCallback": true,
+        "removed": true
+      }
+    }
+  }
+}

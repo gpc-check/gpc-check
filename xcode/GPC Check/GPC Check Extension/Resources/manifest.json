@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GPC Check",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Shows whether Global Privacy Control is being sent, whether the site recorded the opt-out, and what the site's consent manager declares versus what the page loads.",
   "icons": {
     "16": "icons/icon-16.png",

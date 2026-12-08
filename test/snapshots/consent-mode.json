@@ -1,0 +1,916 @@
+{
+  "_note": "Google Consent Mode state on CMP vendors' own sites, Pi-hole off. Captured 2026-12-08 in headless Firefox 161, US, fresh profile, no consent choice made, 12 s after load. dataLayer: the consent commands only. ics: google_tag_data.ics.entries default/update for the Consent Mode keys only (true = granted).",
+  "sites": {
+    "cookiebot": {
+      "url": "https://www.cookiebot.com/us/",
+      "gpcOff": {
+        "gpc": false,
+        "gtag": false,
+        "dataLayer": [
+          [
+            "consent",
+            "update",
+            {
+              "ad_storage": "granted",
+              "analytics_storage": "granted",
+              "ad_user_data": "granted",
+              "ad_personalization": "granted",
+              "functionality_storage": "granted",
+              "personalization_storage": "granted",
+              "security_storage": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": {
+          "ad_storage": {
+            "default": true,
+            "update": true
+          },
+          "analytics_storage": {
+            "default": true,
+            "update": true
+          },
+          "ad_user_data": {
+            "default": true,
+            "update": true
+          },
+          "ad_personalization": {
+            "default": true,
+            "update": true
+          },
+          "functionality_storage": {
+            "default": true,
+            "update": true
+          },
+          "personalization_storage": {
+            "default": true,
+            "update": true
+          },
+          "security_storage": {
+            "default": true,
+            "update": true
+          }
+        }
+      },
+      "gpcOn": {
+        "gpc": true,
+        "gtag": false,
+        "dataLayer": [
+          [
+            "consent",
+            "update",
+            {
+              "ad_storage": "denied",
+              "analytics_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied",
+              "functionality_storage": "denied",
+              "personalization_storage": "denied",
+              "security_storage": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": {
+          "ad_storage": {
+            "default": true,
+            "update": false
+          },
+          "analytics_storage": {
+            "default": true,
+            "update": false
+          },
+          "ad_user_data": {
+            "default": true,
+            "update": false
+          },
+          "ad_personalization": {
+            "default": true,
+            "update": false
+          },
+          "functionality_storage": {
+            "default": true,
+            "update": false
+          },
+          "personalization_storage": {
+            "default": true,
+            "update": false
+          },
+          "security_storage": {
+            "default": true,
+            "update": true
+          }
+        }
+      }
+    },
+    "cookieyes": {
+      "url": "https://www.cookieyes.com/",
+      "gpcOff": {
+        "gpc": false,
+        "gtag": false,
+        "dataLayer": [
+          [
+            "consent",
+            "update",
+            {
+              "ad_storage": "denied",
+              "analytics_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied",
+              "functionality_storage": "denied",
+              "personalization_storage": "denied",
+              "security_storage": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": {
+          "ad_storage": {
+            "default": false,
+            "update": false
+          },
+          "analytics_storage": {
+            "default": false,
+            "update": false
+          },
+          "ad_user_data": {
+            "default": false,
+            "update": false
+          },
+          "ad_personalization": {
+            "default": false,
+            "update": false
+          },
+          "functionality_storage": {
+            "default": false,
+            "update": false
+          },
+          "personalization_storage": {
+            "default": false,
+            "update": false
+          },
+          "security_storage": {
+            "default": true,
+            "update": true
+          }
+        }
+      },
+      "gpcOn": {
+        "gpc": true,
+        "gtag": false,
+        "dataLayer": [
+          [
+            "consent",
+            "update",
+            {
+              "ad_storage": "denied",
+              "analytics_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied",
+              "functionality_storage": "denied",
+              "personalization_storage": "denied",
+              "security_storage": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": {
+          "ad_storage": {
+            "default": false,
+            "update": false
+          },
+          "analytics_storage": {
+            "default": false,
+            "update": false
+          },
+          "ad_user_data": {
+            "default": false,
+            "update": false
+          },
+          "ad_personalization": {
+            "default": false,
+            "update": false
+          },
+          "functionality_storage": {
+            "default": false,
+            "update": false
+          },
+          "personalization_storage": {
+            "default": false,
+            "update": false
+          },
+          "security_storage": {
+            "default": true,
+            "update": true
+          }
+        }
+      }
+    },
+    "datagrail": {
+      "url": "https://www.datagrail.io/",
+      "gpcOff": {
+        "gpc": false,
+        "gtag": false,
+        "dataLayer": [],
+        "pushedAs": [],
+        "ics": {
+          "ad_storage": {
+            "default": true
+          },
+          "analytics_storage": {
+            "default": true
+          },
+          "ad_user_data": {
+            "default": true
+          },
+          "ad_personalization": {
+            "default": true
+          },
+          "functionality_storage": {
+            "default": true
+          },
+          "personalization_storage": {
+            "default": true
+          },
+          "security_storage": {
+            "default": true
+          }
+        }
+      },
+      "gpcOn": {
+        "gpc": true,
+        "gtag": false,
+        "dataLayer": [],
+        "pushedAs": [],
+        "ics": {
+          "ad_storage": {
+            "default": false,
+            "update": false
+          },
+          "analytics_storage": {
+            "default": false,
+            "update": false
+          },
+          "ad_user_data": {
+            "default": false,
+            "update": false
+          },
+          "ad_personalization": {
+            "default": false,
+            "update": false
+          },
+          "functionality_storage": {
+            "default": false,
+            "update": false
+          },
+          "personalization_storage": {
+            "default": false,
+            "update": false
+          },
+          "security_storage": {
+            "default": false,
+            "update": false
+          }
+        }
+      }
+    },
+    "didomi": {
+      "url": "https://www.didomi.io/",
+      "gpcOff": {
+        "gpc": false,
+        "gtag": true,
+        "dataLayer": [
+          [
+            "consent",
+            "default",
+            {
+              "ad_storage": "denied",
+              "analytics_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied",
+              "functionality_storage": "denied",
+              "personalization_storage": "denied",
+              "security_storage": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": {
+          "ad_storage": {
+            "default": false
+          },
+          "analytics_storage": {
+            "default": false
+          },
+          "ad_user_data": {
+            "default": false
+          },
+          "ad_personalization": {
+            "default": false
+          },
+          "functionality_storage": {
+            "default": false
+          },
+          "personalization_storage": {
+            "default": false
+          },
+          "security_storage": {
+            "default": true
+          }
+        }
+      },
+      "gpcOn": {
+        "gpc": true,
+        "gtag": true,
+        "dataLayer": [
+          [
+            "consent",
+            "default",
+            {
+              "ad_storage": "denied",
+              "analytics_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied",
+              "functionality_storage": "denied",
+              "personalization_storage": "denied",
+              "security_storage": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": {
+          "ad_storage": {
+            "default": false
+          },
+          "analytics_storage": {
+            "default": false
+          },
+          "ad_user_data": {
+            "default": false
+          },
+          "ad_personalization": {
+            "default": false
+          },
+          "functionality_storage": {
+            "default": false
+          },
+          "personalization_storage": {
+            "default": false
+          },
+          "security_storage": {
+            "default": true
+          }
+        }
+      }
+    },
+    "iubenda": {
+      "url": "https://www.iubenda.com/en/",
+      "gpcOff": {
+        "gpc": false,
+        "gtag": true,
+        "dataLayer": [
+          [
+            "consent",
+            "default",
+            {
+              "ad_storage": "granted",
+              "analytics_storage": "granted",
+              "ad_user_data": "granted",
+              "ad_personalization": "granted",
+              "functionality_storage": "granted",
+              "personalization_storage": "granted",
+              "security_storage": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": null
+      },
+      "gpcOn": {
+        "gpc": true,
+        "gtag": true,
+        "dataLayer": [
+          [
+            "consent",
+            "default",
+            {
+              "ad_storage": "denied",
+              "analytics_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied",
+              "functionality_storage": "granted",
+              "personalization_storage": "granted",
+              "security_storage": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": null
+      }
+    },
+    "ketch": {
+      "url": "https://www.ketch.com/",
+      "gpcOff": {
+        "gpc": false,
+        "gtag": true,
+        "dataLayer": [],
+        "pushedAs": [],
+        "ics": {
+          "ad_storage": {
+            "default": true
+          },
+          "analytics_storage": {
+            "default": true
+          },
+          "ad_user_data": {
+            "default": true
+          },
+          "ad_personalization": {
+            "default": true
+          },
+          "functionality_storage": {
+            "default": true
+          },
+          "personalization_storage": {
+            "default": true
+          },
+          "security_storage": {
+            "default": true
+          }
+        }
+      },
+      "gpcOn": {
+        "gpc": true,
+        "gtag": true,
+        "dataLayer": [],
+        "pushedAs": [],
+        "ics": {
+          "ad_storage": {
+            "default": false
+          },
+          "analytics_storage": {
+            "default": false
+          },
+          "ad_user_data": {
+            "default": false
+          },
+          "ad_personalization": {
+            "default": false
+          },
+          "functionality_storage": {
+            "default": true
+          },
+          "personalization_storage": {
+            "default": false
+          },
+          "security_storage": {
+            "default": true
+          }
+        }
+      }
+    },
+    "onetrust": {
+      "url": "https://www.onetrust.com/",
+      "gpcOff": {
+        "gpc": false,
+        "gtag": true,
+        "dataLayer": [],
+        "pushedAs": [],
+        "ics": {
+          "ad_storage": {},
+          "analytics_storage": {},
+          "ad_user_data": {},
+          "ad_personalization": {}
+        }
+      },
+      "gpcOn": {
+        "gpc": true,
+        "gtag": true,
+        "dataLayer": [],
+        "pushedAs": [],
+        "ics": null
+      }
+    },
+    "osano": {
+      "url": "https://www.osano.com/",
+      "gpcOff": {
+        "gpc": false,
+        "gtag": true,
+        "dataLayer": [
+          [
+            "consent",
+            "default",
+            {
+              "ad_storage": "denied",
+              "analytics_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied",
+              "functionality_storage": "granted",
+              "personalization_storage": "denied",
+              "security_storage": "granted",
+              "wait_for_update": 500
+            }
+          ],
+          [
+            "consent",
+            "update",
+            {
+              "ad_storage": "granted",
+              "analytics_storage": "granted",
+              "ad_user_data": "granted",
+              "ad_personalization": "granted",
+              "functionality_storage": "granted",
+              "personalization_storage": "granted",
+              "security_storage": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": null
+      },
+      "gpcOn": {
+        "gpc": true,
+        "gtag": true,
+        "dataLayer": [
+          [
+            "consent",
+            "default",
+            {
+              "ad_storage": "denied",
+              "analytics_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied",
+              "functionality_storage": "granted",
+              "personalization_storage": "denied",
+              "security_storage": "granted",
+              "wait_for_update": 500
+            }
+          ],
+          [
+            "consent",
+            "update",
+            {
+              "ad_storage": "denied",
+              "analytics_storage": "granted",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied",
+              "functionality_storage": "granted",
+              "personalization_storage": "granted",
+              "security_storage": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": null
+      }
+    },
+    "termly": {
+      "url": "https://termly.io/",
+      "gpcOff": {
+        "gpc": false,
+        "gtag": false,
+        "dataLayer": [
+          [
+            "consent",
+            "default",
+            {
+              "ad_storage": "denied",
+              "analytics_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied",
+              "functionality_storage": "denied",
+              "personalization_storage": "denied",
+              "security_storage": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": {
+          "ad_storage": {
+            "default": false,
+            "update": true
+          },
+          "analytics_storage": {
+            "default": false,
+            "update": true
+          },
+          "ad_user_data": {
+            "default": false,
+            "update": true
+          },
+          "ad_personalization": {
+            "default": false,
+            "update": true
+          },
+          "functionality_storage": {
+            "default": false,
+            "update": true
+          },
+          "personalization_storage": {
+            "default": false,
+            "update": true
+          },
+          "security_storage": {
+            "default": true,
+            "update": true
+          }
+        }
+      },
+      "gpcOn": {
+        "gpc": true,
+        "gtag": false,
+        "dataLayer": [
+          [
+            "consent",
+            "default",
+            {
+              "ad_storage": "denied",
+              "analytics_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied",
+              "functionality_storage": "denied",
+              "personalization_storage": "denied",
+              "security_storage": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": {
+          "ad_storage": {
+            "default": false,
+            "update": false
+          },
+          "analytics_storage": {
+            "default": false,
+            "update": false
+          },
+          "ad_user_data": {
+            "default": false,
+            "update": false
+          },
+          "ad_personalization": {
+            "default": false,
+            "update": false
+          },
+          "functionality_storage": {
+            "default": false,
+            "update": false
+          },
+          "personalization_storage": {
+            "default": false,
+            "update": false
+          },
+          "security_storage": {
+            "default": true,
+            "update": true
+          }
+        }
+      }
+    },
+    "transcend": {
+      "url": "https://transcend.io/",
+      "gpcOff": {
+        "gpc": false,
+        "gtag": true,
+        "dataLayer": [
+          [
+            "consent",
+            "default",
+            {
+              "ad_storage": "granted",
+              "analytics_storage": "granted",
+              "ad_user_data": "granted",
+              "ad_personalization": "granted",
+              "functionality_storage": "granted",
+              "personalization_storage": "granted",
+              "security_storage": "granted"
+            }
+          ],
+          [
+            "consent",
+            "default",
+            {
+              "ad_storage": "granted",
+              "analytics_storage": "granted",
+              "ad_user_data": "granted",
+              "ad_personalization": "granted",
+              "wait_for_update": 0
+            }
+          ],
+          [
+            "consent",
+            "update",
+            {}
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": {
+          "ad_storage": {
+            "default": true
+          },
+          "analytics_storage": {
+            "default": true
+          },
+          "ad_user_data": {
+            "default": true
+          },
+          "ad_personalization": {
+            "default": true
+          },
+          "functionality_storage": {
+            "default": true
+          },
+          "personalization_storage": {
+            "default": true
+          },
+          "security_storage": {
+            "default": true
+          }
+        }
+      },
+      "gpcOn": {
+        "gpc": true,
+        "gtag": true,
+        "dataLayer": [
+          [
+            "consent",
+            "default",
+            {
+              "ad_storage": "granted",
+              "analytics_storage": "granted",
+              "ad_user_data": "granted",
+              "ad_personalization": "granted",
+              "functionality_storage": "granted",
+              "personalization_storage": "granted",
+              "security_storage": "granted"
+            }
+          ],
+          [
+            "consent",
+            "default",
+            {
+              "ad_storage": "granted",
+              "analytics_storage": "granted",
+              "ad_user_data": "granted",
+              "ad_personalization": "granted",
+              "wait_for_update": 0
+            }
+          ],
+          [
+            "consent",
+            "update",
+            {}
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": {
+          "ad_storage": {
+            "default": true
+          },
+          "analytics_storage": {
+            "default": true
+          },
+          "ad_user_data": {
+            "default": true
+          },
+          "ad_personalization": {
+            "default": true
+          },
+          "functionality_storage": {
+            "default": true
+          },
+          "personalization_storage": {
+            "default": true
+          },
+          "security_storage": {
+            "default": true
+          }
+        }
+      }
+    },
+    "usercentrics": {
+      "url": "https://usercentrics.com/us/",
+      "gpcOff": {
+        "gpc": false,
+        "gtag": false,
+        "dataLayer": [
+          [
+            "consent",
+            "update",
+            {
+              "ad_storage": "granted",
+              "analytics_storage": "granted",
+              "ad_user_data": "granted",
+              "ad_personalization": "granted"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": {
+          "ad_storage": {
+            "default": false,
+            "update": true
+          },
+          "analytics_storage": {
+            "default": false,
+            "update": true
+          },
+          "ad_user_data": {
+            "default": false,
+            "update": true
+          },
+          "ad_personalization": {
+            "default": false,
+            "update": true
+          },
+          "functionality_storage": {
+            "default": false
+          },
+          "personalization_storage": {
+            "default": false
+          },
+          "security_storage": {
+            "default": true
+          }
+        }
+      },
+      "gpcOn": {
+        "gpc": true,
+        "gtag": false,
+        "dataLayer": [
+          [
+            "consent",
+            "update",
+            {
+              "ad_storage": "denied",
+              "analytics_storage": "denied",
+              "ad_user_data": "denied",
+              "ad_personalization": "denied"
+            }
+          ]
+        ],
+        "pushedAs": [
+          "arguments"
+        ],
+        "ics": {
+          "ad_storage": {
+            "default": false,
+            "update": false
+          },
+          "analytics_storage": {
+            "default": false,
+            "update": false
+          },
+          "ad_user_data": {
+            "default": false,
+            "update": false
+          },
+          "ad_personalization": {
+            "default": false,
+            "update": false
+          },
+          "functionality_storage": {
+            "default": false
+          },
+          "personalization_storage": {
+            "default": false
+          },
+          "security_storage": {
+            "default": true
+          }
+        }
+      }
+    }
+  }
+}

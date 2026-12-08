@@ -48,7 +48,7 @@ async function pageCmp(win) {
   const out = { adapter: id, name: (d.ids && d.ids.vendorName) || S.adapters[id].name, found: d.found, ready: d.ready, via: d.via, scriptUrl: d.scriptUrl, ids: d.ids, state: null, iab: null };
   if (d.ready) out.state = await S.adapters[id].readState(win);
   if (det.iab.via === "IAB API") {
-    const s = id === "iab" ? out.state : await S.adapters.iab.readState(win);
+    const s = id === "iab" && out.state ? out.state : await S.adapters.iab.readState(win);
     out.iab = s ? s.extra : null;
   }
   return out;
@@ -57,7 +57,7 @@ const fetcher = (map) => async (url) => {
   if (!(url in map)) throw new Error(`unexpected fetch ${url}`);
   return JSON.parse(JSON.stringify(map[url]));
 };
-async function record({ win, url, hosts, fetchMap = {}, probes = {}, final = true, gpc = false, usp = null, withInventory = true, jar, cookies = {}, failedScripts }) {
+async function record({ win, url, hosts, fetchMap = {}, probes = {}, final = true, gpc = false, usp = null, withInventory = true, jar, cookies = {}, failedScripts, consentMode }) {
   const cmp = await pageCmp(win);
   const host = new URL(url).hostname;
   let inv = null;
@@ -65,7 +65,7 @@ async function record({ win, url, hosts, fetchMap = {}, probes = {}, final = tru
     const inventory = await S.adapters[cmp.adapter].readInventory(win, fetcher(fetchMap));
     if (inventory) inv = { ts: Date.now(), adapter: cmp.adapter, ids: cmp.ids, inventory: JSON.parse(JSON.stringify(inventory)) };
   }
-  const snap = { url, origin: new URL(url).origin, host, ts: Date.now(), elapsed: 15000, final, page: { gpc, usp, gpp: null, cmp }, probes, failedScripts, resources: F.agg(hosts), jar, cookies };
+  const snap = { url, origin: new URL(url).origin, host, ts: Date.now(), elapsed: 15000, final, page: { gpc, usp, gpp: null, cmp, ...(consentMode !== undefined ? { consentMode } : {}) }, probes, failedScripts, resources: F.agg(hosts), jar, cookies };
   return B.buildRecord(snap, { status: 404, gpc: null }, inv, null);
 }
 const counts = (rec) => Object.fromEntries(rec.buckets.map((b) => [b.bucket, b.categories.reduce((a, c) => a + c.declared.count, 0)]));
@@ -1341,6 +1341,290 @@ const bgSnap = (url, cmp = null) => ({
     assert.equal(B.buildRecord(old, null, null, null).gpcSent, true);
     old.page.gpc = false;
     assert.equal(B.buildRecord(old, null, null, null).result.status, "off");
+  });
+
+
+  // ---------------- Google Consent Mode ----------------
+  await test("Consent Mode from each vendor site's own capture, GPC on and off (dataLayer first, google_tag_data only when it has nothing)", () => {
+    const line = (site, gpc) => {
+      const cm = A.consentMode(F.cmRaw(site, { gpc }));
+      return cm ? `${cm.source}: ${cm.line}` : "none";
+    };
+    const want = {
+      cookiebot: ["dataLayer: ads denied, analytics denied (updated)", "dataLayer: ads granted, analytics granted (updated)"],
+      cookieyes: ["dataLayer: ads denied, analytics denied (updated)", "dataLayer: ads denied, analytics denied (updated)"],
+      datagrail: ["google_tag_data: ads denied, analytics denied (updated)", "google_tag_data: ads granted, analytics granted (default only)"],
+      didomi: ["dataLayer: ads denied, analytics denied (default only)", "dataLayer: ads denied, analytics denied (default only)"],
+      iubenda: ["dataLayer: ads denied, analytics denied (default only)", "dataLayer: ads granted, analytics granted (default only)"],
+      ketch: ["google_tag_data: ads denied, analytics denied (default only)", "google_tag_data: ads granted, analytics granted (default only)"],
+      onetrust: ["none", "none"],
+      osano: ["dataLayer: ads denied, analytics granted (updated)", "dataLayer: ads granted, analytics granted (updated)"],
+      termly: ["dataLayer: ads denied, analytics denied (default only)", "dataLayer: ads denied, analytics denied (default only)"],
+      transcend: ["dataLayer: ads granted, analytics granted (default only)", "dataLayer: ads granted, analytics granted (default only)"],
+      usercentrics: ["dataLayer: ads denied, analytics denied (updated)", "dataLayer: ads granted, analytics granted (updated)"],
+    };
+    for (const [site, [on, off]] of Object.entries(want)) {
+      assert.equal(line(site, true), on, `${site} GPC on`);
+      assert.equal(line(site, false), off, `${site} GPC off`);
+    }
+  });
+
+  await test("Consent Mode details: osano.com default then update, cookiebot.com update with no dataLayer default, datagrail.io labelled undocumented", () => {
+    const os = A.consentMode(F.cmRaw("osano", { gpc: true }));
+    assert.deepEqual(os.keys.analytics_storage, { default: "denied", regions: [], update: "granted", value: "granted" });
+    assert.deepEqual([os.defaults, os.updates, os.undocumented], [1, 1, false]);
+    // The default was set through Google Tag Manager, not the dataLayer; the dataLayer still has the update, so it is the source.
+    const cb = A.consentMode(F.cmRaw("cookiebot", { gpc: true }));
+    assert.deepEqual(cb.keys.ad_storage, { default: null, regions: [], update: "denied", value: "denied" });
+    const dg = A.consentMode(F.cmRaw("datagrail", { gpc: true }));
+    assert.equal(dg.undocumented, true);
+    assert.ok(!("dg-category-marketing" in dg.keys), "only Consent Mode keys");
+  });
+
+  await test("transcend.io, GPC on: Transcend recorded the opt-out, Consent Mode ad keys still granted -> warn finding, status unchanged", async () => {
+    const consentMode = F.cmRaw("transcend", { gpc: true });
+    const rec = await record({ win: F.transcendWindow({ gpc: true }), url: TR_URL, hosts: F.TR_HOSTS_GPC, fetchMap: trFetch, gpc: true, consentMode });
+    assert.equal(rec.result.gpcStatus, "recorded");
+    assert.equal(rec.result.status, "recorded", "shown, not scored");
+    const f = rec.findings.find((x) => x.code === "consent_mode_granted");
+    assert.ok(f, JSON.stringify(rec.findings));
+    assert.equal(f.level, "warn");
+    assert.equal(f.text, "GPC was sent and Transcend ran, but Google Consent Mode still has ad_storage, ad_user_data, ad_personalization granted by default, with no update (dataLayer). Shown only; it doesn't change the GPC result.");
+    assert.equal(rec.consentMode.line, "ads granted, analytics granted (default only)");
+    // The same record without Consent Mode scores the same.
+    const plain = await record({ win: F.transcendWindow({ gpc: true }), url: TR_URL, hosts: F.TR_HOSTS_GPC, fetchMap: trFetch, gpc: true });
+    assert.deepEqual([plain.result.status, plain.result.evidence], [rec.result.status, rec.result.evidence]);
+  });
+
+  await test("Consent Mode finding only with GPC sent and the CMP running: not with GPC off, not with the CMP blocked, not when ads are denied", async () => {
+    const off = await record({ win: F.transcendWindow(), url: TR_URL, hosts: F.TR_HOSTS, fetchMap: trFetch, consentMode: F.cmRaw("transcend", { gpc: false }) });
+    assert.ok(!off.findings.some((x) => x.code === "consent_mode_granted"));
+    assert.ok(off.consentMode, "still shown with GPC off");
+    const blocked = await record({ win: F.transcendBlockedWindow(), url: TR_URL, hosts: F.TR_HOSTS, gpc: true, probes: { [F.TR_SCRIPT]: { page: "fail", ext: "fail" } }, consentMode: F.cmRaw("transcend", { gpc: true }) });
+    assert.equal(blocked.cmp.status, "blocked");
+    assert.ok(!blocked.findings.some((x) => x.code === "consent_mode_granted"));
+    const os = await record({ win: F.osanoWindow(), url: "https://www.osano.com/", hosts: F.OSANO_HOSTS, gpc: true, consentMode: F.cmRaw("osano", { gpc: true }), withInventory: false });
+    assert.equal(os.cmp.status, "detected");
+    assert.ok(!os.findings.some((x) => x.code === "consent_mode_granted"), "ads denied after the update");
+  });
+
+  await test("Consent Mode: no Consent Mode, records from before 1.2.0, and page values that aren't Consent Mode", () => {
+    assert.equal(A.consentMode(F.cmRaw("onetrust", { gpc: false })), null, "onetrust.com: Google's tag loaded, never given consent");
+    assert.equal(A.consentMode(null), null);
+    assert.equal(A.consentMode({ entries: [] }), null);
+    // Junk from the page: unknown commands, non-string values, keys that aren't Consent Mode.
+    const cm = A.consentMode({ source: "dataLayer", dataLayer: "dataLayer", entries: [
+      { command: "set", ad_storage: "granted" },
+      { command: "default", ad_storage: true, analytics_storage: "denied", social_storage: "granted", region: "US" },
+      "x", null,
+    ] });
+    assert.deepEqual(Object.keys(cm.keys), ["analytics_storage"]);
+    assert.equal(cm.keys.analytics_storage.default, "denied", "a region that isn't a list is ignored, not applied");
+    const old = bgSnap("https://www.example.com/");
+    const rec = B.buildRecord(old, null, null, null);
+    assert.equal(rec.consentMode, null);
+    assert.ok(!A.toCsv(rec).includes("consent_mode"));
+  });
+
+  await test("Pi-hole on (Google's tag hosts blocked), vendor sites' own captures: what is still readable", () => {
+    const line = (site) => {
+      const cm = A.consentMode(F.cmRaw(site, { gpc: true, blocked: true }));
+      return cm ? `${cm.source}: ${cm.line}` : "none";
+    };
+    // DataGrail is added by Google Tag Manager, so with GTM blocked there is nothing at all.
+    assert.equal(line("datagrail"), "none");
+    // Osano's update never came; only the inline default is left.
+    assert.equal(line("osano"), "dataLayer: ads denied, analytics denied (default only)");
+    // Google's tag still ran on Ketch's site (from a host Pi-hole doesn't block).
+    assert.equal(line("ketch"), "google_tag_data: ads denied, analytics denied (default only)");
+    assert.equal(line("transcend"), "dataLayer: ads granted, analytics granted (default only)");
+  });
+
+  await test("Consent Mode granted but Google's tag script failed to load: info, not a warning (transcend.io with Pi-hole on; failed tag URL from the open-network page)", async () => {
+    const consentMode = F.cmRaw("transcend", { gpc: true, blocked: true });
+    const failedScripts = ["https://www.googletagmanager.com/gtag/js?id=AW-803277969"];
+    const rec = await record({ win: F.transcendWindow({ gpc: true }), url: TR_URL, hosts: F.TR_HOSTS_GPC, fetchMap: trFetch, gpc: true, consentMode, failedScripts });
+    assert.ok(!rec.findings.some((x) => x.code === "consent_mode_granted"));
+    const f = rec.findings.find((x) => x.code === "consent_mode_granted_tag_blocked");
+    assert.equal(f.level, "info");
+    assert.match(f.text, /Google's tag script failed to load on this page, so nothing read it/);
+    // No failed Google script (the tag was never added): the warning stands.
+    const plain = await record({ win: F.transcendWindow({ gpc: true }), url: TR_URL, hosts: F.TR_HOSTS_GPC, fetchMap: trFetch, gpc: true, consentMode });
+    assert.ok(plain.findings.some((x) => x.code === "consent_mode_granted"));
+    // One Google script failed but Google's tag still ran (the open-network transcend.io page has its state): the warning stands.
+    const ran = await record({ win: F.transcendWindow({ gpc: true }), url: TR_URL, hosts: F.TR_HOSTS_GPC, fetchMap: trFetch, gpc: true, consentMode: F.cmRaw("transcend", { gpc: true }), failedScripts });
+    assert.equal(ran.consentMode.tagState, true);
+    assert.ok(ran.findings.some((x) => x.code === "consent_mode_granted"));
+    assert.ok(!ran.findings.some((x) => x.code === "consent_mode_granted_tag_blocked"));
+    // Records from before tagState: unknown, so no claim that nothing read it.
+    const { tagState, ...noTag } = consentMode;
+    const old = await record({ win: F.transcendWindow({ gpc: true }), url: TR_URL, hosts: F.TR_HOSTS_GPC, fetchMap: trFetch, gpc: true, consentMode: noTag, failedScripts });
+    assert.ok(old.findings.some((x) => x.code === "consent_mode_granted"));
+  });
+
+  await test("termly.io, GPC off: the dataLayer's denied default is what's shown, though Google's tag holds later 'granted' updates made outside it (documented limit)", () => {
+    const c = F.CM.termly.gpcOff;
+    assert.equal(c.ics.ad_storage.update, true, "the capture: Google's tag has ad_storage updated to granted");
+    const cm = A.consentMode(F.cmRaw("termly", { gpc: false }));
+    assert.equal(cm.source, "dataLayer");
+    assert.equal(cm.keys.ad_storage.value, "denied");
+    assert.equal(cm.tagState, true);
+  });
+
+  await test("Consent Mode: an incomplete read with nothing found is kept, with no line and no finding", () => {
+    const cm = A.consentMode({ source: "dataLayer", dataLayer: "dataLayer", entries: [], truncated: true, tagState: false });
+    assert.deepEqual([cm.truncated, Object.keys(cm.keys).length, cm.line], [true, 0, null]);
+    assert.ok(!A.findings({ cmp: { name: "Osano" }, cmpSt: "detected", consentMode: cm, gpcSent: true }).some((x) => /consent_mode/.test(x.code)));
+    assert.equal(A.consentMode({ source: "dataLayer", entries: [] }), null, "complete read, nothing found: none");
+  });
+
+  await test("Consent Mode: truncated reads are flagged", () => {
+    const cm = A.consentMode({ source: "dataLayer", truncated: true, tagState: false, entries: [{ command: "default", ad_storage: "denied" }] });
+    assert.equal(cm.truncated, true);
+    assert.equal(A.consentMode({ source: "dataLayer", truncated: "yes", entries: [{ command: "default", ad_storage: "denied" }] }).truncated, false);
+  });
+
+  await test("Consent Mode region-scoped defaults are listed as written, not resolved (synthetic: no captured site scopes by region)", () => {
+    const cm = A.consentMode({ source: "dataLayer", dataLayer: "dataLayer", entries: [
+      { command: "default", ad_storage: "granted", ad_user_data: "granted" },
+      { command: "default", ad_storage: "denied", ad_user_data: "denied", region: ["US-CA", "US-CO"] },
+    ] });
+    // The visitor's region isn't known, so a regional default that differs leaves the key unresolved, and it isn't warned about.
+    assert.deepEqual(cm.keys.ad_storage, { default: "granted", regions: [{ region: ["US-CA", "US-CO"], value: "denied" }], update: null, value: "region-dependent" });
+    assert.equal(cm.line, "ads region-dependent (default only)");
+    assert.ok(!A.findings({ cmp: { name: "Osano" }, cmpSt: "detected", consentMode: cm, gpcSent: true }).some((x) => x.code === "consent_mode_granted"));
+    const csv = A.toCsv({ url: "https://a.example/", ts: 0, gpcStatus: "off", consentMode: cm, findings: [] }).split("\r\n");
+    assert.ok(csv.some((r) => r.includes(",consent_mode,,,ad_storage,region-dependent,") && r.includes("default granted; default denied in US-CA US-CO; source dataLayer")), csv.join("\n"));
+    // An update settles it; a regional default equal to the global one changes nothing.
+    const upd = A.consentMode({ source: "dataLayer", entries: [
+      { command: "default", ad_storage: "granted" },
+      { command: "default", ad_storage: "denied", region: ["US-CA"] },
+      { command: "update", ad_storage: "granted" },
+    ] });
+    assert.equal(upd.keys.ad_storage.value, "granted");
+    const same = A.consentMode({ source: "dataLayer", entries: [{ command: "default", ad_user_data: "granted" }, { command: "default", ad_user_data: "granted", region: ["US-CA"] }] });
+    assert.equal(same.keys.ad_user_data.value, "granted");
+    const f = A.findings({ cmp: { name: "Osano" }, cmpSt: "detected", consentMode: same, gpcSent: true }).find((x) => x.code === "consent_mode_granted");
+    assert.match(f.text, /Region-specific defaults are also set/);
+  });
+
+
+  // ---------------- IAB TCF v2.2 ----------------
+  await test("TCF sourcepoint.com (France): addEventListener read, listener removed, TC string kept only as a length", async () => {
+    const { win, calls, listeners } = F.tcfWindow("sourcepoint");
+    const st = await S.adapters.iab.readState(win);
+    const d = st.extra.tcData;
+    assert.deepEqual(calls.commands, ["ping", "addEventListener", "removeEventListener"], "no getTCData");
+    assert.equal(listeners.size, 0, "listener removed");
+    assert.deepEqual(calls.removed, [1]);
+    assert.equal(d.tcString, true);
+    assert.equal(d.tcStringLength, 70);
+    assert.ok(!JSON.stringify(st).includes("CCCC"), "the TC string itself isn't kept");
+    const t = A.tcf(st.extra);
+    assert.equal(t.state, "read");
+    assert.equal(t.line, "GDPR applies, 0 of 11 purposes consented, 0 vendors consented");
+    assert.deepEqual([t.gdprApplies, t.cmpStatus, t.eventStatus, t.cmpId], [true, "loaded", "cmpuishown", 6]);
+  });
+
+  await test("TCF sirdata.com (France): legitimate interest for purposes 2, 7-11 and 3 vendors, no consents yet", async () => {
+    const { win } = F.tcfWindow("sirdata");
+    const t = A.tcf((await S.adapters.iab.readState(win)).extra);
+    assert.deepEqual(t.purposeConsents, []);
+    assert.deepEqual(t.purposeLegitimateInterests, [2, 7, 8, 9, 10, 11]);
+    assert.deepEqual([t.vendorConsents, t.vendorLegitimateInterests], [0, 3]);
+    const csv = A.toCsv({ url: "https://www.sirdata.com/", ts: 0, gpcStatus: "off", tcf: t, findings: [] }).split("\r\n");
+    assert.ok(csv.some((r) => r.includes(",tcf,,Measure advertising performance,purpose 7,no consent,") && r.endsWith("legitimate interest yes,")), csv.filter((r) => r.includes("purpose 7")).join("\n"));
+    assert.ok(csv.some((r) => r.includes(",tcf,,,summary,read,") && r.includes("vendor legitimate interests 3")));
+  });
+
+  await test("TCF stub that queues calls and never answers: ping times out, no listener queued, 'not_ready'", async () => {
+    const { win, calls } = F.tcfWindow("sourcepoint", { mode: "stub" });
+    const t0 = Date.now();
+    const st = await S.adapters.iab.readState(win);
+    assert.ok(Date.now() - t0 < 2500, "timed out like the ping");
+    assert.deepEqual(calls.queued, ["ping"], "no addEventListener left in the stub's queue");
+    const t = A.tcf(st.extra);
+    assert.equal(t.state, "not_ready");
+    assert.equal(t.line, "the CMP's TCF API never reported it was loaded");
+  });
+
+  await test("TCF answer after the timeout: reported as no answer, and the late callback removes its own listener", async () => {
+    const { win, calls, listeners } = F.tcfWindow("sourcepoint", { mode: "late", lateMs: 1800 });
+    const st = await S.adapters.iab.readState(win);
+    assert.deepEqual(st.extra.tcData, { answered: false });
+    assert.equal(A.tcf(st.extra).state, "no_answer");
+    assert.equal(listeners.size, 1, "still registered until it answers");
+    await new Promise((r) => setTimeout(r, 600));
+    assert.equal(listeners.size, 0, "removed itself on the late answer");
+    assert.deepEqual(calls.removed, [1]);
+  });
+
+  await test("TCF is shown, never scored: same GPC status with and without TC data; GPP still scores", async () => {
+    const { win } = F.tcfWindow("sirdata", { scripts: ["https://cdn.example.com/cmp.js"] });
+    const rec = await record({ win, url: "https://www.sirdata.com/", hosts: { "www.sirdata.com": 2 }, gpc: true });
+    assert.equal(rec.cmp.adapter, "iab");
+    assert.equal(rec.tcf.state, "read");
+    const plain = await record({ win: { document: F.doc([]) }, url: "https://www.sirdata.com/", hosts: { "www.sirdata.com": 2 }, gpc: true });
+    assert.equal(rec.result.gpcStatus, plain.result.gpcStatus);
+    assert.ok(!rec.result.evidence.some((e) => /TCF|TC string|purpose/i.test(e.source)));
+    assert.ok(!rec.findings.some((f) => /tcf/i.test(f.code)));
+  });
+
+  await test("TCF hostile values: getters, huge vendor maps, non-primitive fields", async () => {
+    let reads = 0;
+    const purposes = {};
+    for (let i = 1; i <= 11; i++) Object.defineProperty(purposes, i, { get: () => (reads++, i % 2 === 1) });
+    const consents = {};
+    for (let i = 1; i <= 20000; i++) consents[i] = true;
+    const win = {
+      document: F.doc([]),
+      __tcfapi(cmd, v, cb) {
+        if (cmd === "ping") return cb({ cmpStatus: "loaded", cmpId: { evil: 1 }, gdprApplies: "yes" }, true);
+        if (cmd === "addEventListener") return cb({ listenerId: { x: 1 }, gdprApplies: true, cmpStatus: "loaded", eventStatus: "x".repeat(500), tcString: "abc", publisherCC: "FRANCE", purpose: { consents: purposes, legitimateInterests: null }, vendor: { consents }, specialFeatureOptins: { 1: "true", 2: true } }, true);
+        if (cmd === "removeEventListener") return cb(true);
+      },
+    };
+    const st = await S.adapters.iab.readState(win);
+    assert.deepEqual(st.extra.tcf, { cmpId: null, cmpVersion: null, cmpStatus: "loaded", gdprApplies: null, tcfPolicyVersion: null });
+    const t = A.tcf(st.extra);
+    assert.deepEqual(t.purposeConsents, [1, 3, 5, 7, 9, 11]);
+    assert.equal(reads, 11, "each purpose read once");
+    assert.equal(t.vendorConsents, 5000, "vendor map scan is capped");
+    assert.deepEqual(t.specialFeatureOptins, [2]);
+    assert.deepEqual([t.eventStatus, t.publisherCC, t.purposeLegitimateInterests], [null, null, null]);
+  });
+
+  await test("TCF review fixes: late removal goes to the original API, parents read once, ping metadata kept on timeout, missing lists are 'unknown'", async () => {
+    // 1. The page replaces __tcfapi before the late answer: the original listener is still removed.
+    const { win, listeners } = F.tcfWindow("sourcepoint", { mode: "late", lateMs: 1700 });
+    const st = await S.adapters.iab.readState(win);
+    win.__tcfapi = () => {};
+    await new Promise((r) => setTimeout(r, 500));
+    assert.equal(listeners.size, 0, "original listener removed");
+    // 4. Timeout: cmpId and policy version still come from the ping.
+    const t = A.tcf(st.extra);
+    assert.deepEqual([t.state, t.cmpId, t.tcfPolicyVersion], ["no_answer", 6, 5]);
+    // 3. A purpose getter that throws on its second read doesn't lose the data.
+    let n = 0;
+    const tc = { listenerId: 1, gdprApplies: true, cmpStatus: "loaded", tcString: "", vendor: { consents: { 5: true } } };
+    Object.defineProperty(tc, "purpose", { get: () => { if (n++) throw new Error("second read"); return { consents: { 1: true }, legitimateInterests: {} }; } });
+    const w3 = { document: F.doc([]), __tcfapi: (cmd, v, cb) => (cmd === "ping" ? cb({ cmpStatus: "loaded" }, true) : cmd === "addEventListener" ? cb(tc, true) : cb(true)) };
+    const t3 = A.tcf((await S.adapters.iab.readState(w3)).extra);
+    assert.deepEqual([t3.state, t3.purposeConsents, t3.vendorConsents, t3.tcString], ["read", [1], 1, false]);
+    // 2. gdprApplies false with no purpose lists: "unknown", not "no".
+    const w2 = { document: F.doc([]), __tcfapi: (cmd, v, cb) => (cmd === "ping" ? cb({ cmpStatus: "loaded", gdprApplies: false }, true) : cmd === "addEventListener" ? cb({ listenerId: 2, gdprApplies: false, cmpStatus: "loaded", eventStatus: "tcloaded" }, true) : cb(true)) };
+    const t2 = A.tcf((await S.adapters.iab.readState(w2)).extra);
+    assert.equal(t2.purposeConsents, null);
+    assert.equal(t2.line, "GDPR doesn't apply");
+    const csv = A.toCsv({ url: "https://a.example/", ts: 0, gpcStatus: "off", tcf: t2, findings: [] }).split("\r\n");
+    assert.ok(csv.some((r) => r.includes(",purpose 1,unknown,") && r.includes("legitimate interest unknown")), csv.join("\n"));
+    assert.ok(csv.some((r) => r.includes(",special feature 2,unknown,")));
+    assert.equal(A.tcf({ tcf: { cmpStatus: "loaded" }, tcData: { answered: true, ok: true, gdprApplies: true } }).line, "GDPR applies, purposes unknown");
+  });
+
+  await test("TCF: none on a page without __tcfapi; a GPP-only CMP has no TCF section", async () => {
+    assert.equal(A.tcf(null), null);
+    assert.equal(A.tcf({ tcf: null, gpp: { cmpId: 1 } }), null);
   });
 
   console.log(`\n${n} passed${todos ? `, ${todos} known bugs (todo)` : ""}${process.exitCode ? ", some FAILED" : ""}`);

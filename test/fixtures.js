@@ -283,7 +283,89 @@ function uboHideGpc(w) {
 // navigator.
 const isolatedNavigator = (gpc) => ({ globalPrivacyControl: gpc });
 
+// ---------------- Google Consent Mode ----------------
+// consent-mode.json: the consent commands each CMP vendor's own site pushed to
+// its dataLayer (as gtag Arguments objects), and Google's tag's own state
+// (google_tag_data.ics.entries) for the Consent Mode keys. Captured 2026-12-08
+// in headless Firefox 161, US, GPC on and off, Pi-hole off.
+// consent-mode-blocked.json: the same sites with Pi-hole on (www.googletagmanager.com and www.google-analytics.com blocked).
+const CM = snap("consent-mode.json").sites;
+// consent-mode-blocked.json (Pi-hole on) is read on first use.
+const cmPick = (site, { gpc = true, blocked = false } = {}) => (blocked ? snap("consent-mode-blocked.json").sites : CM)[site][gpc ? "gpcOn" : "gpcOff"];
+
+// What page.js readConsentMode() returns for a captured site: the dataLayer
+// commands, else the google_tag_data fallback. (Integration tests run page.js
+// itself on cmSetup pages; this is for unit tests of analyze.js.)
+function cmRaw(site, opts) {
+  const c = cmPick(site, opts);
+  const entries = c.dataLayer.map(([, command, p]) => ({ command, ...JSON.parse(JSON.stringify(p)) }));
+  if (entries.length) return { source: "dataLayer", undocumented: false, dataLayer: "dataLayer", entries, truncated: false, tagState: !!c.ics };
+  if (!c.ics) return null;
+  const g = (v) => (v === true ? "granted" : v === false ? "denied" : undefined);
+  const def = {}, upd = {};
+  for (const [k, e] of Object.entries(c.ics)) {
+    if (g(e.default)) def[k] = g(e.default);
+    if (g(e.update)) upd[k] = g(e.update);
+  }
+  const out = [];
+  if (Object.keys(def).length) out.push({ command: "default", ...def });
+  if (Object.keys(upd).length) out.push({ command: "update", ...upd });
+  return out.length ? { source: "google_tag_data", undocumented: true, dataLayer: null, entries: out, truncated: false, tagState: true } : null;
+}
+
+// Sets up a jsdom window the way the captured page left it: gtag() pushing
+// Arguments objects to window.dataLayer, and google_tag_data.ics when the tag ran.
+function cmSetup(site, opts) {
+  const c = cmPick(site, opts);
+  return (w) => {
+    w.eval("window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); }");
+    for (const args of c.dataLayer) w.gtag(...JSON.parse(JSON.stringify(args)));
+    if (c.ics) w.google_tag_data = { ics: { entries: JSON.parse(JSON.stringify(c.ics)), active: true } };
+  };
+}
+
+// ---------------- IAB TCF v2.2 ----------------
+// tcf.json: the __tcfapi ping and first addEventListener answer on CMP vendors'
+// own sites, captured from France (VPN). The TC string wasn't kept, only its
+// length, so the rebuilt event carries a placeholder string of that length.
+const TCF = snap("tcf.json");
+// mode "normal": answers as captured. "stub": a stub that queues every call and
+// never answers. "late": ping says loaded, but the event comes after lateMs.
+// Returns { win, calls }: calls logs each command and each removed listenerId.
+function tcfWindow(site, { gpc = true, mode = "normal", lateMs = 2000, scripts = [] } = {}) {
+  const c = TCF.sites[site][gpc ? "gpcOn" : "gpcOff"];
+  const calls = { commands: [], removed: [], queued: [] };
+  const listeners = new Map();
+  let next = 1;
+  const event = () => {
+    const { vendorConsentIds, vendorLIIds, tcStringLength, ...rest } = JSON.parse(JSON.stringify(c.event));
+    const flags = (list) => Object.fromEntries((list || []).map((id) => [id, true]));
+    return { ...rest, tcString: typeof tcStringLength === "number" ? "C".repeat(tcStringLength) : "", vendor: { consents: flags(vendorConsentIds), legitimateInterests: flags(vendorLIIds) } };
+  };
+  const win = {
+    document: doc(scripts.map((src) => ({ src }))),
+    __tcfapi(cmd, v, cb, param) {
+      calls.commands.push(cmd);
+      if (mode === "stub") return calls.queued.push(cmd);
+      if (cmd === "ping") return cb(JSON.parse(JSON.stringify(c.ping)), true);
+      if (cmd === "addEventListener") {
+        const id = next++;
+        listeners.set(id, cb);
+        const fire = () => listeners.has(id) && cb({ ...event(), listenerId: id }, true);
+        return mode === "late" ? setTimeout(fire, lateMs) : fire();
+      }
+      if (cmd === "removeEventListener") {
+        calls.removed.push(param);
+        return cb(listeners.delete(param));
+      }
+    },
+  };
+  return { win, calls, listeners };
+}
+
 module.exports = {
+  TCF, tcfWindow,
+  CM, cmRaw, cmSetup,
   doc, agg, hostCounts, uboHideGpc, isolatedNavigator,
   datagrailWindow, DG_METADATA, DG_METADATA_URL, DG_HOSTS, DG_SCRIPT, DG_GTM_BLOCKED, datagrailGtmBlockedWindow,
   onetrustWindow, onetrustBlockedWindow, onetrustDomainData, OT_HOSTS, OT_STUB, OT_DOMAIN_SCRIPT,
