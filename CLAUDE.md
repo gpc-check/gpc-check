@@ -50,6 +50,19 @@ No output = in sync. Use `cmp` for single files.
 - If a Firefox fix also applies to Safari, list it separately and ask before touching `extension/`.
 - Loaded unsigned via `about:debugging`.
 
+## Before submitting to Firefox (AMO) or Apple
+
+Review everything since the last release tag (`git diff <last tag>..HEAD`) and report the results to the maintainer before they submit. Do this unasked whenever a submission, release or version bump comes up.
+
+- Every doc claim matches the code: the READMEs (statuses table, badge colours, "GPC signals checked", CMP adapters), the privacy policy in `docs/`, and the store notes. Check them against `analyze.js`, `background.js` and `adapter-*.js`.
+- The version is the same everywhere it's set: `extension/manifest.json`, `VERSION` in `extension/background.js` (outside the `BUNDLE` markers), `extension/README.md`, `tools/firefox/manifest.json` and `README.md`, `package.json`, `package-lock.json`, root `README.md`. The maintainer sets the Xcode version.
+- The full build and test sequence above passes, integration tests included (Node 22.19 or later).
+- `diff -rq extension "xcode/GPC Check/GPC Check Extension/Resources"` prints nothing, and `firefox/` is rebuilt from the current `extension/`.
+- No personal details, absolute local paths or secrets in the diff.
+- Say plainly what was not checked.
+
+Review your own edits against the code before reporting them as done.
+
 ## Conventions
 
 - Plain JS, no framework, no runtime dependencies. Dev dependency is jsdom only.
