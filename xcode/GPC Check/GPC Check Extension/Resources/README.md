@@ -96,5 +96,6 @@ The Xcode project already exists at `xcode/GPC Check/` in this repo. Do not re-r
 - "Declared" is the CMP's own list. A vendor can be declared under a different domain than the one it loads from.
 - The tracker list and the suffix list are short and built in; they are not EasyList or the Public Suffix List.
 - OneTrust category IDs vary by site; C0001 to C0005 use the default mapping, anything else is mapped by its label.
-- Not in this version: a fired-while-off timeline, Google Consent Mode, and inventories for TrustArc, Cookiebot, Usercentrics and Didomi.
+- Not in this version: a fired-while-off timeline, and inventories for TrustArc, Cookiebot, Usercentrics and Didomi.
+- Google Consent Mode is read from the data layer's consent commands (or, failing that, Google's undocumented tag state). A CMP that changes consent another way, such as a Google Tag Manager template, isn't reflected.
 - The page can see and spoof the postMessage channel. Acceptable for a diagnostic tool, not for evidence in a dispute.
