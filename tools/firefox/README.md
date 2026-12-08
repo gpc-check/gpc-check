@@ -51,17 +51,18 @@ Unchanged (standard APIs Firefox 140 supports; covered by the jsdom tests and ch
 
 | Badge | Status | Rule |
 |---|---|---|
-| OFF | GPC is off | `navigator.globalPrivacyControl` is not `true` |
+| OFF | GPC is off | `navigator.globalPrivacyControl` is not `true` in the page, and the extension's own content script doesn't read `true` either |
+| HID | GPC hidden from page | The browser has GPC on (the content script reads `true`; if it can't read it, the page's property was replaced), but the page doesn't see `true`, typically because another extension replaced the property. Overrides every other status; the CMP's state is not judged |
 | ✓ | Opt-out recorded | At least one opted-out signal and no not-opted-out signal |
 | ✕ | Opt-out not recorded | At least one not-opted-out signal and no opted-out signal |
 | ! | Mixed signals | Both kinds present |
 | D | Declared only | No consent state, but `/.well-known/gpc.json` says `"gpc": true` |
 | ? | No response detected | No consent state, no declaration |
-| BLK | CMP blocked | CMP script tag on the page, its global never appears, and requesting the same URL fails. Overrides every other status |
+| BLK | CMP blocked | CMP script tag on the page, its global never appears, and requesting the same URL fails; or the page refers to a CMP (e.g. DataGrail added by Google Tag Manager) whose script never loads while a script on the page failed. Overrides every status except HID |
 | 0 | No CMP | GPC sent, no CMP found after 15 s, at least one known tracker host loaded. Replaces "No response detected" only |
 | … | Couldn't read page | Page script didn't respond |
 
-Badge colors: `#137333` recorded, `#C5221F` not recorded, `#C2410C` mixed, `#1A73E8` declared, `#B06000` no response, `#5E35B1` CMP blocked, `#A50E0E` No CMP, `#6E6E73` off/unknown.
+Badge colors: `#137333` recorded, `#C5221F` not recorded, `#C2410C` mixed, `#1A73E8` declared, `#B06000` no response, `#5E35B1` CMP blocked, `#A50E0E` No CMP, `#AD1457` GPC hidden, `#6E6E73` off/unknown.
 
 GPC signals checked: US Privacy string (`__uspapi` or `usprivacy` cookie, 3rd char), GPP parsed sections or decoded string (`SaleOptOut`, `SharingOptOut`, `TargetedAdvertisingOptOut`: 1 = opted out, 2 = not), OneTrust `OptanonConsent` (`isGpcEnabled`, `groups`), `OTGPPConsent`, `OneTrustWPCCPAGoogleOptOut`, DataGrail's own record (`getConsentPreferences().action` is `"GPC"`), and `/.well-known/gpc.json`. Only `isGpcEnabled` and the DataGrail record count as the CMP's own opt-out record; OneTrust `groups` are shown, not scored. Osano, TrustArc, Cookiebot, Usercentrics, Didomi and other IAB catch-all CMPs keep no GPC record that GPC Check reads, so they show up only through the US Privacy or GPP strings they publish.
 
