@@ -61,6 +61,8 @@
     };
   }
 
+  const bool = (v) => (typeof v === "boolean" ? v : null);
+
   async function readState(win) {
     const a = apiOf(win);
     if (!a) return null;
@@ -79,6 +81,9 @@
       // s, sh and adv to false, the same as a user's opt-out (checked live).
       gpcApplied: null,
       extra: {
+        // US opt-outs: false = opted out of sale (s), sharing (sh), targeted ads (adv).
+        usOptOuts: S.safe(() => ({ s: bool(p.s), sh: bool(p.sh), adv: bool(p.adv) }), null),
+        ccpaApplies: ccpa,
         ccpaOptedOut: flag("isCcpaOptedOut"),
         preferenceExpressed: flag("isPreferenceExpressed"),
       },
