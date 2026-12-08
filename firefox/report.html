@@ -62,6 +62,10 @@
     .offload .sub { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
     .offload table { font-size: 13px; }
     .offload tr.shared td { color: var(--muted); }
+    .cm { margin: 20px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; }
+    .cm h2 { font-size: 15px; margin: 0 0 4px; }
+    .cm .sub { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
+    .cm table { font-size: 13px; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -72,6 +76,8 @@
     <div class="meta" id="meta"></div>
     <ul class="findings" id="findings"></ul>
     <section id="offload" class="offload" hidden></section>
+    <section id="consent-mode" class="cm" hidden></section>
+    <section id="tcf" class="cm" hidden></section>
     <nav role="tablist">
       <button role="tab" data-tab="categories" aria-selected="true">Categories</button>
       <button role="tab" data-tab="hosts" aria-selected="false">Loaded hosts</button>

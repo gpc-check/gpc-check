@@ -154,6 +154,13 @@ function render(record, tab) {
     else main.append(el("p", { class: "empty" }, noInventoryText(record)));
   }
 
+  // Google Consent Mode: one line, shown not scored.
+  // Says where it came from: dataLayer commands don't include changes made another way.
+  const cm = record.consentMode;
+  if (cm && cm.line) main.append(el("p", { class: "summary meaning" }, `Google Consent Mode, ${cm.undocumented ? "from Google's tag (undocumented)" : "from the dataLayer"}: ${cm.line}.`));
+  // IAB TCF (EU): one line, shown not scored.
+  if (record.tcf && record.tcf.line) main.append(el("p", { class: "summary meaning" }, `IAB TCF: ${record.tcf.line}.`));
+
   const notable = (record.findings || []).filter((f) => f.level !== "info" && f.code !== "cmp_blocked" && f.code !== "gpc_hidden");
   if (notable.length) {
     main.append(el("h2", {}, "Findings"));

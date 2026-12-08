@@ -68,6 +68,7 @@ globalThis.fetch = async (url) => {
   return { ok: true, status: 200, json: async () => ({}), text: async () => "" };
 };
 require(path.join(EXT, "background.js"));
+const A = require(path.join(EXT, "analyze.js"));
 
 // ---------------- a page with the content script ----------------
 // Extension files are served from disk; site scripts come back empty (the
@@ -200,6 +201,115 @@ tabs[10] = { url: "https://www.example.com/", scripts: [], hosts: { "www.example
 tabs[11] = { url: "https://www.example.com/", scripts: [], hosts: { "www.example.com": 3 }, isolatedGpc: false,
   setup: (w) => Object.defineProperty(w.Navigator.prototype, "globalPrivacyControl", { configurable: true, get: () => false }) };
 
+// ---------------- Google Consent Mode ----------------
+// Pages set up from the vendor sites' own captures (test/snapshots/consent-mode.json):
+// gtag() pushing Arguments objects, and google_tag_data where Google's tag ran.
+const gpcOn = (w) => Object.defineProperty(w.navigator, "globalPrivacyControl", { value: true });
+// transcend.io, GPC on: Transcend records the opt-out, Consent Mode ad keys stay granted.
+tabs[14] = { url: "https://transcend.io/", scripts: [{ src: F.TR_SCRIPT }], hosts: F.TR_HOSTS_GPC,
+  setup: (w) => {
+    gpcOn(w);
+    F.cmSetup("transcend", { gpc: true })(w);
+    later(500, () => (w.airgap = F.transcendWindow({ gpc: true }).airgap));
+  } };
+// osano.com, GPC on: default then update, ads denied.
+tabs[15] = { url: OS, scripts: osanoScripts, hosts: F.OSANO_HOSTS,
+  setup: (w) => {
+    gpcOn(w);
+    F.cmSetup("osano", { gpc: true })(w);
+    later(500, () => (w.Osano = F.osanoWindow().Osano));
+  } };
+// datagrail.io, GPC on: nothing in the dataLayer, only Google's tag's own state.
+tabs[16] = { url: DG, scripts: dgScripts, hosts: F.DG_HOSTS,
+  setup: (w) => {
+    gpcOn(w);
+    F.cmSetup("datagrail", { gpc: true })(w);
+    later(500, () => (w.DG_BANNER_API = F.datagrailWindow().DG_BANNER_API));
+  } };
+// Synthetic: gtag.js with ?l= renames the data layer; a hand-written array push;
+// the site's own data (an email address) in the same data layer must not be read.
+tabs[17] = { url: "https://www.example.com/", scripts: [{ src: "https://www.googletagmanager.com/gtag/js?id=G-TEST000&l=siteLayer" }], hosts: { "www.example.com": 3 },
+  setup: (w) => {
+    w.siteLayer = [
+      { event: "login", user_email: "visitor@example.com" },
+      ["consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted", region: ["US-CA"], wait_for_update: 500, user_email: "visitor@example.com" }],
+    ];
+  } };
+
+// transcend.io, GPC on, Pi-hole on: the inline default is in the dataLayer but
+// Google's tag script fails to load (failed URL from the open-network capture).
+tabs[18] = { url: "https://transcend.io/", scripts: [{ src: F.TR_SCRIPT }, { src: "https://www.googletagmanager.com/gtag/js?id=AW-803277969" }], hosts: F.TR_HOSTS_GPC,
+  entries: ["https://www.googletagmanager.com/gtag/js?id=AW-803277969"], fail: /googletagmanager\.com/,
+  setup: (w) => {
+    gpcOn(w);
+    F.cmSetup("transcend", { gpc: true, blocked: true })(w);
+    later(500, () => (w.airgap = F.transcendWindow({ gpc: true }).airgap));
+  } };
+
+// Synthetic, hostile page values (from the Codex review): getters that answer
+// differently on a second read, an overridden array method on a region list, a
+// params object whose getter hands back the site's own data, then 60 granted
+// updates and a final denied one.
+tabs[19] = { url: "https://www.example.com/", scripts: [], hosts: { "www.example.com": 3 },
+  setup: (w) => {
+    w.eval(`
+      const secret = { user_email: "visitor@example.com" };
+      let n = 0;
+      const flip = { 0: "consent", length: 3 };
+      Object.defineProperty(flip, 1, { get: () => (n++ % 2 ? secret : "default") });
+      Object.defineProperty(flip, 2, { get: () => ({ ad_storage: "denied" }) });
+      const region = ["US-CA"];
+      region.filter = () => [secret];
+      region.slice = () => [secret];
+      region.map = () => [secret];
+      const params = { analytics_storage: "denied", region };
+      Object.defineProperty(params, "ad_user_data", { get: () => (n++ % 2 ? "denied" : secret) });
+      window.dataLayer = [flip, ["consent", "default", params]];
+      for (let i = 0; i < 60; i++) dataLayer.push(["consent", "update", { ad_personalization: "granted" }]);
+      dataLayer.push(["consent", "update", { ad_personalization: "denied" }]);
+    `);
+  } };
+// Synthetic: a sparse dataLayer whose length is 2^32 - 1 must not hang the page.
+tabs[20] = { url: "https://www.example.com/", scripts: [], hosts: { "www.example.com": 3 },
+  setup: (w) => {
+    w.eval(`window.dataLayer = [["consent", "default", { ad_storage: "denied" }]]; dataLayer.length = 4294967295;`);
+  } };
+
+// Synthetic (Codex second pass): an ad_storage denial, then 40 analytics-only
+// updates; the denial must still be the value now, with no warning.
+tabs[21] = { url: "https://www.example.com/", scripts: [], hosts: { "www.example.com": 3 },
+  setup: (w) => {
+    gpcOn(w);
+    w.eval(`
+      window.dataLayer = [["consent", "default", { ad_storage: "granted", analytics_storage: "denied" }], ["consent", "update", { ad_storage: "denied" }]];
+      for (let i = 0; i < 40; i++) dataLayer.push(["consent", "update", { analytics_storage: i % 2 ? "granted" : "denied" }]);
+    `);
+  } };
+// Synthetic: 5,000 ordinary events before the first consent command, nothing for Google's tag.
+tabs[22] = { url: "https://www.example.com/", scripts: [], hosts: { "www.example.com": 3 },
+  setup: (w) => {
+    w.eval(`
+      window.dataLayer = [];
+      for (let i = 0; i < 5000; i++) dataLayer.push({ event: "scroll" });
+      dataLayer.push(["consent", "default", { ad_storage: "denied" }]);
+    `);
+  } };
+
+// ---------------- IAB TCF ----------------
+// sirdata.com from France: its captured __tcfapi answers (fixture window).
+const tcfSirdata = F.tcfWindow("sirdata");
+tabs[23] = { url: "https://www.sirdata.com/", scripts: [], hosts: { "www.sirdata.com": 3 },
+  setup: (w) => {
+    gpcOn(w);
+    w.__tcfapi = tcfSirdata.win.__tcfapi;
+  } };
+// A TCF stub that queues calls and never answers.
+const tcfStub = F.tcfWindow("sourcepoint", { mode: "stub" });
+tabs[24] = { url: "https://www.example.com/", scripts: [], hosts: { "www.example.com": 3 },
+  setup: (w) => {
+    w.__tcfapi = tcfStub.win.__tcfapi;
+  } };
+
 const counts = (rec) => rec.buckets.filter((b) => b.present).map((b) => b.categories.reduce((a, c) => a + c.declared.count, 0)).join("/");
 let failed = 0;
 const check = (name, fn) => {
@@ -309,6 +419,148 @@ async function renderPage(file, script, tabId, search = "", tabUrl) {
     assert.equal(counts(rec(5)), "14/12/6/16");
     assert.ok(storage["inv:www.osano.com"] && storage["inv:www.onetrust.com"] && storage["inv:www.datagrail.io"]);
     assert.ok(Date.now() - storage["inv:www.osano.com"].ts < 20000);
+  });
+
+  check("Consent Mode end to end: transcend.io GPC on -> recorded, plus the 'still granted' warning", () => {
+    const r = rec(14);
+    assert.equal(r.cmp.label, "Transcend · via SDK");
+    assert.equal(r.result.status, "recorded");
+    assert.equal(r.consentMode.source, "dataLayer");
+    assert.equal(r.consentMode.line, "ads granted, analytics granted (default only)");
+    assert.ok(r.findings.some((f) => f.code === "consent_mode_granted" && f.level === "warn"), JSON.stringify(r.findings));
+    assert.ok(A.toCsv(r).includes(",consent_mode,,,ad_user_data,granted,"));
+  });
+  check("Consent Mode end to end: osano.com GPC on, default then update, ads denied, no finding", () => {
+    const r = rec(15);
+    assert.deepEqual(r.consentMode.keys.analytics_storage, { default: "denied", regions: [], update: "granted", value: "granted" });
+    assert.equal(r.consentMode.line, "ads denied, analytics granted (updated)");
+    assert.ok(!r.findings.some((f) => f.code === "consent_mode_granted"));
+    assert.equal(r.raw.page.consentMode.entries[0].wait_for_update, 500);
+  });
+  check("Consent Mode end to end: datagrail.io reads google_tag_data only because the dataLayer has nothing", () => {
+    const r = rec(16);
+    assert.equal(r.consentMode.source, "google_tag_data");
+    assert.equal(r.consentMode.undocumented, true);
+    assert.equal(r.consentMode.line, "ads denied, analytics denied (updated)");
+  });
+  check("Consent Mode end to end: onetrust.com has none; renamed data layer read, the site's other data not", () => {
+    assert.equal(rec(2).consentMode, null);
+    assert.equal(rec(2).raw.page.consentMode, null);
+    const r = rec(17);
+    assert.equal(r.consentMode.dataLayer, "siteLayer");
+    assert.deepEqual(r.consentMode.keys.ad_storage.regions, [{ region: ["US-CA"], value: "denied" }]);
+    assert.ok(!JSON.stringify(r).includes("visitor@example.com"), "nothing else from the data layer is kept");
+    assert.ok(!JSON.stringify(r.raw.page.consentMode).includes("user_email"));
+  });
+
+  check("Consent Mode end to end, Pi-hole on: Google's tag failed to load, so 'granted' is an info note, not a warning", () => {
+    const r = rec(18);
+    assert.equal(r.result.status, "recorded");
+    assert.ok(!r.findings.some((f) => f.code === "consent_mode_granted"));
+    assert.ok(r.findings.some((f) => f.code === "consent_mode_granted_tag_blocked" && f.level === "info"), JSON.stringify(r.findings));
+  });
+
+  check("Consent Mode with hostile page values: only checked strings kept, latest update wins, nothing else from the page", () => {
+    const r = rec(19);
+    const raw = JSON.stringify(r);
+    assert.ok(!raw.includes("visitor@example.com"), "site data leaked into the record");
+    assert.ok(!raw.includes("user_email"));
+    const cm = r.consentMode;
+    assert.equal(cm.keys.ad_personalization.value, "denied", "the 61st update still counts");
+    assert.equal(cm.updates, 61);
+    assert.equal(cm.truncated, false, "updates are folded per key, none dropped");
+    // content.js reads several times, so the flipping getter's entry is either read as "default" or skipped.
+    assert.ok(!cm.keys.ad_storage || cm.keys.ad_storage.default === "denied", JSON.stringify(cm.keys.ad_storage));
+    assert.equal(cm.keys.analytics_storage.default, null, "region list with overridden methods: still read as US-CA only");
+    assert.deepEqual(cm.keys.analytics_storage.regions, [{ region: ["US-CA"], value: "denied" }]);
+    assert.ok(["other", "denied"].includes(cm.keys.ad_user_data.regions[0].value));
+    assert.ok(!r.raw.page.consentMode.error);
+  });
+  check("Consent Mode: a 2^32-1 length sparse dataLayer is scanned within budget, marked truncated", () => {
+    const r = rec(20);
+    assert.equal(r.consentMode.keys.ad_storage.value, "denied");
+    assert.equal(r.consentMode.truncated, true);
+    assert.equal(r.final, true, "the page finished its checks");
+  });
+
+  const popupCm = await renderPage("popup.html", "popup.js", 14);
+  check("popup: one Consent Mode line, the warning among the findings", () => {
+    const lines = [...popupCm.querySelectorAll("p.summary")].map((p) => p.textContent);
+    assert.ok(lines.includes("Google Consent Mode, from the dataLayer: ads granted, analytics granted (default only)."), lines.join("\n"));
+    assert.ok([...popupCm.querySelectorAll("ul.findings li")].some((li) => /Google Consent Mode still has/.test(li.textContent)));
+  });
+  const reportCm = await renderPage("report.html", "report.js", 16, "?tab=16");
+  check("report: Consent Mode section with the undocumented label, JSON export has it", () => {
+    const sec = reportCm.getElementById("consent-mode");
+    assert.equal(sec.hidden, false);
+    assert.match(sec.textContent, /undocumented internal/);
+    const rows = [...sec.querySelectorAll("tr")].map((tr) => [...tr.children].map((td) => td.textContent).join(" | "));
+    assert.equal(rows[0], "Key | Default | Region defaults | Update | Now");
+    assert.ok(rows.includes("ad_storage | denied | – | denied | denied"), rows.join("\n"));
+    assert.equal(JSON.parse(reportCm.querySelector("#tab-raw pre").textContent).googleConsentMode.source, "google_tag_data");
+  });
+  const reportNoCm = await renderPage("report.html", "report.js", 2, "?tab=2");
+  check("Consent Mode: a key's last update survives many later updates to other keys", () => {
+    const cm = rec(21).consentMode;
+    assert.deepEqual(cm.keys.ad_storage, { default: "granted", regions: [], update: "denied", value: "denied" });
+    assert.equal(cm.keys.analytics_storage.value, "granted");
+    assert.equal(cm.updates, 41);
+    assert.ok(!rec(21).findings.some((f) => /consent_mode/.test(f.code)));
+  });
+  check("Consent Mode: a data layer longer than the scan budget with nothing found is 'incomplete', not 'none'", () => {
+    const cm = rec(22).consentMode;
+    assert.ok(cm, "not null");
+    assert.equal(cm.truncated, true);
+    assert.deepEqual(cm.keys, {});
+    assert.equal(cm.line, null);
+  });
+  check("TCF end to end: sirdata.com read through page.js, every listener removed, GPC status unchanged", () => {
+    const r = rec(23);
+    assert.equal(r.tcf.state, "read");
+    assert.deepEqual(r.tcf.purposeLegitimateInterests, [2, 7, 8, 9, 10, 11]);
+    assert.equal(r.tcf.line, "GDPR applies, 0 of 11 purposes consented, 0 vendors consented");
+    assert.equal(tcfSirdata.listeners.size, 0, "no listener left on the page after every pass");
+    assert.ok(tcfSirdata.calls.removed.length >= 1);
+    assert.ok(!tcfSirdata.calls.commands.includes("getTCData"));
+    assert.ok(!JSON.stringify(r).includes("CCCCCCCC"), "TC string not kept");
+    assert.equal(r.result.gpcStatus, "no_signal", "TCF doesn't score");
+  });
+  check("TCF end to end: a stub that never answers is 'not ready', with only pings queued", () => {
+    assert.equal(rec(24).tcf.state, "not_ready");
+    assert.ok(tcfStub.calls.queued.every((c) => c === "ping"), tcfStub.calls.queued.join());
+  });
+  const popupTcf = await renderPage("popup.html", "popup.js", 23);
+  check("popup: one TCF line", () => {
+    const lines = [...popupTcf.querySelectorAll("p.summary")].map((p) => p.textContent);
+    assert.ok(lines.includes("IAB TCF: GDPR applies, 0 of 11 purposes consented, 0 vendors consented."), lines.join("\n"));
+  });
+  const reportTcf = await renderPage("report.html", "report.js", 23, "?tab=23");
+  check("report: TCF section with purposes and legitimate interests; JSON export has it", () => {
+    const sec = reportTcf.getElementById("tcf");
+    assert.equal(sec.hidden, false);
+    const rows = [...sec.querySelectorAll("tr")].map((tr) => [...tr.children].map((td) => td.textContent).join(" | "));
+    assert.ok(rows.includes("GDPR applies | yes"), rows.join("\n"));
+    assert.ok(rows.includes("TC string | present (72 characters)"), rows.join("\n"));
+    assert.ok(rows.includes("7. Measure advertising performance | no | yes"), rows.join("\n"));
+    assert.ok(rows.includes("Vendors with legitimate interest | 3"), rows.join("\n"));
+    assert.equal(JSON.parse(reportTcf.querySelector("#tab-raw pre").textContent).iabTcf.state, "read");
+  });
+  check("report: no TCF section on a page without __tcfapi (onetrust.com)", () => {
+    assert.equal(reportNoCm.getElementById("tcf").hidden, true);
+  });
+
+  const reportLong = await renderPage("report.html", "report.js", 22, "?tab=22");
+  check("report: too-long data layer says the state is unknown", () => {
+    assert.match(reportLong.getElementById("consent-mode").textContent, /too long to scan in full/);
+    assert.doesNotMatch(reportLong.getElementById("consent-mode").textContent, /No Consent Mode state found/);
+  });
+  const reportCut = await renderPage("report.html", "report.js", 20, "?tab=20");
+  check("report says when consent commands were left out", () => {
+    assert.match(reportCut.getElementById("consent-mode").textContent, /not every consent command was read/);
+    assert.match(reportCut.getElementById("consent-mode").textContent, /isn't reflected here/);
+  });
+  check("report: onetrust.com says no Consent Mode was found", () => {
+    assert.match(reportNoCm.getElementById("consent-mode").textContent, /No Consent Mode state found/);
   });
 
   const popup = await renderPage("popup.html", "popup.js", 2);

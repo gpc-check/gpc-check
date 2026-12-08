@@ -16,7 +16,7 @@
 </head>
 <body>
 <h1>GPC Check Privacy Policy</h1>
-<p class="meta">Effective December 7, 2026. Applies to GPC Check for Safari and Firefox.</p>
+<p class="meta">Effective December 8, 2026. Applies to GPC Check for Safari and Firefox.</p>
 
 <h2>Summary</h2>
 <p>GPC Check does not collect, store on any server, sell or share any personal data. The developer receives nothing from the extension: no analytics, no crash reports, no usage statistics, no identifiers.</p>
@@ -27,6 +27,8 @@
   <li>Whether your browser is sending the GPC signal.</li>
   <li>Consent signals the site sets, such as the US Privacy string, GPP strings and consent manager cookies on that site's own domain.</li>
   <li>The state of the site's consent manager (for example OneTrust, DataGrail, Osano, Ketch, Transcend, Termly, CookieYes or iubenda).</li>
+  <li>The Google Consent Mode state the site gave Google's tags (for example whether ad storage is granted or denied). From the page's Google data layer it reads only the consent commands (or, if there are none, the consent state Google's tag keeps); other data a site keeps there, such as order details or account identifiers, is not read or stored.</li>
+  <li>On sites that use the IAB Transparency and Consent Framework (TCF), the consent state it exposes: whether GDPR applies, which purposes and special features have consent or legitimate interest, and how many vendors have consent. The encoded consent string itself is not stored.</li>
   <li>The hostnames of resources the page loads, counted per host, so it can compare what the consent manager declares with what actually loads.</li>
 </ul>
 <p>It does not read form contents, passwords, page text or your browsing history.</p>

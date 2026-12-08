@@ -165,6 +165,23 @@ const tabs = {
        setup: (w) => Object.defineProperty(w.navigator, "globalPrivacyControl", { value: true }) },
 };
 
+// osano.com, GPC on, with its captured Google Consent Mode commands: page.js reads
+// them in the MAIN world and the content script copies the payload.
+tabs[14] = { url: OS, scripts: osanoScripts, hosts: F.OSANO_HOSTS,
+  setup: (w) => {
+    Object.defineProperty(w.navigator, "globalPrivacyControl", { value: true });
+    F.cmSetup("osano", { gpc: true })(w);
+    later(500, () => (w.Osano = F.osanoWindow().Osano));
+  } };
+
+// sirdata.com from France: its captured __tcfapi answers, read by the IAB
+// adapter in the MAIN world.
+const tcfSirdata = F.tcfWindow("sirdata");
+tabs[15] = { url: "https://www.sirdata.com/", scripts: [], hosts: { "www.sirdata.com": 3 },
+  setup: (w) => {
+    w.__tcfapi = tcfSirdata.win.__tcfapi;
+  } };
+
 // A site in Firefox with a uBlock Origin set-constant rule: GPC on in the browser, hidden
 // from the page by set-constant. OneTrust loads and reports it saw no GPC.
 tabs[9] = { url: OT, scripts: onetrustScripts, hosts: F.OT_HOSTS, isolatedGpc: true,
@@ -283,6 +300,19 @@ async function renderPage(file, script, tabId, search = "", tabUrl) {
     }
     assert.equal(rec(4).cmp.label, "OneTrust · blocked");
     assert.equal(rec(5).cmp.label, "Osano · blocked");
+  });
+  check("Google Consent Mode (Firefox): osano.com default then update read through the MAIN-world page script", () => {
+    const r = rec(14);
+    assert.equal(r.consentMode.source, "dataLayer");
+    assert.equal(r.consentMode.line, "ads denied, analytics granted (updated)");
+    assert.ok(!r.findings.some((f) => f.code === "consent_mode_granted"));
+    assert.equal(rec(2).consentMode, null, "onetrust.com: none");
+  });
+  check("IAB TCF (Firefox): sirdata.com TC data read in the MAIN world, listeners removed", () => {
+    const r = rec(15);
+    assert.equal(r.tcf.state, "read");
+    assert.deepEqual(r.tcf.purposeLegitimateInterests, [2, 7, 8, 9, 10, 11]);
+    assert.equal(tcfSirdata.listeners.size, 0);
   });
   check("No CMP: GPC on, trackers load, no CMP after 15 s", () => {
     assert.equal(rec(6).gpcSent, true);

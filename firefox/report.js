@@ -35,6 +35,8 @@ function exportData() {
     categories: record.buckets,
     loaded: { totals: record.loaded.totals, hosts: record.loaded.hosts },
     loadedWhileOff: record.offLoaded || null,
+    googleConsentMode: record.consentMode || null,
+    iabTcf: record.tcf || null,
     cookies: record.cookies || null,
     inventory,
   };
@@ -84,6 +86,108 @@ function renderHeader() {
   const ul = $("findings");
   ul.replaceChildren();
   for (const f of record.findings || []) ul.append(el("li", { class: f.level }, f.text));
+}
+
+// ---------------- Google Consent Mode ----------------
+// Shown, not scored: what the page told Google's tags.
+function renderConsentMode() {
+  const root = $("consent-mode");
+  root.replaceChildren();
+  const cm = record.consentMode;
+  // Records from before 1.2.0 have no consentMode field at all: say nothing.
+  if (!("consentMode" in record)) {
+    root.hidden = true;
+    return;
+  }
+  root.hidden = false;
+  root.append(el("h2", {}, "Google Consent Mode"));
+  if (!cm) {
+    root.append(el("p", { class: "sub" }, "No Consent Mode state found: no consent commands in the dataLayer and no consent state in Google's tag."));
+    return;
+  }
+  if (!Object.keys(cm.keys).length) {
+    root.append(el("p", { class: "sub" }, "The page's data layer is too long to scan in full (over 5,000 entries), and no consent commands were found in the part scanned. Its Consent Mode state is unknown."));
+    return;
+  }
+  const src = cm.undocumented
+    ? "Read from google_tag_data, an undocumented internal of Google's tag (the dataLayer had no consent commands), so it may be incomplete."
+    : `Read from the consent commands in the page's ${cm.dataLayer && cm.dataLayer !== "dataLayer" ? `"${cm.dataLayer}" data layer` : "dataLayer"} (${cm.defaults} default, ${cm.updates} update). A consent manager that changes consent another way, such as a Google Tag Manager template, isn't reflected here.`;
+  const cut = cm.truncated ? " The data layer is very long or has many region-specific defaults, so not every consent command was read; these values may be incomplete." : "";
+  root.append(el("p", { class: "sub" }, `What the page told Google's tags. ${src}${cut} Shown only; it doesn't change the GPC result.`));
+  const t = el("table");
+  const h = el("tr");
+  ["Key", "Default", "Region defaults", "Update", "Now"].forEach((x) => h.append(el("th", {}, x)));
+  t.append(h);
+  const val = (v) => el("td", { class: v === "granted" ? "on" : v === "denied" ? "off" : "muted" }, v || "–");
+  for (const k of A.CM_KEYS) {
+    const s = cm.keys[k];
+    if (!s) continue;
+    const tr = el("tr");
+    const key = el("td");
+    key.append(el("code", {}, k));
+    tr.append(
+      key,
+      val(s.default),
+      el("td", { class: "muted" }, s.regions.map((r) => `${r.value} in ${r.region.join(" ")}`).join("; ") || "–"),
+      val(s.update),
+      val(s.value)
+    );
+    t.append(tr);
+  }
+  root.append(t);
+}
+
+// ---------------- IAB TCF ----------------
+// The EU framework, with no US opt-out field: shown, not scored.
+function renderTcf() {
+  const root = $("tcf");
+  root.replaceChildren();
+  const t = record.tcf;
+  if (!t) {
+    root.hidden = true;
+    return;
+  }
+  root.hidden = false;
+  root.append(el("h2", {}, "IAB TCF (EU consent framework)"));
+  const yn = (v) => (v === true ? "yes" : v === false ? "no" : "unknown");
+  const head = `TCF has no US opt-out field, so it's shown here and doesn't change the GPC result.`;
+  if (t.state !== "read") {
+    const why = t.state === "not_ready" ? "The page has the TCF API, but the CMP never reported it was loaded (a stub that queues calls, or still loading), so GPC Check didn't ask for TC data." : "The CMP didn't send its TC data in time.";
+    root.append(el("p", { class: "sub" }, `${why} ${head}`));
+    return;
+  }
+  root.append(el("p", { class: "sub" }, `Read with the TCF API's addEventListener, then the listener was removed. The TC string itself isn't kept or decoded. ${head}`));
+  const facts = el("table");
+  const fact = (k, v) => {
+    const tr = el("tr");
+    tr.append(el("td", {}, k), el("td", {}, v));
+    facts.append(tr);
+  };
+  fact("GDPR applies", yn(t.gdprApplies));
+  fact("CMP status", [t.cmpStatus, t.eventStatus && `event: ${t.eventStatus}`].filter(Boolean).join(", ") || "unknown");
+  fact("TC string", t.tcString ? `present (${t.tcStringLength} characters)` : "none yet");
+  fact("Vendors with consent", t.vendorConsents == null ? "unknown" : String(t.vendorConsents));
+  fact("Vendors with legitimate interest", t.vendorLegitimateInterests == null ? "unknown" : String(t.vendorLegitimateInterests));
+  if (t.publisherCC) fact("Publisher country", t.publisherCC);
+  root.append(facts);
+  const pt = el("table");
+  const h = el("tr");
+  ["Purpose", "Consent", "Legitimate interest"].forEach((x) => h.append(el("th", {}, x)));
+  pt.append(h);
+  // A list the CMP didn't send is "unknown", not "no".
+  const mark = (list, n) => (!list ? el("td", { class: "muted" }, "unknown") : el("td", { class: list.includes(n) ? "on" : "muted" }, list.includes(n) ? "yes" : "no"));
+  for (const [id, name] of Object.entries(A.TCF_PURPOSES)) {
+    const n = Number(id);
+    const tr = el("tr");
+    tr.append(el("td", {}, `${id}. ${name}`), mark(t.purposeConsents, n), mark(t.purposeLegitimateInterests, n));
+    pt.append(tr);
+  }
+  for (const [id, name] of Object.entries(A.TCF_SPECIAL_FEATURES)) {
+    const tr = el("tr");
+    tr.append(el("td", {}, `Special feature ${id}. ${name}`), mark(t.specialFeatureOptins, Number(id)), el("td", { class: "muted" }, "–"));
+    pt.append(tr);
+  }
+  root.append(pt);
 }
 
 // ---------------- Loaded while opted out ----------------
@@ -363,6 +467,8 @@ function render() {
   document.title = `GPC Check: ${record.host}`;
   renderHeader();
   renderOffload();
+  renderConsentMode();
+  renderTcf();
   renderCategories();
   renderHosts();
   renderCookies();

@@ -103,6 +103,158 @@
     };
   }
 
+  // ---------------- Google Consent Mode ----------------
+  // What the page told Google's tags, read from the dataLayer: gtag("consent",
+  // "default" | "update", {...}) pushes an Arguments object, a hand-written push
+  // an array. The dataLayer also carries the site's own data (orders, user ids),
+  // so only consent commands are kept, and of those only the consent keys.
+  // Everything here comes from the page, which can be hostile: each property is
+  // read once, only the exact checked primitive is kept, no method of a page
+  // object is called, and the scan has a fixed budget.
+  const CM_KEYS = ["ad_storage", "analytics_storage", "ad_user_data", "ad_personalization", "functionality_storage", "personalization_storage", "security_storage"];
+  const CM_SCAN = 5000; // dataLayer entries inspected at most
+  const CM_REGIONAL = 20; // region-scoped default commands kept
+  const cmValue = (v) => (v === "granted" || v === "denied" ? v : v == null ? null : "other");
+  const isStr = (x, max) => typeof x === "string" && x.length > 0 && x.length <= max;
+  function cmRegion(r) {
+    if (isStr(r, 12)) return [r];
+    const out = [];
+    if (!Array.isArray(r)) return out;
+    const n = Math.min(r.length >>> 0, 60);
+    for (let i = 0; i < n; i++) {
+      const x = r[i];
+      if (isStr(x, 12)) out[out.length] = x;
+    }
+    return out;
+  }
+  function cmParams(p) {
+    if (!p || typeof p !== "object") return null;
+    const out = {};
+    for (const k of CM_KEYS) {
+      const v = p[k];
+      if (v !== undefined) out[k] = cmValue(v);
+    }
+    const region = cmRegion(p.region);
+    if (region.length) out.region = region;
+    const w = p.wait_for_update;
+    if (typeof w === "number" && w === w && w !== Infinity && w !== -Infinity) out.wait_for_update = w;
+    return out;
+  }
+  // gtag.js takes another dataLayer name from ?l= on its script URL.
+  function dataLayerNames() {
+    const names = ["dataLayer"];
+    for (const s of document.querySelectorAll("script[src]")) {
+      if (!/googletagmanager\.com\/(gtag\/js|gtm\.js)/.test(s.src)) continue;
+      try {
+        const l = new URL(s.src).searchParams.get("l");
+        if (l && /^[\w$]{1,64}$/.test(l) && !names.includes(l)) names.push(l);
+      } catch {}
+    }
+    return names;
+  }
+  const isArgs = (e) => Object.prototype.toString.call(e) === "[object Arguments]";
+  function readDataLayer() {
+    for (const name of dataLayerNames()) {
+      let dl;
+      try {
+        dl = window[name];
+      } catch {
+        continue;
+      }
+      if (!Array.isArray(dl)) continue;
+      const total = dl.length >>> 0;
+      const n = Math.min(total, CM_SCAN);
+      // Folded as Google applies them: per key, the last global default and the
+      // last update win; region-scoped defaults are kept as written (the first
+      // CM_REGIONAL). Bounded, and no effective value is dropped.
+      const def = {}, upd = {}, regional = [];
+      let nd = 0, nu = 0, nRegional = 0, wait = null;
+      for (let i = 0; i < n; i++) {
+        // One odd entry (a throwing getter) skips that entry, not the whole read.
+        try {
+          const e = dl[i];
+          if (!e || typeof e !== "object" || !(isArgs(e) || Array.isArray(e))) continue;
+          const c0 = e[0];
+          if (c0 !== "consent") continue;
+          const c1 = e[1];
+          if (c1 !== "default" && c1 !== "update") continue;
+          const params = cmParams(e[2]);
+          if (!params) continue;
+          const { region, wait_for_update, ...vals } = params;
+          if (c1 === "update") {
+            nu++;
+            Object.assign(upd, vals);
+          } else if (region) {
+            nd++;
+            nRegional++;
+            if (regional.length < CM_REGIONAL) regional[regional.length] = { command: "default", ...vals, region };
+          } else {
+            nd++;
+            Object.assign(def, vals);
+            if (wait_for_update !== undefined) wait = wait_for_update;
+          }
+        } catch {}
+      }
+      // Entries never scanned, or regional defaults left out.
+      const truncated = total > CM_SCAN || nRegional > regional.length;
+      if (!nd && !nu) {
+        // Nothing found in the part scanned: say the read was incomplete rather than "none".
+        if (total > CM_SCAN) return { source: "dataLayer", undocumented: false, dataLayer: name, entries: [], counts: { defaults: 0, updates: 0 }, truncated: true };
+        continue;
+      }
+      const entries = [];
+      if (Object.keys(def).length || wait !== null) entries[entries.length] = { command: "default", ...def, ...(wait !== null ? { wait_for_update: wait } : {}) };
+      for (const r of regional) entries[entries.length] = r;
+      if (Object.keys(upd).length) entries[entries.length] = { command: "update", ...upd };
+      return { source: "dataLayer", undocumented: false, dataLayer: name, entries, counts: { defaults: nd, updates: nu }, truncated };
+    }
+    return null;
+  }
+  // Google's tag keeps its consent state in google_tag_data.ics.entries
+  // ({ ad_storage: { default: true, update: false } }, true = granted).
+  // Undocumented and may change. Its values are read only when the dataLayer has
+  // no consent commands; otherwise only whether it exists (tagState), which says
+  // Google's tag ran on the page.
+  function tagEntries() {
+    const g = window.google_tag_data;
+    const ics = g && typeof g === "object" ? g.ics : null;
+    const entries = ics && typeof ics === "object" ? ics.entries : null;
+    return entries && typeof entries === "object" ? entries : null;
+  }
+  function readTagData(entries) {
+    const bool = (v) => (v === true ? "granted" : v === false ? "denied" : undefined);
+    const def = {}, upd = {};
+    let nd = 0, nu = 0;
+    for (const k of CM_KEYS) {
+      const e = entries[k];
+      if (!e || typeof e !== "object") continue;
+      const d = bool(e.default);
+      const u = bool(e.update);
+      if (d) (def[k] = d), nd++;
+      if (u) (upd[k] = u), nu++;
+    }
+    const out = [];
+    if (nd) out[out.length] = { command: "default", ...def };
+    if (nu) out[out.length] = { command: "update", ...upd };
+    return out.length ? { source: "google_tag_data", undocumented: true, dataLayer: null, entries: out, truncated: false, tagState: true } : null;
+  }
+  function readConsentMode() {
+    let tag = null;
+    try {
+      tag = tagEntries();
+    } catch {}
+    try {
+      const dl = readDataLayer();
+      if (dl && dl.entries.length) return { ...dl, tagState: !!tag };
+      // No consent commands found in the dataLayer: Google's tag's own state, if any.
+      const t = tag ? readTagData(tag) : null;
+      return t || (dl ? { ...dl, tagState: !!tag } : null);
+    } catch {
+      // A fixed code: an exception's message can carry page text.
+      return { error: "read_failed" };
+    }
+  }
+
   // ---------------- CMP detection ----------------
 
   const safeDetect = (id) => {
@@ -166,7 +318,8 @@
     }
     if (det.iab && det.iab.via === "IAB API") {
       try {
-        const s = id === "iab" ? out.state : await CMP.adapters.iab.readState(window);
+        // A TCF stub that isn't ready still gets a read, so the report can say so.
+        const s = id === "iab" && out.state ? out.state : await CMP.adapters.iab.readState(window);
         out.iab = s ? s.extra : null;
       } catch {}
     }
@@ -228,6 +381,8 @@
       usp,
       gpp,
       cmp,
+      // Read after the CMP, so its update (if any) is already in.
+      consentMode: readConsentMode(),
       oneTrustActiveGroups:
         typeof window.OnetrustActiveGroups === "string" ? window.OnetrustActiveGroups : null,
     };

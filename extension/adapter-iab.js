@@ -1,7 +1,7 @@
 // IAB catch-all. Reads the cmpId from __tcfapi / __gpp ping (the background maps
 // the id to a name using the IAB CMP list) and recognises the script tags of
 // CMPs that don't have a full adapter yet, so they can still be named and
-// reported as blocked.
+// reported as blocked. With TCF v2.2 it also reads the TC data (see readTcData).
 (function (root) {
   const S = root.GPCCMP || require("./cmp-schema.js");
 
@@ -110,19 +110,131 @@
     };
   }
 
+  // ---------------- TCF v2.2 TC data ----------------
+  // getTCData is deprecated in TCF 2.2, so: addEventListener, take the first
+  // event (the current state), removeEventListener with its listenerId. Only
+  // called once a ping says the CMP is loaded, so a stub that queues calls and
+  // never answers gets no listener at all. If an answer still comes after the
+  // timeout, the callback removes its own listener at once.
+  // Page values are read once each and only checked primitives are kept. The TC
+  // string is never kept or decoded: only whether there is one, and its length.
+  const PURPOSES = 11; // TCF 2.2 purposes 1-11
+  const SPECIAL_FEATURES = 2; // TCF 2.2 special features 1-2
+  const MAX_VENDOR_KEYS = 5000;
+  const str = (v, max) => (typeof v === "string" && v.length <= max ? v : null);
+  const num = (v) => (typeof v === "number" && v === v && v >= 0 && v < 1e9 ? v : null);
+  const bool = (v) => (v === true ? true : v === false ? false : null);
+  function idFlags(o, n) {
+    const out = [];
+    if (!o || typeof o !== "object") return null;
+    for (let i = 1; i <= n; i++) {
+      try {
+        if (o[i] === true) out[out.length] = i;
+      } catch {}
+    }
+    return out;
+  }
+  function countTrue(o) {
+    if (!o || typeof o !== "object") return null;
+    let n = 0, seen = 0;
+    for (const k in o) {
+      if (++seen > MAX_VENDOR_KEYS) break;
+      try {
+        if (o[k] === true) n++;
+      } catch {}
+    }
+    return n;
+  }
+  function pickTc(tc) {
+    // Each property read once: a getter may answer differently (or throw) the second time.
+    const tcString = tc.tcString;
+    const p0 = tc.purpose;
+    const v0 = tc.vendor;
+    const purpose = p0 && typeof p0 === "object" ? p0 : null;
+    const vendor = v0 && typeof v0 === "object" ? v0 : null;
+    const pc = purpose ? purpose.consents : null;
+    const pli = purpose ? purpose.legitimateInterests : null;
+    const vc = vendor ? vendor.consents : null;
+    const vli = vendor ? vendor.legitimateInterests : null;
+    return {
+      gdprApplies: bool(tc.gdprApplies),
+      cmpStatus: str(tc.cmpStatus, 32),
+      eventStatus: str(tc.eventStatus, 32),
+      cmpId: num(tc.cmpId),
+      tcfPolicyVersion: num(tc.tcfPolicyVersion),
+      tcString: typeof tcString === "string" && tcString.length > 0,
+      tcStringLength: typeof tcString === "string" ? Math.min(tcString.length, 1e6) : null,
+      purposeOneTreatment: bool(tc.purposeOneTreatment),
+      publisherCC: str(tc.publisherCC, 2),
+      purposeConsents: idFlags(pc, PURPOSES),
+      purposeLegitimateInterests: idFlags(pli, PURPOSES),
+      specialFeatureOptins: idFlags(tc.specialFeatureOptins, SPECIAL_FEATURES),
+      vendorConsents: countTrue(vc),
+      vendorLegitimateInterests: countTrue(vli),
+    };
+  }
+  function readTcData(win, ms = 1500) {
+    // The function the listener is added to is the one it's removed from, even
+    // if the page replaces __tcfapi before a late answer comes.
+    const api = win.__tcfapi;
+    if (typeof api !== "function") return Promise.resolve({ answered: false });
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = (v) => {
+        if (!done) {
+          done = true;
+          resolve(v);
+        }
+      };
+      const remove = (id) => {
+        try {
+          api.call(win, "removeEventListener", 2, () => {}, id);
+        } catch {}
+      };
+      setTimeout(() => finish({ answered: false }), ms);
+      try {
+        api.call(win, "addEventListener", 2, (tc, ok) => {
+          let id = null;
+          try {
+            const v = tc && typeof tc === "object" ? tc.listenerId : null;
+            if ((typeof v === "number" && v === v) || (typeof v === "string" && v.length <= 64)) id = v;
+          } catch {}
+          // Every answer after the first, including one after the timeout, only removes the listener.
+          if (done) {
+            if (id != null) remove(id);
+            return;
+          }
+          let out;
+          try {
+            out = ok === false || !tc || typeof tc !== "object" ? { answered: true, ok: false } : { answered: true, ok: true, ...pickTc(tc) };
+          } catch {
+            out = { answered: true, ok: false };
+          }
+          finish(out);
+          if (id != null) remove(id);
+        });
+      } catch {
+        finish({ answered: false });
+      }
+    });
+  }
+
   async function readState(win) {
     const extra = { tcf: null, gpp: null };
     if (typeof win.__tcfapi === "function") {
       const p = await withTimeout((done) => win.__tcfapi("ping", 2, (data) => done(data || null)));
       if (p) {
+        // Only checked primitives: the ping answer is a page object.
         extra.tcf = {
-          cmpId: p.cmpId ?? null,
-          cmpVersion: p.cmpVersion ?? null,
-          cmpStatus: p.cmpStatus ?? null,
-          gdprApplies: p.gdprApplies ?? null,
-          tcfPolicyVersion: p.tcfPolicyVersion ?? null,
+          cmpId: num(p.cmpId),
+          cmpVersion: num(p.cmpVersion),
+          cmpStatus: str(p.cmpStatus, 32),
+          gdprApplies: bool(p.gdprApplies),
+          tcfPolicyVersion: num(p.tcfPolicyVersion),
         };
       }
+      // TC data only from a CMP that says it's loaded; a stub gets no listener.
+      extra.tcData = tcfLoaded(p) ? await readTcData(win) : { answered: false, notReady: true };
     }
     if (typeof win.__gpp === "function") {
       const p = await withTimeout((done) => win.__gpp("ping", (data, ok) => done(ok === false ? null : data)));
@@ -137,6 +249,6 @@
     return null;
   }
 
-  const adapter = S.register({ id: "iab", name: "IAB CMP", detect, readState, readInventory, KNOWN });
+  const adapter = S.register({ id: "iab", name: "IAB CMP", detect, readState, readInventory, readTcData, KNOWN });
   if (typeof module !== "undefined") module.exports = adapter;
 })(typeof globalThis !== "undefined" ? globalThis : this);

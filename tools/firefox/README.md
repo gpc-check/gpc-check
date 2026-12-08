@@ -2,7 +2,7 @@
 
 The Firefox build of GPC Check (Manifest V3). It shows whether Global Privacy Control is being sent to the current site, whether the site's consent tooling recorded the opt-out, and what the site's consent manager (CMP) declares versus what the page loads. It is read-only: it never sends GPC itself. Firefox's own setting, or another extension, does the sending.
 
-Version 1.1.1, same features and statuses as the Safari build. Generated from `extension/` by `node tools/build-firefox.js`; don't edit files here by hand, edit `extension/` or `tools/firefox/` and rebuild.
+Version 1.2.0, same features and statuses as the Safari build. Generated from `extension/` by `node tools/build-firefox.js`; don't edit files here by hand, edit `extension/` or `tools/firefox/` and rebuild.
 
 Requires Firefox 140 or later (desktop). MAIN-world content scripts need 128; `data_collection_permissions`, which addons.mozilla.org now requires, needs 140.
 
@@ -36,6 +36,8 @@ Or from a shell on the Mac (needs Node): `cd firefox && npx web-ext run` from th
 | Host access | Safari Settings > Extensions > Edit Websites | Granted at install (Firefox 127+) but revocable. The popup shows a **Grant access to all sites** button (`permissions.request`) when access is missing, and the diagnostics box has a "Host access" line |
 | Help text | Safari settings paths | Firefox settings paths |
 | Add-on id | bundle id `io.github.gpc-check.GPCCheck.Extension` | `gpc-check@gpc-check` (`browser_specific_settings.gecko`) |
+
+Google Consent Mode and IAB TCF data (1.2.0) are read in the page world (`page.js`, `adapter-iab.js`), the same way on both builds.
 
 Unchanged (standard APIs Firefox 140 supports; covered by the jsdom tests and checked in Firefox): `storage.local` (inventory cache, `tab:<id>` records), `tabs.sendMessage` (popup ping), `action.setBadgeText` / `setBadgeBackgroundColor`, blob downloads from the report page (`<a download>` with a blob URL), `PerformanceObserver` with `buffered: true` at `document_start`, content-script `fetch` (Firefox MV3 makes it in the page's context, like Safari).
 
