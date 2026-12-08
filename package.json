@@ -1,6 +1,6 @@
 {
   "name": "gpc-check",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Safari and Firefox extension that shows whether a site honors Global Privacy Control.",
   "license": "MIT",

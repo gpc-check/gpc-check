@@ -490,8 +490,11 @@ const bgSnap = (url, cmp = null) => ({
 
   await test("iubenda.com, GPC on: US opt-outs off but the US Privacy string still says not opted out", async () => {
     const rec = await record({ win: F.iubendaWindow({ gpc: true }), url: IU_URL, hosts: F.IUB_HOSTS_GPC, fetchMap: iuFetch, gpc: true, usp: { uspString: "1YN-" } });
-    assert.equal(rec.result.gpcStatus, "not_recorded");
+    assert.equal(rec.result.gpcStatus, "mixed", "US opt-outs off against a not-opted-out US Privacy string");
+    assert.ok(rec.result.evidence.some((e) => e.source === "iubenda US opt-outs (s, sh, adv)" && e.value === "off, off, off"));
     const st = await S.adapters.iubenda.readState(F.iubendaWindow({ gpc: true }));
+    assert.deepEqual(st.extra.usOptOuts, { s: false, sh: false, adv: false });
+    assert.equal(st.extra.ccpaApplies, true);
     for (const k of ["s", "sh", "adv"]) assert.equal(st.categories.find((c) => c.key === k).on, false, k);
     assert.equal(st.gpcApplied, null);
     const off = await S.adapters.iubenda.readState(F.iubendaWindow());
@@ -1197,6 +1200,29 @@ const bgSnap = (url, cmp = null) => ({
     const mixed = B.evaluate(snap(state({ usp: null }, true), { usp: { uspString: "1NNN" } }), null);
     assert.equal(mixed.status, "mixed");
     assert.equal(B.evaluate(snap(state({ usp: null, action: null }, null)), null).status, "no_signal");
+  });
+
+  await test("iubenda's US opt-outs only turn 'not recorded' into 'mixed'", () => {
+    const off = { s: false, sh: false, adv: false };
+    const ev = (usOptOuts, usp, { ccpaApplies = true, adapter = "iubenda", gpc = true } = {}) =>
+      B.evaluate({
+        page: {
+          gpc, usp: usp ? { uspString: usp } : null, gpp: null,
+          cmp: { adapter, name: "iubenda", state: { categories: [], jurisdiction: null, model: null, gpcApplied: null, extra: { usOptOuts, ccpaApplies } } },
+        },
+        cookies: {},
+      }, null);
+    assert.equal(ev(off, "1YN-").status, "mixed");
+    assert.equal(ev(off, "1YY-").status, "recorded");
+    assert.equal(ev(off, null).status, "no_signal", "never an opt-out record on its own");
+    assert.equal(ev({ s: false, sh: true, adv: false }, "1YN-").status, "not_recorded", "all three must be off");
+    assert.equal(ev(off, "1YN-", { ccpaApplies: false }).status, "not_recorded", "US rules don't apply");
+    assert.equal(ev(off, "1YN-", { adapter: "termly" }).status, "not_recorded", "iubenda only");
+    assert.equal(ev({ s: "false", sh: 0, adv: null }, "1YN-").status, "not_recorded", "non-boolean values ignored");
+    assert.ok(!ev({ s: "false", sh: 0, adv: null }, "1YN-").evidence.some((e) => /iubenda/.test(e.source)));
+    assert.equal(ev(off, "1YN-", { gpc: false }).status, "off");
+    const onRow = ev({ s: true, sh: true, adv: true }, "1YN-").evidence.find((e) => /iubenda/.test(e.source));
+    assert.equal(onRow.value, "on, on, on");
   });
 
   await test("IAB stub is not a ready CMP; a known script behind it is probed and reported blocked", async () => {

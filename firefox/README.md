@@ -2,7 +2,7 @@
 
 The Firefox build of GPC Check (Manifest V3). It shows whether Global Privacy Control is being sent to the current site, whether the site's consent tooling recorded the opt-out, and what the site's consent manager (CMP) declares versus what the page loads. It is read-only: it never sends GPC itself. Firefox's own setting, or another extension, does the sending.
 
-Version 1.2.0, same features and statuses as the Safari build. Generated from `extension/` by `node tools/build-firefox.js`; don't edit files here by hand, edit `extension/` or `tools/firefox/` and rebuild.
+Version 1.2.1, same features and statuses as the Safari build. Generated from `extension/` by `node tools/build-firefox.js`; don't edit files here by hand, edit `extension/` or `tools/firefox/` and rebuild.
 
 Requires Firefox 140 or later (desktop). MAIN-world content scripts need 128; `data_collection_permissions`, which addons.mozilla.org now requires, needs 140.
 
@@ -57,7 +57,7 @@ Unchanged (standard APIs Firefox 140 supports; covered by the jsdom tests and ch
 | HID | GPC hidden from page | The browser has GPC on (the content script reads `true`; if it can't read it, the page's property was replaced), but the page doesn't see `true`, typically because another extension replaced the property. Overrides every other status; the CMP's state is not judged |
 | ✓ | Opt-out recorded | At least one opted-out signal and no not-opted-out signal |
 | ✕ | Opt-out not recorded | At least one not-opted-out signal and no opted-out signal |
-| ! | Mixed signals | Both kinds present |
+| ! | Mixed signals | Both kinds present; or a not-opted-out signal while iubenda (US rules applying) has sale, sharing and targeted ads all off |
 | D | Declared only | No consent state, but `/.well-known/gpc.json` says `"gpc": true` |
 | ? | No response detected | No consent state, no declaration |
 | BLK | CMP blocked | CMP script tag on the page, its global never appears, and requesting the same URL fails; or the page refers to a CMP (e.g. DataGrail added by Google Tag Manager) whose script never loads while a script on the page failed. Overrides every status except HID |
@@ -66,7 +66,7 @@ Unchanged (standard APIs Firefox 140 supports; covered by the jsdom tests and ch
 
 Badge colors: `#137333` recorded, `#C5221F` not recorded, `#C2410C` mixed, `#1A73E8` declared, `#B06000` no response, `#5E35B1` CMP blocked, `#A50E0E` No CMP, `#AD1457` GPC hidden, `#6E6E73` off/unknown.
 
-GPC signals checked: US Privacy string (`__uspapi` or `usprivacy` cookie, 3rd char), GPP parsed sections or decoded string (`SaleOptOut`, `SharingOptOut`, `TargetedAdvertisingOptOut`: 1 = opted out, 2 = not), OneTrust `OptanonConsent` (`isGpcEnabled`, `groups`), `OTGPPConsent`, `OneTrustWPCCPAGoogleOptOut`, DataGrail's own record (`getConsentPreferences().action` is `"GPC"`), and `/.well-known/gpc.json`. Only `isGpcEnabled` and the DataGrail record count as the CMP's own opt-out record; OneTrust `groups` are shown, not scored. Osano, TrustArc, Cookiebot, Usercentrics, Didomi and other IAB catch-all CMPs keep no GPC record that GPC Check reads, so they show up only through the US Privacy or GPP strings they publish.
+GPC signals checked: US Privacy string (`__uspapi` or `usprivacy` cookie, 3rd char), GPP parsed sections or decoded string (`SaleOptOut`, `SharingOptOut`, `TargetedAdvertisingOptOut`: 1 = opted out, 2 = not), OneTrust `OptanonConsent` (`isGpcEnabled`, `groups`), `OTGPPConsent`, `OneTrustWPCCPAGoogleOptOut`, DataGrail's own record (`getConsentPreferences().action` is `"GPC"`), Ketch's own record (a purpose's consent `source` is `"plugins.gpc"`), Transcend's own record (`airgap.getPrivacySignals()` holds `GPC` and a purpose set to opt out on GPC is off), and `/.well-known/gpc.json`. Only `isGpcEnabled` and the DataGrail, Ketch and Transcend records count as the CMP's own opt-out record; OneTrust `groups` are shown, not scored. Termly, CookieYes and iubenda turn categories off on GPC (when the site enables it) but keep no record of why, so their state is shown, not scored. One exception: when US rules apply and iubenda's US opt-outs (`s`, `sh`, `adv` in `getPurposesState()`) are all off while a US Privacy or GPP signal says not opted out (iubenda's own US Privacy string stays `1YN-` with GPC on), the status is Mixed signals rather than Opt-out not recorded. On their own they never make an opt-out recorded. Osano, TrustArc, Cookiebot, Usercentrics, Didomi and other IAB catch-all CMPs keep no GPC record that GPC Check reads, so they show up only through the US Privacy or GPP strings they publish.
 
 ## CMP adapters
 
