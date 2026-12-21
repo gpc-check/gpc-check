@@ -294,8 +294,12 @@ function declaredDetails(cat) {
   const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
   const section = (title, headers, rows) => {
     if (!rows.length) return;
+    // Leave out a column the CMP left blank in every row (e.g. host names that
+    // only repeat the host). The first column is the key and always stays.
+    const keep = headers.map((_, i) => i === 0 || rows.some((r) => r[i] != null && r[i] !== ""));
+    const pick = (a) => a.filter((_, i) => keep[i]);
     const d = el("details");
-    d.append(el("summary", {}, `${title} (${rows.length})`), listTable(headers, rows));
+    d.append(el("summary", {}, `${title} (${rows.length})`), listTable(pick(headers), rows.map(pick)));
     wrap.append(d);
   };
   // Tag managers publish the same tag from several containers; collapse repeats.
