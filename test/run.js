@@ -1653,5 +1653,11 @@ const bgSnap = (url, cmp = null) => ({
     assert.equal(A.tcf({ tcf: null, gpp: { cmpId: 1 } }), null);
   });
 
+  await test("Safari manifest: description fits the App Store's 112-character limit", async () => {
+    const { description } = ext("manifest.json");
+    assert.equal(typeof description, "string");
+    assert.ok(description.length > 0 && description.length <= 112, `${description.length} characters`);
+  });
+
   console.log(`\n${n} passed${todos ? `, ${todos} known bugs (todo)` : ""}${process.exitCode ? ", some FAILED" : ""}`);
 })();
