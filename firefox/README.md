@@ -2,7 +2,7 @@
 
 The Firefox build of GPC Check (Manifest V3). It shows whether Global Privacy Control is being sent to the current site, whether the site's consent tooling recorded the opt-out, and what the site's consent manager (CMP) declares versus what the page loads. It is read-only: it never sends GPC itself. Firefox's own setting, or another extension, does the sending.
 
-Version 1.2.1, same features and statuses as the Safari build. Generated from `extension/` by `node tools/build-firefox.js`; don't edit files here by hand, edit `extension/` or `tools/firefox/` and rebuild.
+Version 1.2.2, same features and statuses as the Safari build. Generated from `extension/` by `node tools/build-firefox.js`; don't edit files here by hand, edit `extension/` or `tools/firefox/` and rebuild.
 
 Requires Firefox 140 or later (desktop). MAIN-world content scripts need 128; `data_collection_permissions`, which addons.mozilla.org now requires, needs 140.
 
@@ -90,7 +90,7 @@ Buckets: Strictly necessary, Performance, Functional, Targeting/Advertising, Soc
 
 ## Declared vs loaded
 
-- `content.js` runs at `document_start` and counts resource requests per host with a `PerformanceObserver` (one small record per host, never one per request).
+- `content.js` runs at `document_start` and counts resource requests per host with a `PerformanceObserver` (one small record per host, never one per request; it includes up to four sample addresses without query strings, for rules that match on a path).
 - The background matches loaded hosts to the inventory: Osano script-rule regexes first, then exact host, then parent domain / registrable domain. `matchedBy` in the report says which.
 - Registrable domains use a compact built-in suffix list (`co.uk`, `com.au`, `cloudfront.net`, ...), not the full Public Suffix List.
 - A declaration for one host on a shared domain (`www.google.com`) does not cover its siblings (`analytics.google.com`).
