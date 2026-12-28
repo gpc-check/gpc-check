@@ -256,6 +256,13 @@ document.getElementById("report").addEventListener("click", async (e) => {
   window.close();
 });
 
+// Open it from here: a plain link would load inside the popup.
+document.getElementById("privacy").addEventListener("click", async (e) => {
+  e.preventDefault();
+  await api.tabs.create({ url: e.currentTarget.href });
+  window.close();
+});
+
 // ---------------- Firefox: host access ----------------
 // Firefox MV3 shows host_permissions in the install prompt (Firefox 127+), but the
 // user can revoke them in about:addons or from the Extensions button. Without

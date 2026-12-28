@@ -86,6 +86,7 @@
     }
     a.report { margin-left: auto; color: var(--link); text-decoration: none; cursor: pointer; }
     a.report:hover { text-decoration: underline; }
+    .note a { color: var(--link); }
     .empty { color: var(--muted); }
   </style>
 </head>
@@ -99,7 +100,7 @@
   </header>
   <main id="main"></main>
   <footer>
-    <p class="note">Many sites apply GPC only for visitors in states whose laws require it, so results depend on where the site thinks you are. This tool reads client-side signals only; a site can honor GPC on its servers without showing it here.</p>
+    <p class="note">Many sites apply GPC only for visitors in states whose laws require it, so results depend on where the site thinks you are. This tool reads client-side signals only; a site can honor GPC on its servers without showing it here. <a id="privacy" href="https://gpc-check.github.io/gpc-check/">Privacy policy</a></p>
     <div class="row">
       <button id="recheck">Recheck</button>
       <button id="copy">Copy JSON</button>

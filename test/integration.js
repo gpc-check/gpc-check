@@ -596,6 +596,10 @@ async function renderPage(file, script, tabId, search = "", tabUrl) {
     assert.ok(/DataGrail's script never loaded/.test(popupG.body.textContent), popupG.body.textContent);
     assert.ok(!/No consent manager/.test(popupG.body.textContent));
   });
+  check("popup: privacy policy link in the footer", () => {
+    assert.equal(popup.getElementById("privacy").href, "https://gpc-check.github.io/gpc-check/");
+  });
+
   const popupB = await renderPage("popup.html", "popup.js", 4);
   check("popup blocked state", () => {
     assert.equal(popupB.getElementById("label").textContent, "CMP blocked");

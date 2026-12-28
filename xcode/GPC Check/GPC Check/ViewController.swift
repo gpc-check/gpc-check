@@ -8,6 +8,7 @@ import SafariServices
 import WebKit
 
 let extensionBundleIdentifier = "io.github.gpc-check.GPCCheck.Extension"
+let privacyPolicyURL = URL(string: "https://gpc-check.github.io/gpc-check/")!
 
 class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHandler {
 
@@ -41,6 +42,11 @@ class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHan
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        if (message.body as! String == "open-privacy-policy") {
+            NSWorkspace.shared.open(privacyPolicyURL)
+            return
+        }
+
         if (message.body as! String != "open-preferences") {
             return;
         }

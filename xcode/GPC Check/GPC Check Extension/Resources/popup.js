@@ -252,4 +252,11 @@ document.getElementById("report").addEventListener("click", async (e) => {
   window.close();
 });
 
+// Open it from here: a plain link would load inside the popup.
+document.getElementById("privacy").addEventListener("click", async (e) => {
+  e.preventDefault();
+  await api.tabs.create({ url: e.currentTarget.href });
+  window.close();
+});
+
 load();

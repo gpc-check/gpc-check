@@ -19,4 +19,10 @@ function openPreferences() {
     webkit.messageHandlers.controller.postMessage("open-preferences");
 }
 
+function openPrivacyPolicy(event) {
+    event.preventDefault();
+    webkit.messageHandlers.controller.postMessage("open-privacy-policy");
+}
+
+document.querySelector("a.privacy-policy").addEventListener("click", openPrivacyPolicy);
 document.querySelector("button.open-preferences").addEventListener("click", openPreferences);
