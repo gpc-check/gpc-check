@@ -90,7 +90,7 @@ Buckets: Strictly necessary, Performance, Functional, Targeting/Advertising, Soc
 
 ## Declared vs loaded
 
-- `content.js` runs at `document_start` and counts resource requests per host with a `PerformanceObserver` (one small record per host, never one per request).
+- `content.js` runs at `document_start` and counts resource requests per host with a `PerformanceObserver` (one small record per host, never one per request; it includes up to four sample addresses without query strings, for rules that match on a path).
 - The background matches loaded hosts to the inventory: Osano script-rule regexes first, then exact host, then parent domain / registrable domain. `matchedBy` in the report says which.
 - Registrable domains use a compact built-in suffix list (`co.uk`, `com.au`, `cloudfront.net`, ...), not the full Public Suffix List.
 - A declaration for one host on a shared domain (`www.google.com`) does not cover its siblings (`analytics.google.com`).

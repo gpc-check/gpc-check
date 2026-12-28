@@ -49,7 +49,7 @@ Buckets: Strictly necessary, Performance, Functional, Targeting/Advertising, Soc
 
 ## Declared vs loaded
 
-- `content.js` runs at `document_start` and counts resource requests per host with a `PerformanceObserver` (one small record per host, never one per request).
+- `content.js` runs at `document_start` and counts resource requests per host with a `PerformanceObserver` (one small record per host, never one per request; it includes up to four sample addresses without query strings, for rules that match on a path).
 - The background matches loaded hosts to the inventory: Osano script-rule regexes first, then exact host, then parent domain / registrable domain. `matchedBy` in the report says which.
 - Registrable domains use a compact built-in suffix list (`co.uk`, `com.au`, `cloudfront.net`, ...), not the full Public Suffix List.
 - A declaration for one host on a shared domain (`www.google.com`) does not cover its siblings (`analytics.google.com`).
@@ -64,11 +64,11 @@ Inventories are cached per site (hostname) for 24 hours in `storage.local` under
 - `cmp-schema.js`: normalized schema, buckets, adapter registry (page world, background, report, Node)
 - `adapter-onetrust.js`, `adapter-datagrail.js`, `adapter-osano.js`, `adapter-ketch.js`, `adapter-transcend.js`, `adapter-termly.js`, `adapter-cookieyes.js`, `adapter-iubenda.js`, `adapter-iab.js`: one CMP each (page world)
 - `page.js`: runs in the page's JS world; reads GPC, `__uspapi`, `__gpp`, the Google Consent Mode commands in the data layer, and runs the adapters (the IAB one also reads TCF TC data)
-- `content.js`: injects the page scripts, counts loaded hosts, reads first-party cookies, probes a CMP script that never started, sends 7 snapshots over 15 seconds
+- `content.js`: injects the page scripts, counts loaded hosts, reads first-party cookies (names and whether each was set or changed during the load; values are kept only for the consent cookies), probes a CMP script that never started, sends 7 snapshots over 15 seconds
 - `analyze.js`: registrable domains, declared-vs-loaded matching, CMP status, bucket table, findings, CSV (background, report, Node)
 - `background.js`: GPC scoring, `gpc.json`, inventory cache, record assembly, badge. It carries bundled copies of `cmp-schema.js` and `analyze.js` between the `BUNDLE` markers so the worker is one self-contained file; after editing either of those, run `node tools/bundle-background.js`
 - `popup.html`, `popup.js`: popup (status, CMP badge, bucket table, findings, GPC signals)
-- `report.html`, `report.js`: full report in a new tab (Categories, Loaded hosts, Raw JSON; CSV and JSON export)
+- `report.html`, `report.js`: full report in a new tab (Categories, Loaded hosts, Cookies, Raw JSON; CSV and JSON export)
 
 ## Tests
 
